@@ -7,6 +7,7 @@
 ![Hardhat](https://img.shields.io/badge/Hardhat-2.29-FFF100)
 ![Streamlit](https://img.shields.io/badge/Streamlit-dashboard-FF4B4B?logo=streamlit&logoColor=white)
 ![Data: synthetic](https://img.shields.io/badge/data-synthetic-6E7781)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
 B.E. Computer Engineering project, MES Wadia College of Engineering, Pune (2026–27).
 **Team:** Anuj Nanhe, Aniket Shelke, Laiba Shaikh. **Guide:** Dr. S. R. Khonde.
@@ -234,3 +235,7 @@ Technical notes:
   torch first and limits LightGBM to one thread; import LightGBM only through that module.
 - `make setup` uses Homebrew's `python3.12` when present, because PyTorch wheels lag behind the
   newest Python releases.
+
+## License
+
+[MIT](LICENSE)
