@@ -67,6 +67,11 @@ fired and its evidence record, and can be checked against the chain with one cli
 
 ![An alert in the investigator dashboard, verified on-chain](docs/images/dashboard_alert.png)
 
+### Demo video
+
+A 2-minute walkthrough of the project running end to end:
+[`docs/demo/tbml_workflow.mp4`](docs/demo/tbml_workflow.mp4) (1080p, 6 MB).
+
 ## Quick start
 
 Requirements: Python 3.10+ and, for the EVM chain, Node.js 18+. Everything runs on a laptop CPU.
