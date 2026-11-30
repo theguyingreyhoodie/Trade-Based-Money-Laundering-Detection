@@ -17,7 +17,7 @@ import numpy as np
 from tbml.config import Config
 from tbml.data.typologies import TYPOLOGIES
 from tbml.eval import plots
-from tbml.fl.experiments import experiment_plan, primary_scenario
+from tbml.fl.experiments import experiment_plan
 from tbml.fl.partition import Scenario
 from tbml.models.baselines import METHOD_LABELS as BASELINE_LABELS
 from tbml.utils import get_logger, load_json
@@ -230,7 +230,6 @@ def table_communication(res: dict[str, Any], cfg: Config) -> tuple[list[str], li
 def make_figures(res: dict[str, Any], cfg: Config, out: Path) -> dict[str, Path]:
     figs: dict[str, Path] = {}
     names = scenario_by_name(cfg)
-    primary = primary_scenario(cfg).name
     counts = [int(n) for n in cfg.fl.experiments.n_clients]
     base = counts[0]
     alphas = sorted([float(a) for a in cfg.fl.experiments.alphas], reverse=True)
@@ -238,17 +237,18 @@ def make_figures(res: dict[str, Any], cfg: Config, out: Path) -> dict[str, Path]
     n_seeds = len(res["seeds"])
     have_fl = all(res["fl"][s].get(f"n{base}_iid", {}).get("fedavg") for s in res["seeds"])
 
-    # ---- method comparison on the primary scenario
+    # ---- method comparison; federated and local methods on the IID split, the one the summary compares
+    iid = f"n{base}_iid"
     if all(res["baselines"][s] for s in res["seeds"]):
         rows = [{"label": BASELINE_LABELS[m], "f1": mean_std(baseline_values(res, m))[0], "f1_std": mean_std(baseline_values(res, m))[1], "local_data": False}
                 for m in ["rules", "logreg", "random_forest", "lightgbm", "mlp"]]
-        if have_fl and primary in names:
+        if have_fl and iid in names:
             for m in ["local", "fedavg", "fedavg_finetuned"]:
-                values = fl_values(res, primary, m)
+                values = fl_values(res, iid, m)
                 if values:
                     rows.append({"label": FL_LABELS[m], "f1": mean_std(values)[0], "f1_std": mean_std(values)[1], "local_data": True})
         figs["methods"] = plots.method_comparison(rows, out / "method_comparison.png", "Detection quality by method",
-                                                  f"Federated and local methods on the primary split: {names[primary].label}" if primary in names else "", n_seeds)
+                                                  f"Federated and local methods: {names[iid].label}" if have_fl and iid in names else "", n_seeds)
     if not have_fl:
         return figs
 
