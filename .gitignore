@@ -31,3 +31,6 @@ chain/artifacts/**/*.dbg.json
 
 # Streamlit secrets (API keys, credentials) must never be committed
 .streamlit/secrets.toml
+
+# B.E. Stage-I report: kept out of the public repository until it has been submitted
+/report/
