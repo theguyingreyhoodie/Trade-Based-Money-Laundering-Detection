@@ -427,4 +427,8 @@ def test_benchmark_report(ledger, cfg) -> None:
     if ledger.backend == "evm":
         interval = report["block_interval"]
         assert interval["sequential_latency"]["p50_ms"] > 100, "with timed blocks a registration waits for the next block"
-        assert interval["concurrent"]["blocks_used"] <= 3
+        # Transactions sent while a block is pending share it, so the block count is bounded by how long
+        # submitting took (slower on CI runners), not by the number of records.
+        concurrent = interval["concurrent"]
+        assert concurrent["blocks_used"] <= concurrent["submit_seconds"] / interval["block_interval_s"] + 3
+        assert concurrent["blocks_used"] < concurrent["records"] / 10, "many records share each timed block"
