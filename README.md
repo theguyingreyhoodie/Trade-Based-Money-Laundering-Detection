@@ -1,5 +1,6 @@
 # Privacy-Preserving TBML Detection with Federated Learning and Blockchain
 
+[![tests](https://github.com/theguyingreyhoodie/Trade-Based-Money-Laundering-Detection/actions/workflows/tests.yml/badge.svg)](https://github.com/theguyingreyhoodie/Trade-Based-Money-Laundering-Detection/actions/workflows/tests.yml)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.x-EE4C2C?logo=pytorch&logoColor=white)
 ![Flower](https://img.shields.io/badge/Flower-1.43-F2B705)
@@ -217,6 +218,9 @@ seeds.
 make test                                   # everything
 .venv/bin/python -m pytest -m "not slow"    # skip the Flower simulations and end-to-end runs
 ```
+
+The same suite runs on GitHub Actions on every push to `main` and on pull requests
+(`.github/workflows/tests.yml`), with the Hardhat project compiled so the EVM ledger tests run too.
 
 The suite covers the generator (schema, label rates, reproducibility, identifier leakage), the
 indicators (no look-ahead, labels never used), every rule, the metrics (against scikit-learn),
