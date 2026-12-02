@@ -18,6 +18,7 @@ import numpy as np
 import pandas as pd
 
 from tbml.data.generator import TradeDataset
+from tbml.data.reference import monthly_rate
 
 RAW_TABLES = ["invoices", "shipments", "declarations", "payments"]
 
@@ -50,10 +51,41 @@ def clean_tables(tables: dict[str, pd.DataFrame]) -> dict[str, pd.DataFrame]:
     return out
 
 
-def _aggregate_payments(pay: pd.DataFrame, fx: dict[str, float]) -> pd.DataFrame:
-    """One row per invoice: totals, timing and who paid."""
+class MonthlyFx:
+    """Monthly exchange rates (USD per unit) of the real-calibrated world."""
+
+    def __init__(self, fx_monthly: pd.DataFrame) -> None:
+        table = fx_monthly.pivot(index="month", columns="currency", values="usd_per_unit").astype(float)
+        table.index = pd.PeriodIndex(table.index, freq="M")
+        self.table = table.sort_index()
+
+    def rate(self, currency, dates) -> np.ndarray:
+        return monthly_rate(self.table, np.asarray(currency, dtype=object), np.asarray(dates))
+
+
+FxLike = "dict[str, float] | MonthlyFx"
+
+
+def _aggregate_payments(pay: pd.DataFrame, fx, invoices: pd.DataFrame | None = None) -> pd.DataFrame:
+    """One row per invoice: totals, timing and who paid.
+
+    ``paid_usd`` is the amount paid in US dollars. With monthly exchange rates a
+    payment is first converted into the invoice currency at its own month's rates
+    and then valued at the invoice month's rate, so that exchange-rate moves between
+    invoice and payment do not look like an over- or under-payment.
+    """
     pay = pay.sort_values(["invoice_id", "payment_date", "payment_id"], kind="stable").copy()
-    pay["amount_usd"] = pay["amount"] * pay["currency"].map(fx)
+    if isinstance(fx, MonthlyFx):
+        inv = (invoices if invoices is not None else pd.DataFrame(columns=["trade_id", "currency", "invoice_date"])).set_index("trade_id")
+        inv_cur = inv["currency"].reindex(pay["invoice_id"]).to_numpy(dtype=object)
+        inv_date = inv["invoice_date"].reindex(pay["invoice_id"]).to_numpy()
+        unknown = pd.isna(inv_cur)
+        inv_cur = np.where(unknown, pay["currency"].to_numpy(dtype=object), inv_cur)
+        inv_date = np.where(unknown, pay["payment_date"].to_numpy(), inv_date)
+        in_invoice_currency = pay["amount"].to_numpy(dtype=float) * fx.rate(pay["currency"], pay["payment_date"]) / fx.rate(inv_cur, pay["payment_date"])
+        pay["amount_usd"] = in_invoice_currency * fx.rate(inv_cur, inv_date)
+    else:
+        pay["amount_usd"] = pay["amount"] * pay["currency"].map(fx)
     g = pay.groupby("invoice_id", sort=False)
     agg = g.agg(
         n_payments=("payment_id", "size"),
@@ -71,7 +103,7 @@ def _aggregate_payments(pay: pd.DataFrame, fx: dict[str, float]) -> pd.DataFrame
     return agg.reset_index()
 
 
-def link_records(tables: dict[str, pd.DataFrame], fx: dict[str, float], clean: bool = True) -> pd.DataFrame:
+def link_records(tables: dict[str, pd.DataFrame], fx, clean: bool = True) -> pd.DataFrame:
     """Link invoices with shipments, customs declarations and payments.
 
     Returns one row per invoice. ``has_shipment`` / ``has_customs`` /
@@ -79,8 +111,13 @@ def link_records(tables: dict[str, pd.DataFrame], fx: dict[str, float], clean: b
     """
     t = clean_tables(tables) if clean else tables
     inv = t["invoices"].rename(columns={"invoice_id": "trade_id"})
-    inv["invoice_value_usd"] = inv["invoice_value"] * inv["currency"].map(fx)
-    inv["unit_price_usd"] = inv["unit_price"] * inv["currency"].map(fx)
+    if isinstance(fx, MonthlyFx):  # the invoice month's rate
+        rate = fx.rate(inv["currency"], inv["invoice_date"])
+        inv["invoice_value_usd"] = inv["invoice_value"] * rate
+        inv["unit_price_usd"] = inv["unit_price"] * rate
+    else:
+        inv["invoice_value_usd"] = inv["invoice_value"] * inv["currency"].map(fx)
+        inv["unit_price_usd"] = inv["unit_price"] * inv["currency"].map(fx)
 
     ship = t["shipments"].drop(columns=["shipper_id", "consignee_id"], errors="ignore")
     linked = inv.merge(ship, on="bl_id", how="left", validate="many_to_one")
@@ -100,7 +137,7 @@ def link_records(tables: dict[str, pd.DataFrame], fx: dict[str, float], clean: b
     linked["has_customs"] = (found_inv | found_bl).astype(int)
     linked["customs_link"] = np.where(found_inv, "invoice", np.where(found_bl, "bl", ""))
 
-    pay = _aggregate_payments(t["payments"], fx).rename(columns={"invoice_id": "trade_id"})
+    pay = _aggregate_payments(t["payments"], fx, inv[["trade_id", "currency", "invoice_date"]]).rename(columns={"invoice_id": "trade_id"})
     linked = linked.merge(pay, on="trade_id", how="left", validate="one_to_one")
     linked["has_payment"] = linked["n_payments"].notna().astype(int)
     linked["n_payments"] = linked["n_payments"].fillna(0).astype(int)
@@ -117,9 +154,17 @@ def fx_dict(fx_rates: pd.DataFrame) -> dict[str, float]:
     return dict(zip(fx_rates["currency"], fx_rates["usd_per_unit"].astype(float)))
 
 
+def fx_for(tables: dict[str, pd.DataFrame]):
+    """Exchange rates to link with: monthly rates if the dataset publishes them, else the static table."""
+    monthly = tables.get("fx_monthly")
+    if monthly is not None and len(monthly):
+        return MonthlyFx(monthly)
+    return fx_dict(tables["fx_rates"])
+
+
 def link_dataset(ds: TradeDataset) -> pd.DataFrame:
     """Linked trades of a whole dataset (the pooled, centralised view)."""
-    return link_records(ds.tables, fx_dict(ds.tables["fx_rates"]))
+    return link_records(ds.tables, fx_for(ds.tables))
 
 
 def write_joined_ground_truth(ds: TradeDataset, out_dir: str | Path) -> pd.DataFrame:

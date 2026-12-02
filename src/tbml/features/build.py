@@ -20,7 +20,7 @@ import numpy as np
 import pandas as pd
 
 from tbml.config import Config
-from tbml.data.reference import haversine_nm
+from tbml.data.reference import haversine_nm, month_positions
 from tbml.data.typologies import TYPOLOGY_CLASSES
 from tbml.features.dictionary import CONTEXT_FEATURES, FEATURE_NAMES, ROW_FEATURES
 from tbml.models.split import assign_split, split_cutoffs
@@ -28,23 +28,54 @@ from tbml.models.split import assign_split, split_cutoffs
 
 @dataclass
 class Reference:
-    """Public reference data in lookup form (HS prices, jurisdiction risk, distances)."""
+    """Public reference data in lookup form (HS prices, jurisdiction risk, distances).
+
+    The real-calibrated world also publishes a monthly price index for goods with a
+    public commodity price (``price_index``) and sea-route distances; the fictional
+    world has neither, so its reference prices are static and distances are great circles.
+    """
 
     hs: pd.DataFrame
     countries: pd.DataFrame
     fx: dict[str, float]
     country_pos: dict[str, int]
     distance_nm: np.ndarray
+    price_index: pd.DataFrame | None = None  # rows HS code, columns month (Period), values log index
 
     @classmethod
     def from_tables(cls, tables: dict[str, pd.DataFrame]) -> "Reference":
         hs = tables["hs_reference"].set_index("hs_code")
         countries = tables["countries"].set_index("country")
-        ports = tables["ports"].drop_duplicates("country").set_index("country").reindex(countries.index)
-        lat, lon = ports["lat"].to_numpy(), ports["lon"].to_numpy()
-        dist = haversine_nm(lat[:, None], lon[:, None], lat[None, :], lon[None, :])
+        sea = tables.get("sea_distances")
+        if sea is not None and len(sea):
+            codes = countries.index
+            dist = np.zeros((len(codes), len(codes)))
+            dist[codes.get_indexer(sea["from_country"]), codes.get_indexer(sea["to_country"])] = sea["nm"].to_numpy(dtype=float)
+        else:
+            ports = tables["ports"].drop_duplicates("country").set_index("country").reindex(countries.index)
+            lat, lon = ports["lat"].to_numpy(), ports["lon"].to_numpy()
+            dist = haversine_nm(lat[:, None], lon[:, None], lat[None, :], lon[None, :])
         fx = dict(zip(tables["fx_rates"]["currency"], tables["fx_rates"]["usd_per_unit"].astype(float)))
-        return cls(hs=hs, countries=countries, fx=fx, country_pos={c: i for i, c in enumerate(countries.index)}, distance_nm=dist)
+        index = None
+        pidx = tables.get("price_index")
+        if pidx is not None and len(pidx):
+            index = pidx.pivot(index="hs_code", columns="month", values="log_index").astype(float)
+            index.columns = pd.PeriodIndex(index.columns, freq="M")
+            index = index.sort_index(axis=1)
+        return cls(hs=hs, countries=countries, fx=fx, country_pos={c: i for i, c in enumerate(countries.index)}, distance_nm=dist,
+                   price_index=index)
+
+    def reference_price(self, hs_codes, dates) -> np.ndarray:
+        """Published reference price per row: the reference table, moved by the public monthly index if there is one."""
+        price = self.hs["ref_price_usd"].reindex(pd.Index(np.asarray(hs_codes, dtype=object))).to_numpy(dtype=float)
+        if self.price_index is None:
+            return price
+        rows = self.price_index.index.get_indexer(pd.Index(np.asarray(hs_codes, dtype=object)))
+        cols = month_positions(self.price_index.columns, dates)
+        adj = np.zeros(len(price))
+        known = rows >= 0
+        adj[known] = self.price_index.to_numpy()[rows[known], cols[known]]
+        return price * np.exp(adj)
 
 
 @dataclass
@@ -111,7 +142,7 @@ def row_features(linked: pd.DataFrame, kyc: pd.DataFrame, banks: pd.DataFrame, r
 
     # ------------------------------------------------------------ invoice / price
     hs = ref.hs.reindex(L["hs_code"])
-    ref_price = hs["ref_price_usd"].to_numpy(dtype=float)
+    ref_price = ref.reference_price(L["hs_code"].to_numpy(dtype=object), L["invoice_date"].to_numpy())
     sigma = hs["ref_log_sigma"].to_numpy(dtype=float)
     kg = hs["kg_per_unit"].to_numpy(dtype=float)
     price = L["unit_price_usd"].to_numpy(dtype=float)
@@ -122,7 +153,8 @@ def row_features(linked: pd.DataFrame, kyc: pd.DataFrame, banks: pd.DataFrame, r
     F["price_abs_z"] = np.abs(z)
     dhs = ref.hs.reindex(L["declared_hs_code"])
     known = has_cust & dhs["ref_price_usd"].notna().to_numpy()
-    z_decl = np.clip(_safe_log_ratio(price, dhs["ref_price_usd"].to_numpy(dtype=float), 12.0) / np.where(known, dhs["ref_log_sigma"].to_numpy(dtype=float), 1.0), -10, 10)
+    decl_ref = ref.reference_price(L["declared_hs_code"].to_numpy(dtype=object), L["invoice_date"].to_numpy())
+    z_decl = np.clip(_safe_log_ratio(price, decl_ref, 12.0) / np.where(known, dhs["ref_log_sigma"].to_numpy(dtype=float), 1.0), -10, 10)
     F["price_abs_z_declared_hs"] = np.where(known, np.abs(z_decl), np.abs(z))
 
     value_usd = L["invoice_value_usd"].to_numpy(dtype=float)

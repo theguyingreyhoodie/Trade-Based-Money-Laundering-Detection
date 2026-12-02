@@ -1,0 +1,27 @@
+{
+  "retrieved": "2026-12-02",
+  "reference_year": 2023,
+  "published_year": 2022,
+  "drift_year": 2024,
+  "rows": {
+    "countries.csv": 55,
+    "ports.csv": 55,
+    "products.csv": 49,
+    "price_paths.csv": 1176,
+    "fx_monthly.csv": 252,
+    "trade_flows.csv": 57954,
+    "sea_distances.csv": 2970,
+    "jurisdiction_risk.csv": 208
+  },
+  "sha256": {
+    "countries.csv": "6f75d25e8f5af7fdaffd68517c00354189206b3e84918d9ffbde583fe1a33395",
+    "ports.csv": "c368746138f17d98f5cfe2a703221f88984e26c9b50c2eba44e04fc55bd665f6",
+    "products.csv": "ece3d7ef48cb60ecc2610ced9301a87396a9175b25177f6df26da73227f86c61",
+    "price_paths.csv": "03c05ba40a8f41f137e699203d72c06153a888e691003cfa0ac840d28640772c",
+    "fx_monthly.csv": "3c1e55f335d2e174dc3ad2ac5222e38f0e062c1c66148182ba36385e60397b8b",
+    "trade_flows.csv": "8dc93bfe2735bcd99043b4ce0b385ba7b6918e8e9e47edbf0dc9dff9eba8b3ed",
+    "sea_distances.csv": "c3b93882ee116c8743175e8f0b10f42e899ab44b586092c95b26c892084cb7a1",
+    "jurisdiction_risk.csv": "f5feb0cf8e81f2a0d8ec9a8336a169fdc37c9619f4488f803d153bd0066564b1"
+  },
+  "baci_file": "BACI_HS22_V202601.zip"
+}

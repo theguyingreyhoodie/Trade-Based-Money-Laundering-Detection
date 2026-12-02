@@ -28,7 +28,8 @@ from tbml.data.legit import (
     ring_specs,
     spot_specs,
 )
-from tbml.data.reference import World, build_world, published_hs_reference, transit_days
+from tbml.data.realworld import world_from_config
+from tbml.data.reference import World, published_hs_reference, published_price_index, sea_distance_table, transit_days
 from tbml.data.typologies import TYPOLOGIES, apply_typologies, illicit_specs
 from tbml.utils import get_logger, load_json, save_json
 
@@ -43,6 +44,8 @@ OWNER_TABLES = {
     "customs": ["declarations"],
 }
 REFERENCE_TABLES = ["hs_reference", "countries", "ports", "fx_rates"]
+#: public tables that only the real-calibrated world publishes (monthly price index, monthly FX, sea distances)
+OPTIONAL_REFERENCE_TABLES = ["price_index", "fx_monthly", "sea_distances"]
 TRUTH_TABLES = ["labels", "entity_truth"]
 
 #: columns that must be read back as strings / dates
@@ -62,9 +65,12 @@ STRING_COLUMNS = {
     "banks": ["bank_id", "bank_name", "country"],
     "shipping_lines": ["shipping_line_id", "line_name"],
     "hs_reference": ["hs_code", "description", "chapter", "sector", "unit"],
-    "countries": ["country", "name", "region", "risk_tier", "currency"],
-    "ports": ["port", "port_name", "country"],
+    "countries": ["country", "name", "short_name", "region", "risk_tier", "currency", "fatf_status", "unlocode"],
+    "ports": ["port", "port_name", "country", "unlocode"],
     "fx_rates": ["currency"],
+    "price_index": ["hs_code", "month"],
+    "fx_monthly": ["month", "currency"],
+    "sea_distances": ["from_country", "to_country"],
     "labels": ["trade_id", "typology", "network_id"],
     "entity_truth": ["entity_id", "network_id"],
 }
@@ -89,7 +95,7 @@ class TradeDataset:
         return {name: self.tables[name] for name in OWNER_TABLES[owner]}
 
     def reference(self) -> dict[str, pd.DataFrame]:
-        return {name: self.tables[name] for name in REFERENCE_TABLES}
+        return {name: self.tables[name] for name in [*REFERENCE_TABLES, *OPTIONAL_REFERENCE_TABLES] if name in self.tables}
 
 
 # ---------------------------------------------------------------------------
@@ -142,7 +148,11 @@ def _route_metrics(P: pd.DataFrame, world: World) -> tuple[np.ndarray, np.ndarra
 def finalise(P: pd.DataFrame, world: World, ents: Entities) -> dict[str, pd.DataFrame]:
     """Derive the four document tables from the primitives."""
     comp = ents.companies
-    fx = P["currency"].map(world.fx).to_numpy()
+    monthly = world.fx_monthly is not None
+    if monthly:  # real world: the invoice month's exchange rate
+        fx = world.usd_rate(P["currency"].to_numpy(), pd.to_datetime(P["invoice_date"]).to_numpy())
+    else:
+        fx = P["currency"].map(world.fx).to_numpy()
     qty = P["qty"].to_numpy(dtype=np.int64)
 
     # ---- invoice amounts
@@ -227,8 +237,13 @@ def finalise(P: pd.DataFrame, world: World, ents: Entities) -> dict[str, pd.Data
     term = P["pay_term"].to_numpy()
     anchor = np.where(term == "advance", invoice_date.to_numpy(), np.where(term == "sight", ship_date.to_numpy(), arrival.to_numpy()))
     first_pay = pd.to_datetime(anchor) + pd.to_timedelta(P["pay_lag_days"].to_numpy(), unit="D")
-    pay_fx = P["pay_currency"].map(world.fx).to_numpy()
-    total_pay = np.round(value * P["pay_ratio"].to_numpy() * fx / pay_fx, 2)
+    if monthly:
+        # paid in the invoice currency; a payment in another currency is converted at its own month's rates
+        total_pay = np.round(value * P["pay_ratio"].to_numpy(), 2)
+        same_currency = (P["pay_currency"].to_numpy() == P["currency"].to_numpy())
+    else:
+        pay_fx = P["pay_currency"].map(world.fx).to_numpy()
+        total_pay = np.round(value * P["pay_ratio"].to_numpy() * fx / pay_fx, 2)
     n_pay = P["n_payments"].to_numpy()
     splits = {1: [1.0], 2: [0.5, 0.5], 3: [0.3, 0.3, 0.4]}
     payer2 = P["payer2_id"].to_numpy()
@@ -242,6 +257,11 @@ def finalise(P: pd.DataFrame, world: World, ents: Entities) -> dict[str, pd.Data
         last = n_pay[rows] == k + 1  # final instalment absorbs rounding
         prior = np.array([sum(splits[int(m)][:k]) for m in n_pay[rows]])
         amount = np.where(last, np.round(total_pay[rows] - np.round(total_pay[rows] * prior, 2), 2), amount)
+        pay_date = first_pay[rows] + pd.to_timedelta(k * P["pay_gap_days"].to_numpy()[rows], unit="D")
+        if monthly:
+            dates = pay_date.to_numpy()
+            conv = world.usd_rate(P["currency"].to_numpy()[rows], dates) / world.usd_rate(P["pay_currency"].to_numpy()[rows], dates)
+            amount = np.where(same_currency[rows], amount, np.round(amount * conv, 2))
         payer = P["payer_id"].to_numpy()[rows].copy()
         bank = P["payer_bank_id"].to_numpy()[rows].copy()
         if k == 1:
@@ -252,7 +272,7 @@ def finalise(P: pd.DataFrame, world: World, ents: Entities) -> dict[str, pd.Data
             pd.DataFrame(
                 {
                     "invoice_id": P["trade_id"].to_numpy()[rows],
-                    "payment_date": (first_pay[rows] + pd.to_timedelta(k * P["pay_gap_days"].to_numpy()[rows], unit="D")).to_numpy(),
+                    "payment_date": pay_date.to_numpy(),
                     "payer_id": payer,
                     "payee_id": P["exporter_id"].to_numpy()[rows],
                     "amount": amount,
@@ -301,7 +321,7 @@ def generate_dataset(cfg: Config, seed: int | None = None) -> TradeDataset:
     end = pd.Timestamp(dcfg.end_date)
 
     # world: ordinary firms and their relationships first, laundering networks on top
-    world = build_world()
+    world = world_from_config(cfg)
     ents = build_entities(rng, world, cfg)
     rel = build_relationships(rng, world, ents, cfg)
     ents = attach_networks(rng, world, ents, rel, cfg)
@@ -345,6 +365,12 @@ def generate_dataset(cfg: Config, seed: int | None = None) -> TradeDataset:
     tables["countries"] = world.countries.reset_index()
     tables["ports"] = world.ports.reset_index()
     tables["fx_rates"] = pd.DataFrame({"currency": list(world.fx), "usd_per_unit": list(world.fx.values())})
+    if world.kind == "real":  # public tables of the real-calibrated world
+        tables["price_index"] = published_price_index(world)
+        fxm = world.fx_monthly.reset_index().melt(id_vars="month", var_name="currency", value_name="usd_per_unit")
+        fxm["month"] = fxm["month"].astype(str)
+        tables["fx_monthly"] = fxm.sort_values(["month", "currency"]).reset_index(drop=True)
+        tables["sea_distances"] = sea_distance_table(world)
     tables["labels"] = pd.DataFrame(
         {
             "trade_id": P["trade_id"],
@@ -371,6 +397,7 @@ def generate_dataset(cfg: Config, seed: int | None = None) -> TradeDataset:
         "n_networks": len(ents.networks),
         "n_relationships": int(len(rel)),
         "period": [str(start.date()), str(end.date())],
+        "world": world.kind,
         "rows": {name: int(len(df)) for name, df in tables.items()},
         "data_config": dcfg.to_dict(),
     }
@@ -382,7 +409,7 @@ def _folder_of(name: str) -> str:
     for owner, names in OWNER_TABLES.items():
         if name in names:
             return f"raw/{owner}"
-    if name in REFERENCE_TABLES:
+    if name in REFERENCE_TABLES or name in OPTIONAL_REFERENCE_TABLES:
         return "reference"
     if name in TRUTH_TABLES:
         return "ground_truth"
@@ -416,5 +443,9 @@ def load_dataset(data_dir: str | Path) -> TradeDataset:
     tables = {}
     for name in [*sum(OWNER_TABLES.values(), []), *REFERENCE_TABLES, *TRUTH_TABLES]:
         tables[name] = read_table(root / _folder_of(name) / f"{name}.csv", name)
+    for name in OPTIONAL_REFERENCE_TABLES:
+        path = root / _folder_of(name) / f"{name}.csv"
+        if path.exists():
+            tables[name] = read_table(path, name)
     meta = load_json(root / "meta.json")
     return TradeDataset(seed=int(meta["seed"]), tables=tables, meta=meta)

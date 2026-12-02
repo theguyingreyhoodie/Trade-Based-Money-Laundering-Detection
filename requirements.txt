@@ -17,3 +17,7 @@ pytest>=8.0
 # Optional: stretch goals and dashboard
 opacus>=1.5           # DP-SGD (privacy/utility experiment)
 streamlit>=1.36       # investigator dashboard
+
+# Optional: rebuilding the real-world reference tables (scripts/build_real_world.py)
+searoute>=1.6
+openpyxl>=3.1

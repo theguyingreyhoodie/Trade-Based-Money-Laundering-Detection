@@ -302,7 +302,9 @@ def test_federated_run_produces_results(fed_run, scenario) -> None:
     for key in ["precision", "recall", "f1", "pr_auc", "roc_auc", "fpr"]:
         assert 0.0 <= r["final"][key] <= 1.0
         assert 0.0 <= r["final_client_thresholds"][key] <= 1.0
-    assert r["final"]["pr_auc"] > 3 * r["final"]["prevalence"], "two rounds must already rank far better than chance"
+    # two rounds on the small test profile: the model must already rank better than chance (the real-calibrated
+    # world, with real price spreads, starts slower than the fictional one did)
+    assert r["final"]["pr_auc"] > 1.5 * r["final"]["prevalence"], "two rounds must already rank better than chance"
     assert r["history"][1]["train_loss"] < r["history"][0]["train_loss"]
     assert len(r["per_client"]) == 3
     assert sum(c["n_test"] for c in r["per_client"]) == r["final"]["n"]

@@ -13,6 +13,7 @@ import numpy as np
 import pandas as pd
 
 from tbml.config import Config
+from tbml.data.realworld import trade_pattern
 from tbml.data.reference import REGION_EXPORT_SECTORS, SECTORS, World
 
 _SECTOR_WORDS = {
@@ -65,7 +66,8 @@ def build_banks(rng: np.random.Generator, world: World, n_banks: int) -> pd.Data
     banks = pd.DataFrame(
         {
             "bank_id": [f"BNK-{i:03d}" for i in range(1, len(countries) + 1)],
-            "bank_name": [f"{world.countries.loc[c, 'name']} Bank {i}" for i, c in enumerate(countries, start=1)],
+            "bank_name": [f"Bank {i:02d} ({world.short_name(c)})" if world.kind == "real" else f"{world.countries.loc[c, 'name']} Bank {i}"
+                          for i, c in enumerate(countries, start=1)],
             "country": countries,
         }
     ).set_index("bank_id")
@@ -88,10 +90,14 @@ def _bank_for(rng: np.random.Generator, banks: pd.DataFrame, country: str) -> st
     return str(rng.choice(local))
 
 
-def _sample_products(rng: np.random.Generator, world: World, sectors: list[str], lo: int, hi: int) -> tuple[str, ...]:
+def _sample_products(rng: np.random.Generator, world: World, sectors: list[str], lo: int, hi: int, country: int | None = None) -> tuple[str, ...]:
+    """2-4 HS codes in ``sectors``; in the real world weighted by what the firm's country exports."""
     pool = world.hs.index[world.hs["sector"].isin(sectors)].to_numpy()
     k = int(min(len(pool), rng.integers(lo, hi + 1)))
-    return tuple(sorted(rng.choice(pool, size=k, replace=False)))
+    pattern = trade_pattern(world)
+    if pattern is None or country is None:
+        return tuple(sorted(rng.choice(pool, size=k, replace=False)))
+    return tuple(sorted(rng.choice(pool, size=k, replace=False, p=pattern.export_product_p(country, pool))))
 
 
 def build_companies(rng: np.random.Generator, world: World, banks: pd.DataFrame, cfg: Config, start: pd.Timestamp, end: pd.Timestamp) -> pd.DataFrame:
@@ -99,7 +105,11 @@ def build_companies(rng: np.random.Generator, world: World, banks: pd.DataFrame,
     ecfg = cfg.data.entities
     n = int(ecfg.n_companies)
     codes = world.country_codes
-    weights = world.countries["trade_weight"].to_numpy()
+    weights = world.countries["trade_weight"].to_numpy(dtype=float)
+    pattern = trade_pattern(world, cfg)
+    if pattern is not None:  # real world: firms per country follow a power of its trade, so small countries still have firms
+        rw = cfg.data.get("real_world", {}) or {}
+        weights = weights ** float(rw.get("company_weight_power", 0.5))
     country = rng.choice(codes, size=n, p=weights / weights.sum())
     region = world.countries.loc[country, "region"].to_numpy()
     roles = list(ecfg.role_shares.keys())
@@ -107,16 +117,20 @@ def build_companies(rng: np.random.Generator, world: World, banks: pd.DataFrame,
 
     sectors: list[tuple[str, ...]] = []
     products: list[tuple[str, ...]] = []
+    cidx = world.country_index(country)
     for i in range(n):
         if role[i] == "importer":
             k = int(rng.integers(1, 4))
-            sec = tuple(sorted(rng.choice(SECTORS, size=k, replace=False)))
+            if pattern is None:
+                sec = tuple(sorted(rng.choice(SECTORS, size=k, replace=False)))
+            else:  # what the country imports
+                sec = tuple(sorted(rng.choice(SECTORS, size=k, replace=False, p=pattern.import_sector_p(cidx[i]))))
             prod: tuple[str, ...] = ()
         else:
-            w = np.array(REGION_EXPORT_SECTORS[region[i]])
+            w = np.array(REGION_EXPORT_SECTORS[region[i]]) if pattern is None else pattern.export_sector_p(cidx[i])
             k = int(rng.integers(1, 3))
             sec = tuple(sorted(rng.choice(SECTORS, size=k, replace=False, p=w / w.sum())))
-            prod = _sample_products(rng, world, list(sec), 2, 4)
+            prod = _sample_products(rng, world, list(sec), 2, 4, None if pattern is None else int(cidx[i]))
         sectors.append(sec)
         products.append(prod)
 
@@ -152,7 +166,7 @@ def build_companies(rng: np.random.Generator, world: World, banks: pd.DataFrame,
     director[in_group] = [f"DIR-G{int(g) + 1:03d}" for g in rng.choice(n_gd, size=int(in_group.sum()), p=gd_pop / gd_pop.sum())]
 
     names = [
-        f"{world.countries.loc[country[i], 'name'].split()[0]} {_SECTOR_WORDS[sectors[i][0]]} {rng.choice(_SUFFIXES)} {i + 1:04d}"
+        f"{world.short_name(country[i])} {_SECTOR_WORDS[sectors[i][0]]} {rng.choice(_SUFFIXES)} {i + 1:04d}"
         for i in range(n)
     ]
     companies = pd.DataFrame(
@@ -183,7 +197,7 @@ def build_companies(rng: np.random.Generator, world: World, banks: pd.DataFrame,
     finance = pd.DataFrame(
         {
             "entity_id": [f"FIN-{i:04d}" for i in range(1, n_fh + 1)],
-            "name": [f"{world.countries.loc[c, 'name'].split()[0]} Trade Finance {i}" for i, c in enumerate(fh_country, start=1)],
+            "name": [f"{world.short_name(c)} Trade Finance {i}" for i, c in enumerate(fh_country, start=1)],
             "entity_type": "finance_house",
             "role": "payer",
             "country": fh_country,

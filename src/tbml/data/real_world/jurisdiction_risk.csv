@@ -1,0 +1,209 @@
+iso3,iso2,name,wgi_cc,wgi_year,fatf_status,risk_tier,risk_score
+ABW,AW,Aruba,65.57,2025.0,,low,0.2222
+AFG,AF,Afghanistan,21.7,2025.0,,medium,0.4415
+AGO,AO,Angola,34.28,2025.0,increased_monitoring,high,1.0
+ALB,AL,Albania,41.97,2025.0,,medium,0.3402
+AND,AD,Andorra,71.84,2025.0,,low,0.1908
+ARE,AE,United Arab Emirates,71.29,2025.0,,offshore,0.7
+ARG,AR,Argentina,40.26,2025.0,,medium,0.3487
+ARM,AM,Armenia,50.31,2025.0,,medium,0.2984
+ASM,AS,American Samoa,71.84,2025.0,,low,0.1908
+ATG,AG,Antigua and Barbuda,59.9,2025.0,,medium,0.2505
+AUS,AU,Australia,85.12,2025.0,,low,0.1244
+AUT,AT,Austria,74.3,2025.0,,low,0.1785
+AZE,AZ,Azerbaijan,32.35,2025.0,,medium,0.3882
+BDI,BI,Burundi,17.0,2025.0,,medium,0.465
+BEL,BE,Belgium,75.56,2025.0,,low,0.1722
+BEN,BJ,Benin,43.78,2025.0,,medium,0.3311
+BFA,BF,Burkina Faso,43.51,2025.0,,medium,0.3324
+BGD,BD,Bangladesh,28.2,2025.0,,medium,0.409
+BGR,BG,Bulgaria,42.22,2025.0,,medium,0.3389
+BHR,BH,Bahrain,53.72,2025.0,,medium,0.2814
+BHS,BS,"Bahamas, The",69.11,2025.0,,offshore,0.7
+BIH,BA,Bosnia and Herzegovina,38.35,2025.0,increased_monitoring,high,1.0
+BLR,BY,Belarus,36.5,2025.0,,medium,0.3675
+BLZ,BZ,Belize,45.18,2025.0,,medium,0.3241
+BMU,BM,Bermuda,71.84,2025.0,,low,0.1908
+BOL,BO,Bolivia,24.13,2025.0,increased_monitoring,high,1.0
+BRA,BR,Brazil,40.36,2025.0,,medium,0.3482
+BRB,BB,Barbados,72.8,2025.0,,low,0.186
+BRN,BN,Brunei Darussalam,68.07,2025.0,,low,0.2097
+BTN,BT,Bhutan,77.76,2025.0,,low,0.1612
+BWA,BW,Botswana,59.94,2025.0,,medium,0.2503
+CAF,CF,Central African Republic,21.32,2025.0,,medium,0.4434
+CAN,CA,Canada,80.21,2025.0,,low,0.149
+CHE,CH,Switzerland,88.05,2025.0,,low,0.1098
+CHL,CL,Chile,70.22,2025.0,,low,0.1989
+CHN,CN,China,49.47,2025.0,,medium,0.3027
+CIV,CI,Cote d'Ivoire,42.52,2025.0,,medium,0.3374
+CMR,CM,Cameroon,23.75,2025.0,increased_monitoring,high,1.0
+COD,CD,"Congo, Dem. Rep.",17.98,2025.0,,medium,0.4601
+COG,CG,"Congo, Rep.",19.32,2025.0,,medium,0.4534
+COL,CO,Colombia,41.82,2025.0,,medium,0.3409
+COM,KM,Comoros,30.33,2025.0,,medium,0.3984
+CPV,CV,Cabo Verde,66.34,2025.0,,low,0.2183
+CRI,CR,Costa Rica,62.04,2025.0,,low,0.2398
+CUB,CU,Cuba,33.36,2025.0,,medium,0.3832
+CYM,KY,Cayman Islands,60.24,2025.0,,low,0.2488
+CYP,CY,Cyprus,58.84,2025.0,,offshore,0.7
+CZE,CZ,Czechia,63.81,2025.0,,low,0.2309
+DEU,DE,Germany,81.85,2025.0,,low,0.1408
+DJI,DJ,Djibouti,29.26,2025.0,,medium,0.4037
+DMA,DM,Dominica,58.85,2025.0,,medium,0.2557
+DNK,DK,Denmark,93.62,2025.0,,low,0.0819
+DOM,DO,Dominican Republic,48.23,2025.0,,medium,0.3089
+DZA,DZ,Algeria,37.33,2025.0,,medium,0.3634
+ECU,EC,Ecuador,33.19,2025.0,,medium,0.3841
+EGY,EG,"Egypt, Arab Rep.",33.91,2025.0,,medium,0.3805
+ERI,ER,Eritrea,15.57,2025.0,,medium,0.4722
+ESP,ES,Spain,61.21,2025.0,,low,0.244
+EST,EE,Estonia,81.06,2025.0,,low,0.1447
+ETH,ET,Ethiopia,40.49,2025.0,,medium,0.3475
+FIN,FI,Finland,91.17,2025.0,,low,0.0941
+FJI,FJ,Fiji,58.83,2025.0,,medium,0.2559
+FRA,FR,France,73.09,2025.0,,low,0.1845
+FSM,FM,"Micronesia, Fed. Sts.",61.57,2025.0,,low,0.2421
+GAB,GA,Gabon,32.4,2025.0,,medium,0.388
+GBR,GB,United Kingdom,78.92,2025.0,,low,0.1554
+GEO,GE,Georgia,45.22,2025.0,,medium,0.3239
+GHA,GH,Ghana,45.79,2025.0,,medium,0.3211
+GIN,GN,Guinea,26.56,2025.0,,medium,0.4172
+GMB,GM,"Gambia, The",37.74,2025.0,,medium,0.3613
+GNB,GW,Guinea-Bissau,19.81,2025.0,,medium,0.451
+GNQ,GQ,Equatorial Guinea,18.17,2025.0,,medium,0.4592
+GRC,GR,Greece,53.1,2025.0,,medium,0.2845
+GRD,GD,Grenada,58.22,2025.0,,medium,0.2589
+GRL,GL,Greenland,77.9,2025.0,,low,0.1605
+GTM,GT,Guatemala,29.41,2025.0,,medium,0.4029
+GUM,GU,Guam,71.84,2025.0,,low,0.1908
+GUY,GY,Guyana,40.43,2025.0,,medium,0.3478
+HKG,HK,"Hong Kong SAR, China",81.05,2025.0,,low,0.1447
+HND,HN,Honduras,22.89,2025.0,,medium,0.4355
+HRV,HR,Croatia,50.63,2025.0,,medium,0.2969
+HTI,HT,Haiti,16.97,2025.0,increased_monitoring,high,1.0
+HUN,HU,Hungary,48.09,2025.0,,medium,0.3095
+IDN,ID,Indonesia,37.68,2025.0,,medium,0.3616
+IND,IN,India,42.41,2025.0,,medium,0.338
+IRL,IE,Ireland,78.5,2025.0,,low,0.1575
+IRN,IR,"Iran, Islamic Rep.",25.02,2025.0,call_for_action,high,1.0
+IRQ,IQ,Iraq,22.79,2025.0,increased_monitoring,high,1.0
+ISL,IS,Iceland,84.83,2025.0,,low,0.1259
+ISR,IL,Israel,67.35,2025.0,,low,0.2132
+ITA,IT,Italy,59.82,2025.0,,medium,0.2509
+JAM,JM,Jamaica,46.23,2025.0,,medium,0.3189
+JOR,JO,Jordan,54.16,2025.0,,medium,0.2792
+JPN,JP,Japan,77.38,2025.0,,low,0.1631
+KAZ,KZ,Kazakhstan,42.76,2025.0,,medium,0.3362
+KEN,KE,Kenya,30.79,2025.0,increased_monitoring,high,1.0
+KGZ,KG,Kyrgyz Republic,25.76,2025.0,,medium,0.4212
+KHM,KH,Cambodia,22.56,2025.0,,medium,0.4372
+KIR,KI,Kiribati,54.03,2025.0,,medium,0.2798
+KNA,KN,St. Kitts and Nevis,54.46,2025.0,,medium,0.2777
+KOR,KR,"Korea, Rep.",66.68,2025.0,,low,0.2166
+KWT,KW,Kuwait,53.75,2025.0,increased_monitoring,high,1.0
+LAO,LA,Lao PDR,28.03,2025.0,increased_monitoring,high,1.0
+LBN,LB,Lebanon,23.34,2025.0,increased_monitoring,high,1.0
+LBR,LR,Liberia,28.59,2025.0,,medium,0.407
+LBY,LY,Libya,17.17,2025.0,,medium,0.4642
+LCA,LC,St. Lucia,57.85,2025.0,,medium,0.2607
+LIE,LI,Liechtenstein,83.43,2025.0,,low,0.1328
+LKA,LK,Sri Lanka,42.33,2025.0,,medium,0.3383
+LSO,LS,Lesotho,42.51,2025.0,,medium,0.3374
+LTU,LT,Lithuania,68.61,2025.0,,low,0.2069
+LUX,LU,Luxembourg,86.88,2025.0,,low,0.1156
+LVA,LV,Latvia,63.57,2025.0,,low,0.2321
+MAC,MO,"Macao SAR, China",59.62,2025.0,,medium,0.2519
+MAR,MA,Morocco,37.9,2025.0,,medium,0.3605
+MCO,MC,Monaco,71.84,2025.0,,low,0.1908
+MDA,MD,Moldova,42.92,2025.0,,medium,0.3354
+MDG,MG,Madagascar,27.1,2025.0,,medium,0.4145
+MDV,MV,Maldives,41.31,2025.0,,medium,0.3434
+MEX,MX,Mexico,29.03,2025.0,,medium,0.4048
+MHL,MH,Marshall Islands,55.2,2025.0,,medium,0.274
+MKD,MK,North Macedonia,42.04,2025.0,,medium,0.3398
+MLI,ML,Mali,29.1,2025.0,,medium,0.4045
+MLT,MT,Malta,51.62,2025.0,,offshore,0.7
+MMR,MM,Myanmar,21.71,2025.0,call_for_action,high,1.0
+MNE,ME,Montenegro,49.57,2025.0,,medium,0.3021
+MNG,MN,Mongolia,38.99,2025.0,,medium,0.355
+MOZ,MZ,Mozambique,25.95,2025.0,,medium,0.4202
+MRT,MR,Mauritania,28.97,2025.0,,medium,0.4051
+MUS,MU,Mauritius,55.96,2025.0,,offshore,0.7
+MWI,MW,Malawi,34.69,2025.0,,medium,0.3765
+MYS,MY,Malaysia,59.42,2025.0,,medium,0.2529
+NAM,NA,Namibia,51.03,2025.0,,medium,0.2949
+NCL,NC,New Caledonia,50.81,2025.0,,medium,0.2959
+NER,NE,Niger,33.18,2025.0,,medium,0.3841
+NGA,NG,Nigeria,26.5,2025.0,,medium,0.4175
+NIC,NI,Nicaragua,20.21,2025.0,,medium,0.449
+NLD,NL,Netherlands,85.85,2025.0,,low,0.1208
+NOR,NO,Norway,86.98,2025.0,,low,0.1151
+NPL,NP,Nepal,32.45,2025.0,increased_monitoring,high,1.0
+NRU,NR,Naoero,57.25,2025.0,,medium,0.2637
+NZL,NZ,New Zealand,86.1,2025.0,,low,0.1195
+OMN,OM,Oman,58.19,2025.0,,medium,0.2591
+PAK,PK,Pakistan,26.49,2025.0,,medium,0.4176
+PAN,PA,Panama,36.8,2025.0,,offshore,0.7
+PER,PE,Peru,32.81,2025.0,,medium,0.3859
+PHL,PH,Philippines,36.47,2025.0,,medium,0.3676
+PLW,PW,Palau,58.4,2025.0,,medium,0.258
+PNG,PG,Papua New Guinea,32.33,2025.0,increased_monitoring,high,1.0
+POL,PL,Poland,65.16,2025.0,,low,0.2242
+PRI,PR,Puerto Rico (US),58.98,2025.0,,medium,0.2551
+PRK,KP,"Korea, Dem. People's Rep.",16.73,2025.0,call_for_action,high,1.0
+PRT,PT,Portugal,63.62,2025.0,,low,0.2319
+PRY,PY,Paraguay,27.73,2025.0,,medium,0.4113
+PSE,PS,West Bank and Gaza,36.26,2025.0,,medium,0.3687
+PYF,PF,French Polynesia,44.06,2025.0,,medium,0.3297
+QAT,QA,Qatar,65.81,2025.0,,low,0.2209
+ROU,RO,Romania,47.99,2025.0,,medium,0.31
+RUS,RU,Russian Federation,28.21,2025.0,,medium,0.4089
+RWA,RW,Rwanda,60.88,2025.0,,low,0.2456
+SAU,SA,Saudi Arabia,64.29,2025.0,,low,0.2285
+SDN,SD,Sudan,16.35,2025.0,,medium,0.4682
+SEN,SN,Senegal,51.07,2025.0,,medium,0.2946
+SGP,SG,Singapore,87.83,2025.0,,low,0.1109
+SLB,SB,Solomon Islands,44.92,2025.0,,medium,0.3254
+SLE,SL,Sierra Leone,32.23,2025.0,,medium,0.3888
+SLV,SV,El Salvador,37.0,2025.0,,medium,0.365
+SMR,SM,San Marino,71.84,2025.0,,low,0.1908
+SOM,SO,"Somalia, Fed. Rep.",13.92,2025.0,,medium,0.4804
+SRB,RS,Serbia,35.9,2025.0,,medium,0.3705
+SSD,SS,South Sudan,5.76,2025.0,increased_monitoring,high,1.0
+STP,ST,Sao Tome and Principe,50.63,2025.0,,medium,0.2969
+SUR,SR,Suriname,40.34,2025.0,,medium,0.3483
+SVK,SK,Slovak Republic,49.17,2025.0,,medium,0.3041
+SVN,SI,Slovenia,60.69,2025.0,,low,0.2465
+SWE,SE,Sweden,87.48,2025.0,,low,0.1126
+SWZ,SZ,Eswatini,31.91,2025.0,,medium,0.3905
+SYC,SC,Seychelles,72.77,2025.0,,low,0.1861
+SYR,SY,Syrian Arab Republic,15.41,2025.0,increased_monitoring,high,1.0
+TCD,TD,Chad,20.98,2025.0,,medium,0.4451
+TGO,TG,Togo,33.82,2025.0,,medium,0.3809
+THA,TH,Thailand,38.05,2025.0,,medium,0.3598
+TJK,TJ,Tajikistan,22.75,2025.0,,medium,0.4362
+TKM,TM,Turkmenistan,21.69,2025.0,,medium,0.4415
+TLS,TL,Timor-Leste,40.16,2025.0,,medium,0.3492
+TON,TO,Tonga,39.63,2025.0,,medium,0.3518
+TTO,TT,Trinidad and Tobago,41.21,2025.0,,medium,0.3439
+TUN,TN,Tunisia,43.93,2025.0,,medium,0.3303
+TUR,TR,Turkiye,37.39,2025.0,,medium,0.363
+TUV,TV,Tuvalu,59.8,2025.0,,medium,0.251
+TZA,TZ,Tanzania,41.31,2025.0,,medium,0.3434
+UGA,UG,Uganda,25.75,2025.0,,medium,0.4212
+UKR,UA,Ukraine,34.11,2025.0,,medium,0.3795
+URY,UY,Uruguay,79.43,2025.0,,low,0.1528
+USA,US,United States,65.5,2025.0,,low,0.2225
+UZB,UZ,Uzbekistan,34.06,2025.0,,medium,0.3797
+VCT,VC,St. Vincent and the Grenadines,62.62,2025.0,,low,0.2369
+VEN,VE,"Venezuela, RB",16.87,2025.0,increased_monitoring,high,1.0
+VGB,,VGB,,,increased_monitoring,high,1.0
+VIR,VI,Virgin Islands (U.S.),46.65,2025.0,,medium,0.3168
+VNM,VN,Viet Nam,45.9,2025.0,increased_monitoring,high,1.0
+VUT,VU,Vanuatu,44.38,2025.0,,medium,0.3281
+WSM,WS,Samoa,61.32,2025.0,,low,0.2434
+XKX,XK,Kosovo,42.8,2025.0,,medium,0.336
+YEM,YE,"Yemen, Rep.",14.17,2025.0,increased_monitoring,high,1.0
+ZAF,ZA,South Africa,45.35,2025.0,,medium,0.3232
+ZMB,ZM,Zambia,38.86,2025.0,,medium,0.3557
+ZWE,ZW,Zimbabwe,21.98,2025.0,,medium,0.4401

@@ -40,7 +40,7 @@ _F = FeatureSpec
 
 FEATURES: list[FeatureSpec] = [
     # ------------------------------------------------------------------ invoice / price
-    _F("price_log_ratio", "invoice", "row", "trade", "log of unit price over the HS reference price (signed)", (T_OVER, T_UNDER)),
+    _F("price_log_ratio", "invoice", "row", "trade", "log of unit price over the published HS reference price, moved by the public monthly index where there is one (signed)", (T_OVER, T_UNDER)),
     _F("price_z", "invoice", "row", "trade", "price_log_ratio divided by the HS reference dispersion (signed z-score)", (T_OVER, T_UNDER)),
     _F("price_abs_z", "invoice", "row", "trade", "absolute price z-score", (T_OVER, T_UNDER, T_MISDESC)),
     _F("price_abs_z_declared_hs", "invoice", "row", "cross", "absolute price z-score against the reference of the HS code declared to customs", (T_MISDESC,)),
@@ -67,7 +67,7 @@ FEATURES: list[FeatureSpec] = [
     _F("hs_heading_mismatch", "shipment", "row", "cross", "invoice and customs HS codes differ in the 4-digit heading", (T_MISDESC,)),
     _F("hs_chapter_mismatch", "shipment", "row", "cross", "invoice and customs HS codes differ in the 2-digit chapter", (T_MISDESC,)),
     _F("n_transshipments", "shipment", "row", "trade", "number of transshipment stops", (T_ROUTE,)),
-    _F("route_detour_ratio", "shipment", "row", "trade", "route length over the direct distance", (T_ROUTE,)),
+    _F("route_detour_ratio", "shipment", "row", "trade", "route length over the direct distance (sea-route distances in the real world)", (T_ROUTE,)),
     _F("route_via_high_risk", "shipment", "row", "trade", "number of stops in listed high-risk jurisdictions", (T_ROUTE,)),
     _F("route_via_ftz", "shipment", "row", "trade", "number of stops in free-trade-zone / offshore jurisdictions", (T_ROUTE,)),
     _F("route_max_stop_risk", "shipment", "row", "trade", "highest jurisdiction risk score among the stops", (T_ROUTE,)),

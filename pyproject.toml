@@ -26,6 +26,7 @@ dependencies = [
 dev = ["pytest>=8.0"]
 privacy = ["opacus>=1.5"]
 dashboard = ["streamlit>=1.36"]
+realdata = ["searoute>=1.6", "openpyxl>=3.1"]  # only to rebuild src/tbml/data/real_world/ (scripts/build_real_world.py)
 
 [tool.setuptools.packages.find]
 where = ["src"]

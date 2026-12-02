@@ -138,7 +138,12 @@ SHIP_SPEED_KNOTS = 14.0
 
 @dataclass
 class World:
-    """Public reference data plus fast lookup arrays used by the generator."""
+    """Public reference data plus fast lookup arrays used by the generator.
+
+    ``kind`` is ``"fictional"`` (the invented world below) or ``"real"`` (real countries, ports,
+    prices, exchange rates and trade flows; see ``tbml.data.realworld``). The optional fields are
+    only set for the real world.
+    """
 
     countries: pd.DataFrame  # indexed by country code
     ports: pd.DataFrame  # indexed by port code
@@ -146,6 +151,17 @@ class World:
     fx: dict[str, float]
     distance_nm: np.ndarray  # [n_countries, n_countries]
     hub_idx: np.ndarray  # country indices that are transshipment hubs
+    kind: str = "fictional"
+    #: months of the data period (real world): columns of the price paths
+    months: pd.PeriodIndex | None = None
+    #: [n_hs, n_months] log price relative to ``hs.ref_price_usd`` (the legitimate market path)
+    true_log_index: np.ndarray | None = None
+    #: [n_hs, n_months] public monthly price index a detector can use (0 = none published)
+    published_log_index: np.ndarray | None = None
+    #: monthly exchange rates: index month (Period), columns currency, values USD per unit
+    fx_monthly: pd.DataFrame | None = None
+    #: [n_countries (exporter), n_countries (importer), n_hs] trade value in USD
+    flows: np.ndarray | None = None
 
     @property
     def country_codes(self) -> np.ndarray:
@@ -156,6 +172,41 @@ class World:
 
     def hs_index(self, codes) -> np.ndarray:
         return self.hs.index.get_indexer(pd.Index(codes))
+
+    def short_name(self, code: str) -> str:
+        """Country name as used in synthetic company and bank names."""
+        if "short_name" in self.countries.columns:
+            return str(self.countries.at[code, "short_name"])
+        return str(self.countries.at[code, "name"]).split()[0]
+
+    def usd_rate(self, currency, dates) -> np.ndarray:
+        """USD per unit of ``currency`` (array) in the month of ``dates`` (array); static rates if no monthly table."""
+        currency = pd.Index(np.asarray(currency, dtype=object))
+        if self.fx_monthly is None:
+            return currency.map(self.fx).to_numpy(dtype=float)
+        return monthly_rate(self.fx_monthly, currency, dates)
+
+
+def month_positions(index: pd.PeriodIndex, dates) -> np.ndarray:
+    """Row of ``index`` (monthly periods) for every date; dates outside it use the nearest end."""
+    months = pd.DatetimeIndex(pd.to_datetime(np.asarray(dates))).to_period("M")
+    pos = index.get_indexer(months)
+    missing = pos < 0
+    if missing.any():
+        before = np.asarray(months < index[0])
+        pos = np.where(missing, np.where(before, 0, len(index) - 1), pos)
+    return pos
+
+
+def monthly_rate(table: pd.DataFrame, currency, dates) -> np.ndarray:
+    """Look up USD per unit by (currency, month); NaN for an unknown currency."""
+    pos = month_positions(table.index, dates)
+    col = table.columns.get_indexer(pd.Index(np.asarray(currency, dtype=object)))
+    values = table.to_numpy(dtype=float)
+    out = np.full(len(pos), np.nan)
+    ok = col >= 0
+    out[ok] = values[pos[ok], col[ok]]
+    return out
 
 
 def haversine_nm(lat1, lon1, lat2, lon2) -> np.ndarray:
@@ -215,8 +266,26 @@ def published_hs_reference(world: World, rng: np.random.Generator, error: float)
     Real reference prices are estimated from trade statistics, so they carry
     estimation error. ``error`` is the relative noise on the median; the
     dispersion estimate gets about three times that noise.
+
+    In the real world the published table is real: last year's trade statistics
+    (``published_price_usd``, ``published_log_sigma``), so its error is the real
+    gap between those statistics and this period's market; ``rng`` is not used.
     """
     hs = world.hs
+    if world.kind == "real":
+        ref = pd.DataFrame(
+            {
+                "hs_code": hs.index,
+                "description": hs["description"].to_numpy(),
+                "chapter": hs["chapter"].to_numpy(),
+                "sector": hs["sector"].to_numpy(),
+                "unit": hs["unit"].to_numpy(),
+                "ref_price_usd": hs["published_price_usd"].to_numpy(dtype=float).round(6),
+                "ref_log_sigma": hs["published_log_sigma"].to_numpy(dtype=float).round(4),
+                "kg_per_unit": hs["kg_per_unit"].to_numpy(),
+            }
+        )
+        return ref
     ref = pd.DataFrame(
         {
             "hs_code": hs.index,
@@ -232,6 +301,40 @@ def published_hs_reference(world: World, rng: np.random.Generator, error: float)
     ref["ref_price_usd"] = ref["ref_price_usd"].round(6)
     ref["ref_log_sigma"] = ref["ref_log_sigma"].round(4)
     return ref
+
+
+def published_price_index(world: World) -> pd.DataFrame | None:
+    """Public monthly price index per HS code and month (real world only).
+
+    Goods with a published monthly commodity price (World Bank) get last month's
+    price relative to the reference table's year; the others get 0, i.e. the
+    reference table is used as it is.
+    """
+    if world.published_log_index is None or world.months is None:
+        return None
+    n_hs, n_months = world.published_log_index.shape
+    return pd.DataFrame(
+        {
+            "hs_code": np.repeat(world.hs.index.to_numpy(), n_months),
+            "month": np.tile(world.months.astype(str).to_numpy(), n_hs),
+            "log_index": world.published_log_index.reshape(-1).round(6),
+        }
+    )
+
+
+def sea_distance_table(world: World) -> pd.DataFrame | None:
+    """Country-to-country sea distances (real world only; the fictional world uses great circles)."""
+    if world.kind != "real":
+        return None
+    codes = world.country_codes
+    n = len(codes)
+    return pd.DataFrame(
+        {
+            "from_country": np.repeat(codes, n),
+            "to_country": np.tile(codes, n),
+            "nm": world.distance_nm.reshape(-1).round(1),
+        }
+    )
 
 
 def route_distance_nm(world: World, path_idx: list[int]) -> float:

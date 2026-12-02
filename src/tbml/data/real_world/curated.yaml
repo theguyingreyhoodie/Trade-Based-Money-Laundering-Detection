@@ -1,0 +1,158 @@
+# Hand-curated inputs of the real-calibrated world.
+#
+# scripts/build_real_world.py reads this file, downloads the public statistics listed in
+# SOURCES.md and writes the derived tables next to it (countries.csv, ports.csv, products.csv,
+# price_paths.csv, fx_monthly.csv, trade_flows.csv, sea_distances.csv). The generator only reads
+# the derived tables, so runs and tests need no network access.
+#
+# Everything a person decided (which countries, which port, which lists) is in this file, with
+# its source. Everything measured comes from the downloads.
+
+retrieved: "2026-12-02"
+reference_year: 2023          # trade flows, true price levels and spreads
+published_year: 2022          # the year whose statistics the detector's reference table uses
+drift_year: 2024              # second annual point for goods without a monthly price series
+fx_months: ["2022-01", "2025-06"]   # payments run up to six months past the last invoice
+
+fatf:
+  as_of: "2026-10-30"
+  source: >-
+    FATF, High-Risk Jurisdictions subject to a Call for Action and Jurisdictions under Increased
+    Monitoring, 30 October 2026 (plenary outcomes), as republished in the New Zealand Police FIU
+    advisory "Advisory regarding financial dealings with locations of specific concern",
+    18 November 2026. The FATF website blocks scripted downloads, so the lists are copied here.
+  call_for_action: [PRK, IRN, MMR]
+  increased_monitoring: [AGO, BOL, BIH, CMR, HTI, IRQ, KEN, KWT, LAO, LBN, NPL, PNG, SSD, SYR, VEN, VNM, VGB, YEM]
+  removed_october_2026: [BGR, CIV, COD, MCO]
+
+offshore:
+  # Jurisdictions in the "offshore" tier: offshore financial centres and free-zone hubs. The
+  # generator places more shell companies and payer vehicles there and uses their ports for the
+  # free-zone stops of the high-risk-routing typology; route_via_ftz counts stops there. Hong Kong
+  # and Singapore are low-risk hubs here, as in the fictional design (their supervision is rated
+  # high quality in the FSF list).
+  source: >-
+    Financial Stability Forum, press release of 26 May 2000 grouping offshore financial centres:
+    The Bahamas, Cyprus, Mauritius and Panama in Group III, Malta in Group II (Hong Kong and
+    Singapore are in Group I and are treated here as ordinary hubs). The FSF retired the list in
+    2005; it is used here only as a public classification. United Arab Emirates: free-zone hub
+    (dozens of free zones, the Jebel Ali Free Zone among the largest; UAE Ministry of Economy,
+    "Company registrars in free zones"). Panama also hosts the Colon Free Zone. Treating
+    free-zone hubs and offshore centres as one tier is a modelling choice of this project.
+  members: [ARE, PAN, CYP, MLT, MUS, BHS]
+
+hubs:
+  # Main transshipment hubs (legitimate stopovers). Source: UNCTAD Review of Maritime Transport
+  # and port transshipment statistics; one main port per country is a simplification.
+  members: [SGP, MYS, HKG, KOR, LKA, ARE, OMN, EGY, ESP, MAR, MLT, PAN, NLD]
+
+risk_score:
+  # Public jurisdiction risk used by features and rules (0..1):
+  #   FATF call for action or increased monitoring       -> 1.00
+  #   offshore tier (above)                               -> 0.70
+  #   otherwise 0.05 + 0.50 * (1 - CC / 100), where CC is the World Bank Worldwide Governance
+  #   Indicators "Control of Corruption" score (0-100, latest year).
+  # The fictional world used low 0.10, medium 0.35, offshore 0.70, high 1.00; this keeps that scale.
+  listed: 1.00
+  offshore: 0.70
+  base: 0.05
+  span: 0.50
+  medium_below_cc: 60          # risk tier "medium" when CC is below this (and not listed / offshore)
+
+currencies:
+  # Invoice currency of a country's firms besides USD. Most trade outside Europe, Japan and China
+  # is invoiced in US dollars (dominant-currency invoicing), so other countries use USD.
+  EUR: [DEU, NLD, BEL, FRA, ITA, ESP, CYP, MLT]
+  GBP: [GBR]
+  JPY: [JPN]
+  CNY: [CHN]
+  extra_fx: [AED]              # used by third-party payments; pegged at 3.6725 per USD
+
+# code: [Comtrade code, name, short name used in synthetic company names, region, main port
+#        (UN/LOCODE as in the searoute port dataset)]
+countries:
+  CHN: [156, China, China, EAS, CNSHA]
+  JPN: [392, Japan, Japan, EAS, JPTYO]
+  KOR: [410, Republic of Korea, Korea, EAS, KRPUS]
+  HKG: [344, "Hong Kong, China", Hong Kong, EAS, HKHKG]
+  SGP: [702, Singapore, Singapore, SEA, SGSIN]
+  MYS: [458, Malaysia, Malaysia, SEA, MYPKG]
+  THA: [764, Thailand, Thailand, SEA, THLCH]
+  VNM: [704, Viet Nam, Vietnam, SEA, VNSGN]
+  IDN: [360, Indonesia, Indonesia, SEA, IDJKT]
+  PHL: [608, Philippines, Philippines, SEA, PHMNL]
+  MMR: [104, Myanmar, Myanmar, SEA, MMRGN]
+  IND: [699, India, India, SAS, INNSA]
+  BGD: [50, Bangladesh, Bangladesh, SAS, BDCGP]
+  PAK: [586, Pakistan, Pakistan, SAS, PKKHI]
+  LKA: [144, Sri Lanka, Sri Lanka, SAS, LKCMB]
+  ARE: [784, United Arab Emirates, Emirates, MEA, AEJEA]
+  SAU: [682, Saudi Arabia, Saudi, MEA, SAJED]
+  KWT: [414, Kuwait, Kuwait, MEA, KWSWK]
+  IRQ: [368, Iraq, Iraq, MEA, IQUQR]
+  IRN: [364, Iran, Iran, MEA, IRBND]
+  OMN: [512, Oman, Oman, MEA, OMSLL]
+  TUR: [792, Türkiye, Turkiye, MEA, TRAMR]
+  LBN: [422, Lebanon, Lebanon, MEA, LBBEY]
+  EGY: [818, Egypt, Egypt, MEA, EGPSD]
+  DEU: [276, Germany, Germany, EUR, DEHAM]
+  NLD: [528, Netherlands, Netherlands, EUR, NLRTM]
+  BEL: [56, Belgium, Belgium, EUR, BEANR]
+  FRA: [251, France, France, EUR, FRLEH]
+  GBR: [826, United Kingdom, Britain, EUR, GBFXT]
+  ITA: [380, Italy, Italy, EUR, ITGOA]
+  ESP: [724, Spain, Spain, EUR, ESALG]
+  POL: [616, Poland, Poland, EUR, PLGDN]
+  CYP: [196, Cyprus, Cyprus, EUR, CYLMS]
+  MLT: [470, Malta, Malta, EUR, MTMAR]
+  ZAF: [710, South Africa, South Africa, AFR, ZADUR]
+  NGA: [566, Nigeria, Nigeria, AFR, NGLOS]
+  KEN: [404, Kenya, Kenya, AFR, KEMBA]
+  AGO: [24, Angola, Angola, AFR, AOLAD]
+  CMR: [120, Cameroon, Cameroon, AFR, CMDLA]
+  GHA: [288, Ghana, Ghana, AFR, GHTEM]
+  MAR: [504, Morocco, Morocco, AFR, MATNG]
+  MUS: [480, Mauritius, Mauritius, AFR, MUPLU]
+  USA: [842, United States, America, NAM, USLAX]
+  CAN: [124, Canada, Canada, NAM, CAVAN]
+  MEX: [484, Mexico, Mexico, NAM, MXZLO]
+  BRA: [76, Brazil, Brazil, LAC, BRSSZ]
+  ARG: [32, Argentina, Argentina, LAC, ARBUE]
+  CHL: [152, Chile, Chile, LAC, CLSAI]
+  PER: [604, Peru, Peru, LAC, PECLL]
+  COL: [170, Colombia, Colombia, LAC, COCTG]
+  PAN: [591, Panama, Panama, LAC, PAONX]
+  VEN: [862, Venezuela, Venezuela, LAC, VEPBL]
+  BHS: [44, Bahamas, Bahamas, LAC, BSFPO]
+  VGB: [92, British Virgin Islands, Virgin Islands, LAC, VGTOV]
+  AUS: [36, Australia, Australia, OCE, AUMEL]
+
+# World Bank Commodity Price Data (Pink Sheet), monthly prices: series used as the monthly path of
+# a product's price. Products without a series move along the line through their 2023 and 2024
+# annual unit values. Diesel has no Pink Sheet series and follows crude oil (a proxy).
+monthly_series:
+  "270900": ["Crude oil, average"]
+  "271019": ["Crude oil, average"]
+  "090111": ["Coffee, Arabica", "Coffee, Robusta"]
+  "151190": ["Palm oil"]
+  "100630": ["Rice, Thai 5%"]
+  "080390": ["Banana, Europe"]
+  "020230": ["Beef"]
+  "030617": ["Shrimps, Mexican"]
+  "170199": ["Sugar, world"]
+  "520100": ["Cotton, A Index"]
+  "310210": ["Urea"]
+  "260111": ["Iron ore, cfr spot"]
+  "740311": ["Copper"]
+  "760110": ["Aluminum"]
+  "710812": ["Gold"]
+
+products:
+  # Limits on the measured price spread (log units). Spreads in trade statistics are inflated by
+  # quantity-reporting errors; values outside this range are clipped and listed in SOURCES.md.
+  sigma_min: 0.08
+  sigma_max: 1.20
+  min_pair_value_usd: 250000   # bilateral flows smaller than this are ignored when measuring spread
+  # use Comtrade's own quantity unit only when its weight per unit is within this factor of the
+  # catalogue's; otherwise price per kg times the catalogue weight per unit
+  unit_weight_tolerance: 3.0

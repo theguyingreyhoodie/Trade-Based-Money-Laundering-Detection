@@ -19,9 +19,17 @@ logging:
   level: INFO
 
 # -----------------------------------------------------------------------------
-# Phase 1: synthetic trade data generator (see docs/data_generator.md)
+# Phase 1: trade data generator (see docs/data_generator.md)
 # -----------------------------------------------------------------------------
 data:
+  # real:      real countries, ports, sea distances, prices, price paths, exchange rates, trade
+  #            corridors and FATF / governance risk (src/tbml/data/real_world/, built from public
+  #            statistics by scripts/build_real_world.py); companies, trades and laundering are simulated
+  # fictional: the original invented world of 35 jurisdictions and 49 goods (ablation; --profile fictional)
+  world: real
+  real_world:
+    company_weight_power: 0.5        # firms per country follow (its trade in the 49 goods) ** power
+    unrecorded_corridor_weight: 0.002  # weight of a supplier country with no recorded trade in the goods
   n_trades: 60000
   start_date: "2023-01-01"
   end_date: "2024-12-31"
@@ -41,7 +49,7 @@ data:
 
   entities:
     n_companies: 3000
-    n_banks: 45                 # at least one per jurisdiction; extra banks follow trade weight
+    n_banks: 80                 # at least one per jurisdiction (55 real ones); extra banks follow trade weight
     n_shipping_lines: 10
     n_finance_houses: 25        # benign third-party payers (factoring / trade finance)
     role_shares: {exporter: 0.33, importer: 0.37, trader: 0.30}
@@ -78,7 +86,7 @@ data:
     ring_trade_rate: 0.006
     feeder_stop_rate: 0.03      # extra regional stop at a non-hub port
     unrelated_payer_rate: 0.012 # paid by an unrelated but legitimate third party
-    same_region_preference: 3.0
+    same_region_preference: 3.0     # fictional world only (real corridors come from trade flows)
     pair_price_effect: 0.5      # persistent pair-level price level, in units of the HS sigma
     trade_price_noise: 0.75     # trade-level noise, in units of the HS sigma (Student-t, df=5)
     monthly_price_drift: 0.02   # per-HS random walk (legitimate price volatility)
@@ -109,7 +117,7 @@ data:
     customs_value_adjust_rate: 0.01
     duplicate_row_rate: 0.002   # exact duplicate rows in the raw tables
     messy_code_rate: 0.01       # stray whitespace / lower-case codes
-    reference_price_error: 0.03 # estimation error of the published HS reference prices
+    reference_price_error: 0.03 # fictional world only: estimation error of the published HS reference prices
 
   typologies:                   # manipulation strength; "subtle_share" cases sit near benign behaviour
     subtle_share: 0.25
@@ -258,6 +266,12 @@ scoring:
 # Profiles: dotted-key overrides applied with --profile <name>
 # -----------------------------------------------------------------------------
 profiles:
+  fictional:                    # ablation: the original invented world, written to separate folders
+    data.world: fictional
+    data.entities.n_banks: 45
+    paths.data_dir: data/fictional_world
+    paths.artifacts_dir: artifacts/fictional_world
+    paths.results_dir: results/fictional_world
   quick:                        # minutes, for smoke runs and CI
     project.seeds: [0]
     data.n_trades: 12000

@@ -15,6 +15,7 @@ import pandas as pd
 
 from tbml.config import Config
 from tbml.data.entities import Entities
+from tbml.data.realworld import trade_pattern
 from tbml.data.reference import SECTORS, World
 
 #: spec columns every trade starts from
@@ -29,7 +30,15 @@ def empty_spec() -> pd.DataFrame:
 
 
 def build_price_index(rng: np.random.Generator, world: World, n_months: int, monthly_sd: float) -> np.ndarray:
-    """Per-HS log price index: a monthly random walk (legitimate market moves)."""
+    """Per-HS log price index: legitimate market moves.
+
+    Fictional world: a monthly random walk. Real world: the real monthly path of each
+    good (World Bank commodity prices, or the line through its annual unit values).
+    """
+    if world.true_log_index is not None:
+        if world.true_log_index.shape[1] != n_months:
+            raise ValueError("real price paths do not match the data period")
+        return world.true_log_index.copy()
     steps = rng.normal(0.0, monthly_sd, size=(len(world.hs), n_months))
     steps[:, 0] = 0.0
     return np.cumsum(steps, axis=1)
@@ -55,6 +64,8 @@ def build_relationships(rng: np.random.Generator, world: World, ents: Entities, 
     exp_size = exporters["size"].to_numpy()
     exp_products = exporters["products"].to_numpy()
     hs_sector = world.hs["sector"].to_dict()
+    pattern = trade_pattern(world, cfg)
+    exp_cidx = world.country_index(exp_country)
 
     rows: list[tuple] = []
     for imp_id, imp in importers.iterrows():
@@ -65,14 +76,21 @@ def build_relationships(rng: np.random.Generator, world: World, ents: Entities, 
         if not len(cand):
             continue
         k = min(len(cand), 1 + int(rng.poisson(max(0.0, lcfg.suppliers_per_importer_mean - 1.0))))
-        w = exp_size[cand] * np.where(exp_region[cand] == imp["region"], lcfg.same_region_preference, 1.0)
+        if pattern is None:
+            w = exp_size[cand] * np.where(exp_region[cand] == imp["region"], lcfg.same_region_preference, 1.0)
+        else:  # real world: suppliers follow the importer country's real sources for these goods
+            imp_c = int(world.country_index([imp["country"]])[0])
+            w = pattern.supplier_weights(exp_cidx[cand], exp_sec[cand], exp_size[cand], imp_c, want)
         chosen = rng.choice(cand, size=k, replace=False, p=w / w.sum())
         for e in chosen:
             tradable = [h for h in exp_products[e] if hs_sector[h] in imp["sectors"]]
             if not tradable:
                 continue
             n_prod = min(len(tradable), int(rng.integers(1, 3)))
-            picks = rng.choice(tradable, size=n_prod, replace=False)
+            if pattern is None:
+                picks = rng.choice(tradable, size=n_prod, replace=False)
+            else:
+                picks = rng.choice(tradable, size=n_prod, replace=False, p=pattern.pair_product_p(int(exp_cidx[e]), imp_c, tradable))
             weight = np.sqrt(exp_size[e] * imp["size"]) * rng.lognormal(0.0, 0.8)
             effect = rng.normal()
             for h in picks:
@@ -153,6 +171,8 @@ def spot_specs(rng: np.random.Generator, world: World, ents: Entities, cfg: Conf
     imp_reg = importers["registration_date"].to_numpy()
     exp_w = np.sqrt(exporters["size"].to_numpy())
     hs_sector = world.hs["sector"].to_dict()
+    pattern = trade_pattern(world, cfg)
+    imp_cidx = world.country_index(imp_country)
     rows: list[dict] = []
     for e in rng.choice(len(exporters), size=n, p=exp_w / exp_w.sum()):
         ex = exporters.iloc[e]
@@ -160,7 +180,11 @@ def spot_specs(rng: np.random.Generator, world: World, ents: Entities, cfg: Conf
         cand = np.flatnonzero(imp_sec[:, sec_pos[hs_sector[hs]]] & (imp_country != ex["country"]) & (imp_ids != exporters.index[e]))
         if not len(cand):
             continue
-        i = int(rng.choice(cand, p=imp_w[cand] / imp_w[cand].sum()))
+        if pattern is None:
+            w = imp_w[cand]
+        else:  # real world: buyers follow where the exporter country's goods really go
+            w = pattern.buyer_weights(int(world.country_index([ex["country"]])[0]), hs, imp_cidx[cand], imp_w[cand])
+        i = int(rng.choice(cand, p=w / w.sum()))
         lo = max(start, ex["registration_date"] + pd.Timedelta(days=30), pd.Timestamp(imp_reg[i]) + pd.Timedelta(days=30))
         date = start + pd.Timedelta(days=int(rng.integers(0, (end - start).days + 1)))
         if date < lo:  # a party did not exist yet: no deal (keeps trades per day flat over time)
