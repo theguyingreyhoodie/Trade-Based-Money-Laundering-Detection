@@ -17,7 +17,7 @@ from tbml.eval.metrics import N_CLASSES
 from tbml.features.dictionary import FEATURE_NAMES
 from tbml.fl.boundary import BoundarySpec
 from tbml.fl.client import make_client_app
-from tbml.fl.data import prepare_clients, run_fingerprint, scenario_dir
+from tbml.fl.data import load_client, prepare_clients, run_fingerprint, scenario_dir
 from tbml.fl.extensions import N_SLOT
 from tbml.fl.partition import Scenario
 from tbml.fl.server import AuditSink, RunState, make_strategy, run_rounds
@@ -92,6 +92,8 @@ def run_federated(
     tag: str = "",
     save: bool = True,
     keep_weights: bool = False,
+    client_root: str | Path | None = None,
+    partition: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Simulate one federation and return (and optionally save) its results.
 
@@ -102,13 +104,27 @@ def run_federated(
     ``{"dp": {...}}``, ``{"poison": {...}}``, ``{"norm_clip": float}``.
     ``audit_sink`` receives every model-hash audit entry as it is produced
     (used to register hashes on the evidence ledger).
+
+    ``client_root`` runs a federation on client files prepared elsewhere
+    (``clients/client_<i>.npz``, e.g. the Korea Customs offices) instead of
+    partitioning the generated trades; ``partition`` is then their summary
+    (``tbml.fl.partition.partition_summary``). Such runs are not saved here.
     """
     options = dict(options or {})
     rounds = int(cfg.fl.rounds if rounds is None else rounds)
-    partition = prepare_clients(cfg, seed, scenario)
-    root = scenario_dir(cfg, seed, scenario)
+    external = client_root is not None
+    if external:
+        root = Path(client_root)
+        feature_names = list(load_client(root, 0).feature_names)
+        if partition is None:
+            raise ValueError("client_root needs the partition summary")
+        save = False
+    else:
+        partition = prepare_clients(cfg, seed, scenario)
+        root = scenario_dir(cfg, seed, scenario)
+        feature_names = list(FEATURE_NAMES)
     n_clients = scenario.n_clients
-    n_features = len(FEATURE_NAMES)
+    n_features = len(feature_names)
 
     template = make_model(cfg, n_features, seed=derive_seed(seed, "fl-init") % (2**31))
     names = [name for name, _, _ in weight_spec(template)]
@@ -182,7 +198,7 @@ def run_federated(
 
     result: dict[str, Any] = {
         "seed": seed,
-        "fingerprint": run_fingerprint(cfg, seed),
+        "fingerprint": None if external else run_fingerprint(cfg, seed),
         "scenario": scenario.to_dict(),
         "strategy": strategy,
         "tag": tag,

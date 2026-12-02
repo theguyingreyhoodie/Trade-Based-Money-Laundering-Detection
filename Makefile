@@ -5,13 +5,14 @@ PY      ?= .venv/bin/python
 PROFILE ?=
 ARGS    := $(if $(PROFILE),--profile $(PROFILE),)
 
-.PHONY: help setup chain-install chain-compile chain-up chain-down data features baselines fl \
-        fl-experiments ledger ledger-check alerts stretch evaluate test all quick dashboard clean
+.PHONY: help setup chain-install chain-compile chain-up chain-down real-world data features baselines fl \
+        fl-experiments ledger ledger-check alerts stretch real-customs evaluate test all quick dashboard clean
 
 help:
 	@echo "setup           create .venv, install Python deps and the Hardhat project"
 	@echo "chain-up/down   start / stop the local Hardhat node (also started automatically)"
-	@echo "data            Phase 1  generate synthetic trade data for all seeds"
+	@echo "real-world      rebuild src/tbml/data/real_world/ from public statistics (needs .[realdata], network)"
+	@echo "data            Phase 1  generate trade data (real-calibrated world) for all seeds"
 	@echo "features        Phase 2  link records and build risk indicators"
 	@echo "baselines       Phase 3  rules engine + centralised ML"
 	@echo "fl              Phase 4  primary federated run"
@@ -20,6 +21,7 @@ help:
 	@echo "ledger-check    Phase 5  tamper demo and ledger benchmark"
 	@echo "alerts          Phase 6  risk scores and explainable alerts"
 	@echo "stretch         secure aggregation, DP-SGD, vertical-FL demo, poisoning defence"
+	@echo "real-customs    real-label check on Korea Customs declarations (offices as FL clients)"
 	@echo "evaluate        Phase 7  tables, plots, RESULTS.md"
 	@echo "all             everything above, in order (PROFILE=quick for a smoke run)"
 	@echo "test            pytest"
@@ -42,6 +44,9 @@ chain-up:
 
 chain-down:
 	$(PY) scripts/chain.py down
+
+real-world:
+	$(PY) scripts/build_real_world.py
 
 data:
 	$(PY) scripts/generate_data.py --all-seeds $(ARGS)
@@ -70,6 +75,9 @@ alerts:
 
 stretch:
 	$(PY) scripts/run_stretch.py $(ARGS)
+
+real-customs:
+	$(PY) scripts/run_real_customs.py --all-seeds $(ARGS)
 
 evaluate:
 	$(PY) scripts/evaluate.py $(ARGS)

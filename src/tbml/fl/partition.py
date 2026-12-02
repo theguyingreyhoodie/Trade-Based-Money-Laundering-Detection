@@ -14,6 +14,8 @@ Schemes
                also makes client sizes unequal.
 ``quantity``   quantity skew only: client sizes follow Dirichlet(alpha), the
                class mix is the same everywhere.
+``natural``    the data says who holds what (e.g. one client per customs office);
+               the client files are prepared by the caller, not by this module.
 """
 
 from __future__ import annotations
@@ -25,7 +27,7 @@ import numpy as np
 
 from tbml.data.typologies import TYPOLOGY_CLASSES
 
-SCHEMES = ("iid", "dirichlet", "quantity")
+SCHEMES = ("iid", "dirichlet", "quantity", "natural")
 
 
 @dataclass(frozen=True)
@@ -39,15 +41,15 @@ class Scenario:
     def __post_init__(self) -> None:
         if self.partition not in SCHEMES:
             raise ValueError(f"unknown partition scheme '{self.partition}' (choose from {SCHEMES})")
-        if self.partition != "iid" and (self.alpha is None or self.alpha <= 0):
+        if self.partition not in ("iid", "natural") and (self.alpha is None or self.alpha <= 0):
             raise ValueError(f"scheme '{self.partition}' needs alpha > 0")
         if self.n_clients < 2:
             raise ValueError("a federation needs at least 2 clients")
 
     @property
     def name(self) -> str:
-        if self.partition == "iid":
-            return f"n{self.n_clients}_iid"
+        if self.partition in ("iid", "natural"):
+            return f"n{self.n_clients}_{self.partition}"
         tag = "dir" if self.partition == "dirichlet" else "qty"
         return f"n{self.n_clients}_{tag}{self.alpha:g}"
 
@@ -55,6 +57,8 @@ class Scenario:
     def label(self) -> str:
         if self.partition == "iid":
             return f"IID, {self.n_clients} clients"
+        if self.partition == "natural":
+            return f"natural partition, {self.n_clients} clients"
         kind = "non-IID Dirichlet" if self.partition == "dirichlet" else "quantity skew"
         return f"{kind} α={self.alpha:g}, {self.n_clients} clients"
 
@@ -89,6 +93,8 @@ def partition_trades(typology: np.ndarray, scenario: Scenario, seed: int, min_sh
     k = scenario.n_clients
     rng = np.random.default_rng(seed)
 
+    if scenario.partition == "natural":
+        raise ValueError("a natural partition is given by the data; prepare the client files directly")
     if scenario.partition == "iid":
         owner = np.empty(n, dtype=np.int64)
         owner[rng.permutation(n)] = np.arange(n) % k

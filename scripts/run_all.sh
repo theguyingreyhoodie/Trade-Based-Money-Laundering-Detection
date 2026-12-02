@@ -16,7 +16,7 @@ if [[ -n "${PROFILE:-}" ]]; then ARGS+=(--profile "$PROFILE"); fi
 step() { printf '\n\033[1m==> %s\033[0m\n' "$*"; }
 run() { "$PY" "$@" ${ARGS[@]+"${ARGS[@]}"}; }
 
-step "Phase 1  synthetic trade data";              run scripts/generate_data.py --all-seeds
+step "Phase 1  trade data (data.world: real or fictional)"; run scripts/generate_data.py --all-seeds
 step "Phase 2  record linkage + risk indicators";  run scripts/build_features.py --all-seeds
 step "Phase 3  rules engine + centralised ML";     run scripts/run_baselines.py --all-seeds
 step "Phase 5  register trade documents";          run scripts/ledger_register.py
@@ -26,6 +26,9 @@ step "Phase 6  risk scores + explainable alerts";  run scripts/generate_alerts.p
 step "Phase 5  tamper demo + ledger benchmark";    run scripts/ledger_tamper_demo.py
                                                    run scripts/ledger_benchmark.py
 step "Stretch  secure agg, DP-SGD, VFL, defence";  run scripts/run_stretch.py
+if [[ "${PROFILE:-}" != "fictional" ]]; then
+  step "Real labels  Korea Customs declarations (offices as FL clients)"; run scripts/run_real_customs.py --all-seeds
+fi
 step "Phase 7  evaluation report";                 run scripts/evaluate.py
 
 step "Done. See results/RESULTS.md"
