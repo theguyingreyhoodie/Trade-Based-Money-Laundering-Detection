@@ -1,8 +1,9 @@
 # Risk score and explainable alerts
 
 Code: `src/tbml/explain/`. Script: `scripts/generate_alerts.py`. Outputs: `results/alerts/`.
-All numbers below are from the primary run (seed 0, 3 institutions, Dirichlet 0.5, global model of
-round 29) on the test period.
+All numbers below are from the primary run (seed 0, 3 institutions, Dirichlet 0.5) on the test period, on the original
+fictional world, where the scoring settings were chosen; they were kept unchanged for the real-calibrated world
+(current alert results: `results/alerts/report.md` and `results/RESULTS.md`, section 8).
 
 An alert is a prompt for human review. Nothing in this system decides that a trade is laundering.
 

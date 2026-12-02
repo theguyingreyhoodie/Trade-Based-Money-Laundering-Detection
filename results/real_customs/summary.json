@@ -1,0 +1,2292 @@
+{
+  "data": {
+    "source": "github.com/Seondong/Customs-Declaration-Datasets @ 20c10f1eb215",
+    "n": 54000,
+    "n_offices": 43,
+    "splits": {
+      "train": {
+        "n": 37385,
+        "fraud_rate": 0.21703891935268155,
+        "critical": 394
+      },
+      "val": {
+        "n": 8134,
+        "fraud_rate": 0.20949102532579297,
+        "critical": 78
+      },
+      "test": {
+        "n": 8481,
+        "fraud_rate": 0.2163659945761113,
+        "critical": 73
+      }
+    }
+  },
+  "features": [
+    {
+      "name": "value_log",
+      "group": "row",
+      "description": "log10 of the declared value (KRW)"
+    },
+    {
+      "name": "mass_log",
+      "group": "row",
+      "description": "log10 of the net mass (kg)"
+    },
+    {
+      "name": "unit_value_log",
+      "group": "row",
+      "description": "log10 of the value per kg"
+    },
+    {
+      "name": "tax_rate",
+      "group": "row",
+      "description": "tariff rate of the item (%)"
+    },
+    {
+      "name": "fta_claimed",
+      "group": "row",
+      "description": "a free-trade-agreement preferential rate is claimed"
+    },
+    {
+      "name": "origin_differs_departure",
+      "group": "row",
+      "description": "country of origin differs from country of departure (transshipment)"
+    },
+    {
+      "name": "origin_risk",
+      "group": "row",
+      "description": "public risk score of the country of origin"
+    },
+    {
+      "name": "departure_risk",
+      "group": "row",
+      "description": "public risk score of the country of departure"
+    },
+    {
+      "name": "courier_used",
+      "group": "row",
+      "description": "shipped through an express courier"
+    },
+    {
+      "name": "transport_mode_10",
+      "group": "row",
+      "description": "transport mode code 10"
+    },
+    {
+      "name": "transport_mode_40",
+      "group": "row",
+      "description": "transport mode code 40"
+    },
+    {
+      "name": "transport_mode_50",
+      "group": "row",
+      "description": "transport mode code 50"
+    },
+    {
+      "name": "import_type_11",
+      "group": "row",
+      "description": "import type code 11"
+    },
+    {
+      "name": "import_type_87",
+      "group": "row",
+      "description": "import type code 87"
+    },
+    {
+      "name": "import_type_94",
+      "group": "row",
+      "description": "import type code 94"
+    },
+    {
+      "name": "import_type_15",
+      "group": "row",
+      "description": "import type code 15"
+    },
+    {
+      "name": "import_type_89",
+      "group": "row",
+      "description": "import type code 89"
+    },
+    {
+      "name": "import_use_21",
+      "group": "row",
+      "description": "import use code 21"
+    },
+    {
+      "name": "import_use_11",
+      "group": "row",
+      "description": "import use code 11"
+    },
+    {
+      "name": "import_use_26",
+      "group": "row",
+      "description": "import use code 26"
+    },
+    {
+      "name": "payment_type_11",
+      "group": "row",
+      "description": "payment type code 11"
+    },
+    {
+      "name": "payment_type_43",
+      "group": "row",
+      "description": "payment type code 43"
+    },
+    {
+      "name": "payment_type_18",
+      "group": "row",
+      "description": "payment type code 18"
+    },
+    {
+      "name": "payment_type_14",
+      "group": "row",
+      "description": "payment type code 14"
+    },
+    {
+      "name": "origin_indicator_E",
+      "group": "row",
+      "description": "origin indicator code E"
+    },
+    {
+      "name": "origin_indicator_G",
+      "group": "row",
+      "description": "origin indicator code G"
+    },
+    {
+      "name": "origin_indicator_Y",
+      "group": "row",
+      "description": "origin indicator code Y"
+    },
+    {
+      "name": "origin_indicator_B",
+      "group": "row",
+      "description": "origin indicator code B"
+    },
+    {
+      "name": "origin_indicator_S",
+      "group": "row",
+      "description": "origin indicator code S"
+    },
+    {
+      "name": "tax_type_A",
+      "group": "row",
+      "description": "tax type code A"
+    },
+    {
+      "name": "tax_type_C",
+      "group": "row",
+      "description": "tax type code C"
+    },
+    {
+      "name": "tax_type_CIT",
+      "group": "row",
+      "description": "tax type code CIT"
+    },
+    {
+      "name": "value_log_band00",
+      "group": "row",
+      "description": "value in quarter-decade band 0 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band01",
+      "group": "row",
+      "description": "value in quarter-decade band 1 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band02",
+      "group": "row",
+      "description": "value in quarter-decade band 2 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band03",
+      "group": "row",
+      "description": "value in quarter-decade band 3 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band04",
+      "group": "row",
+      "description": "value in quarter-decade band 4 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band05",
+      "group": "row",
+      "description": "value in quarter-decade band 5 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band06",
+      "group": "row",
+      "description": "value in quarter-decade band 6 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band07",
+      "group": "row",
+      "description": "value in quarter-decade band 7 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band08",
+      "group": "row",
+      "description": "value in quarter-decade band 8 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band09",
+      "group": "row",
+      "description": "value in quarter-decade band 9 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band10",
+      "group": "row",
+      "description": "value in quarter-decade band 10 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band11",
+      "group": "row",
+      "description": "value in quarter-decade band 11 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band12",
+      "group": "row",
+      "description": "value in quarter-decade band 12 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band13",
+      "group": "row",
+      "description": "value in quarter-decade band 13 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band14",
+      "group": "row",
+      "description": "value in quarter-decade band 14 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band15",
+      "group": "row",
+      "description": "value in quarter-decade band 15 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band16",
+      "group": "row",
+      "description": "value in quarter-decade band 16 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band17",
+      "group": "row",
+      "description": "value in quarter-decade band 17 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band18",
+      "group": "row",
+      "description": "value in quarter-decade band 18 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band19",
+      "group": "row",
+      "description": "value in quarter-decade band 19 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band20",
+      "group": "row",
+      "description": "value in quarter-decade band 20 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band21",
+      "group": "row",
+      "description": "value in quarter-decade band 21 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band22",
+      "group": "row",
+      "description": "value in quarter-decade band 22 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band23",
+      "group": "row",
+      "description": "value in quarter-decade band 23 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band24",
+      "group": "row",
+      "description": "value in quarter-decade band 24 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band25",
+      "group": "row",
+      "description": "value in quarter-decade band 25 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band26",
+      "group": "row",
+      "description": "value in quarter-decade band 26 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band27",
+      "group": "row",
+      "description": "value in quarter-decade band 27 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band28",
+      "group": "row",
+      "description": "value in quarter-decade band 28 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band29",
+      "group": "row",
+      "description": "value in quarter-decade band 29 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band30",
+      "group": "row",
+      "description": "value in quarter-decade band 30 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band31",
+      "group": "row",
+      "description": "value in quarter-decade band 31 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band32",
+      "group": "row",
+      "description": "value in quarter-decade band 32 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band33",
+      "group": "row",
+      "description": "value in quarter-decade band 33 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band34",
+      "group": "row",
+      "description": "value in quarter-decade band 34 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band35",
+      "group": "row",
+      "description": "value in quarter-decade band 35 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band36",
+      "group": "row",
+      "description": "value in quarter-decade band 36 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band37",
+      "group": "row",
+      "description": "value in quarter-decade band 37 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band38",
+      "group": "row",
+      "description": "value in quarter-decade band 38 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band39",
+      "group": "row",
+      "description": "value in quarter-decade band 39 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band40",
+      "group": "row",
+      "description": "value in quarter-decade band 40 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band41",
+      "group": "row",
+      "description": "value in quarter-decade band 41 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band42",
+      "group": "row",
+      "description": "value in quarter-decade band 42 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band43",
+      "group": "row",
+      "description": "value in quarter-decade band 43 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band44",
+      "group": "row",
+      "description": "value in quarter-decade band 44 (log10 from 0)"
+    },
+    {
+      "name": "value_log_band45",
+      "group": "row",
+      "description": "value in quarter-decade band 45 (log10 from 0)"
+    },
+    {
+      "name": "mass_log_band00",
+      "group": "row",
+      "description": "mass in quarter-decade band 0 (log10 from -3)"
+    },
+    {
+      "name": "mass_log_band01",
+      "group": "row",
+      "description": "mass in quarter-decade band 1 (log10 from -3)"
+    },
+    {
+      "name": "mass_log_band02",
+      "group": "row",
+      "description": "mass in quarter-decade band 2 (log10 from -3)"
+    },
+    {
+      "name": "mass_log_band03",
+      "group": "row",
+      "description": "mass in quarter-decade band 3 (log10 from -3)"
+    },
+    {
+      "name": "mass_log_band04",
+      "group": "row",
+      "description": "mass in quarter-decade band 4 (log10 from -3)"
+    },
+    {
+      "name": "mass_log_band05",
+      "group": "row",
+      "description": "mass in quarter-decade band 5 (log10 from -3)"
+    },
+    {
+      "name": "mass_log_band06",
+      "group": "row",
+      "description": "mass in quarter-decade band 6 (log10 from -3)"
+    },
+    {
+      "name": "mass_log_band07",
+      "group": "row",
+      "description": "mass in quarter-decade band 7 (log10 from -3)"
+    },
+    {
+      "name": "mass_log_band08",
+      "group": "row",
+      "description": "mass in quarter-decade band 8 (log10 from -3)"
+    },
+    {
+      "name": "mass_log_band09",
+      "group": "row",
+      "description": "mass in quarter-decade band 9 (log10 from -3)"
+    },
+    {
+      "name": "mass_log_band10",
+      "group": "row",
+      "description": "mass in quarter-decade band 10 (log10 from -3)"
+    },
+    {
+      "name": "mass_log_band11",
+      "group": "row",
+      "description": "mass in quarter-decade band 11 (log10 from -3)"
+    },
+    {
+      "name": "mass_log_band12",
+      "group": "row",
+      "description": "mass in quarter-decade band 12 (log10 from -3)"
+    },
+    {
+      "name": "mass_log_band13",
+      "group": "row",
+      "description": "mass in quarter-decade band 13 (log10 from -3)"
+    },
+    {
+      "name": "mass_log_band14",
+      "group": "row",
+      "description": "mass in quarter-decade band 14 (log10 from -3)"
+    },
+    {
+      "name": "mass_log_band15",
+      "group": "row",
+      "description": "mass in quarter-decade band 15 (log10 from -3)"
+    },
+    {
+      "name": "mass_log_band16",
+      "group": "row",
+      "description": "mass in quarter-decade band 16 (log10 from -3)"
+    },
+    {
+      "name": "mass_log_band17",
+      "group": "row",
+      "description": "mass in quarter-decade band 17 (log10 from -3)"
+    },
+    {
+      "name": "mass_log_band18",
+      "group": "row",
+      "description": "mass in quarter-decade band 18 (log10 from -3)"
+    },
+    {
+      "name": "mass_log_band19",
+      "group": "row",
+      "description": "mass in quarter-decade band 19 (log10 from -3)"
+    },
+    {
+      "name": "mass_log_band20",
+      "group": "row",
+      "description": "mass in quarter-decade band 20 (log10 from -3)"
+    },
+    {
+      "name": "mass_log_band21",
+      "group": "row",
+      "description": "mass in quarter-decade band 21 (log10 from -3)"
+    },
+    {
+      "name": "mass_log_band22",
+      "group": "row",
+      "description": "mass in quarter-decade band 22 (log10 from -3)"
+    },
+    {
+      "name": "mass_log_band23",
+      "group": "row",
+      "description": "mass in quarter-decade band 23 (log10 from -3)"
+    },
+    {
+      "name": "mass_log_band24",
+      "group": "row",
+      "description": "mass in quarter-decade band 24 (log10 from -3)"
+    },
+    {
+      "name": "mass_log_band25",
+      "group": "row",
+      "description": "mass in quarter-decade band 25 (log10 from -3)"
+    },
+    {
+      "name": "mass_log_band26",
+      "group": "row",
+      "description": "mass in quarter-decade band 26 (log10 from -3)"
+    },
+    {
+      "name": "mass_log_band27",
+      "group": "row",
+      "description": "mass in quarter-decade band 27 (log10 from -3)"
+    },
+    {
+      "name": "mass_log_band28",
+      "group": "row",
+      "description": "mass in quarter-decade band 28 (log10 from -3)"
+    },
+    {
+      "name": "mass_log_band29",
+      "group": "row",
+      "description": "mass in quarter-decade band 29 (log10 from -3)"
+    },
+    {
+      "name": "mass_log_band30",
+      "group": "row",
+      "description": "mass in quarter-decade band 30 (log10 from -3)"
+    },
+    {
+      "name": "mass_log_band31",
+      "group": "row",
+      "description": "mass in quarter-decade band 31 (log10 from -3)"
+    },
+    {
+      "name": "mass_log_band32",
+      "group": "row",
+      "description": "mass in quarter-decade band 32 (log10 from -3)"
+    },
+    {
+      "name": "mass_log_band33",
+      "group": "row",
+      "description": "mass in quarter-decade band 33 (log10 from -3)"
+    },
+    {
+      "name": "mass_log_band34",
+      "group": "row",
+      "description": "mass in quarter-decade band 34 (log10 from -3)"
+    },
+    {
+      "name": "mass_log_band35",
+      "group": "row",
+      "description": "mass in quarter-decade band 35 (log10 from -3)"
+    },
+    {
+      "name": "mass_log_band36",
+      "group": "row",
+      "description": "mass in quarter-decade band 36 (log10 from -3)"
+    },
+    {
+      "name": "mass_log_band37",
+      "group": "row",
+      "description": "mass in quarter-decade band 37 (log10 from -3)"
+    },
+    {
+      "name": "mass_log_band38",
+      "group": "row",
+      "description": "mass in quarter-decade band 38 (log10 from -3)"
+    },
+    {
+      "name": "mass_log_band39",
+      "group": "row",
+      "description": "mass in quarter-decade band 39 (log10 from -3)"
+    },
+    {
+      "name": "mass_log_band40",
+      "group": "row",
+      "description": "mass in quarter-decade band 40 (log10 from -3)"
+    },
+    {
+      "name": "mass_log_band41",
+      "group": "row",
+      "description": "mass in quarter-decade band 41 (log10 from -3)"
+    },
+    {
+      "name": "unit_value_log_band00",
+      "group": "row",
+      "description": "unit value in quarter-decade band 0 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band01",
+      "group": "row",
+      "description": "unit value in quarter-decade band 1 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band02",
+      "group": "row",
+      "description": "unit value in quarter-decade band 2 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band03",
+      "group": "row",
+      "description": "unit value in quarter-decade band 3 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band04",
+      "group": "row",
+      "description": "unit value in quarter-decade band 4 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band05",
+      "group": "row",
+      "description": "unit value in quarter-decade band 5 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band06",
+      "group": "row",
+      "description": "unit value in quarter-decade band 6 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band07",
+      "group": "row",
+      "description": "unit value in quarter-decade band 7 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band08",
+      "group": "row",
+      "description": "unit value in quarter-decade band 8 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band09",
+      "group": "row",
+      "description": "unit value in quarter-decade band 9 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band10",
+      "group": "row",
+      "description": "unit value in quarter-decade band 10 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band11",
+      "group": "row",
+      "description": "unit value in quarter-decade band 11 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band12",
+      "group": "row",
+      "description": "unit value in quarter-decade band 12 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band13",
+      "group": "row",
+      "description": "unit value in quarter-decade band 13 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band14",
+      "group": "row",
+      "description": "unit value in quarter-decade band 14 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band15",
+      "group": "row",
+      "description": "unit value in quarter-decade band 15 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band16",
+      "group": "row",
+      "description": "unit value in quarter-decade band 16 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band17",
+      "group": "row",
+      "description": "unit value in quarter-decade band 17 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band18",
+      "group": "row",
+      "description": "unit value in quarter-decade band 18 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band19",
+      "group": "row",
+      "description": "unit value in quarter-decade band 19 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band20",
+      "group": "row",
+      "description": "unit value in quarter-decade band 20 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band21",
+      "group": "row",
+      "description": "unit value in quarter-decade band 21 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band22",
+      "group": "row",
+      "description": "unit value in quarter-decade band 22 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band23",
+      "group": "row",
+      "description": "unit value in quarter-decade band 23 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band24",
+      "group": "row",
+      "description": "unit value in quarter-decade band 24 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band25",
+      "group": "row",
+      "description": "unit value in quarter-decade band 25 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band26",
+      "group": "row",
+      "description": "unit value in quarter-decade band 26 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band27",
+      "group": "row",
+      "description": "unit value in quarter-decade band 27 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band28",
+      "group": "row",
+      "description": "unit value in quarter-decade band 28 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band29",
+      "group": "row",
+      "description": "unit value in quarter-decade band 29 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band30",
+      "group": "row",
+      "description": "unit value in quarter-decade band 30 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band31",
+      "group": "row",
+      "description": "unit value in quarter-decade band 31 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band32",
+      "group": "row",
+      "description": "unit value in quarter-decade band 32 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band33",
+      "group": "row",
+      "description": "unit value in quarter-decade band 33 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band34",
+      "group": "row",
+      "description": "unit value in quarter-decade band 34 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band35",
+      "group": "row",
+      "description": "unit value in quarter-decade band 35 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band36",
+      "group": "row",
+      "description": "unit value in quarter-decade band 36 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band37",
+      "group": "row",
+      "description": "unit value in quarter-decade band 37 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band38",
+      "group": "row",
+      "description": "unit value in quarter-decade band 38 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band39",
+      "group": "row",
+      "description": "unit value in quarter-decade band 39 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band40",
+      "group": "row",
+      "description": "unit value in quarter-decade band 40 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band41",
+      "group": "row",
+      "description": "unit value in quarter-decade band 41 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band42",
+      "group": "row",
+      "description": "unit value in quarter-decade band 42 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band43",
+      "group": "row",
+      "description": "unit value in quarter-decade band 43 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band44",
+      "group": "row",
+      "description": "unit value in quarter-decade band 44 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_log_band45",
+      "group": "row",
+      "description": "unit value in quarter-decade band 45 (log10 from -2)"
+    },
+    {
+      "name": "unit_value_dev_hs6",
+      "group": "context",
+      "description": "log unit value against the median of earlier declarations of the same HS-6 code"
+    },
+    {
+      "name": "unit_value_abs_z_hs6",
+      "group": "context",
+      "description": "absolute robust z-score of that deviation"
+    },
+    {
+      "name": "importer_n_log",
+      "group": "context",
+      "description": "log1p earlier declarations of the importer"
+    },
+    {
+      "name": "seller_n_log",
+      "group": "context",
+      "description": "log1p earlier declarations of the seller"
+    },
+    {
+      "name": "declarant_n_log",
+      "group": "context",
+      "description": "log1p earlier declarations of the declarant"
+    },
+    {
+      "name": "pair_n_log",
+      "group": "context",
+      "description": "log1p earlier declarations between this importer and seller"
+    },
+    {
+      "name": "hist_fraud_importer",
+      "group": "history",
+      "description": "share of earlier inspections of this importer that found fraud (smoothed)"
+    },
+    {
+      "name": "hist_fraud_seller",
+      "group": "history",
+      "description": "share of earlier inspections of this seller that found fraud (smoothed)"
+    },
+    {
+      "name": "hist_fraud_declarant",
+      "group": "history",
+      "description": "share of earlier inspections of this declarant that found fraud (smoothed)"
+    },
+    {
+      "name": "hist_fraud_hs6",
+      "group": "history",
+      "description": "share of earlier inspections of this hs6 that found fraud (smoothed)"
+    },
+    {
+      "name": "hist_fraud_origin",
+      "group": "history",
+      "description": "share of earlier inspections of this origin that found fraud (smoothed)"
+    },
+    {
+      "name": "hist_inspected_declarant_log",
+      "group": "history",
+      "description": "log1p earlier inspection outcomes known for the declarant"
+    }
+  ],
+  "history_features": false,
+  "mlp_pos_weight": 3.61,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "methods": {
+    "centralised_logreg": {
+      "0": {
+        "pr_auc": 0.29400576306785486,
+        "prevalence": 0.2163659945761113,
+        "threshold": 0.45314836502075195,
+        "precision": 0.25867337767391696,
+        "recall": 0.7841961852861036,
+        "f1": 0.3890240605569073,
+        "alert_rate": 0.6559367999056716,
+        "top5": {
+          "inspected": 0.049522461973823845,
+          "precision": 0.36904761904761907,
+          "recall": 0.08446866485013624,
+          "critical_recall": 0.0547945205479452
+        },
+        "top10": {
+          "inspected": 0.09951656644263648,
+          "precision": 0.34834123222748814,
+          "recall": 0.16021798365122616,
+          "critical_recall": 0.0958904109589041
+        }
+      },
+      "1": {
+        "pr_auc": 0.29400576306785486,
+        "prevalence": 0.2163659945761113,
+        "threshold": 0.45314836502075195,
+        "precision": 0.25867337767391696,
+        "recall": 0.7841961852861036,
+        "f1": 0.3890240605569073,
+        "alert_rate": 0.6559367999056716,
+        "top5": {
+          "inspected": 0.049522461973823845,
+          "precision": 0.36904761904761907,
+          "recall": 0.08446866485013624,
+          "critical_recall": 0.0547945205479452
+        },
+        "top10": {
+          "inspected": 0.09951656644263648,
+          "precision": 0.34834123222748814,
+          "recall": 0.16021798365122616,
+          "critical_recall": 0.0958904109589041
+        }
+      },
+      "2": {
+        "pr_auc": 0.29400576306785486,
+        "prevalence": 0.2163659945761113,
+        "threshold": 0.45314836502075195,
+        "precision": 0.25867337767391696,
+        "recall": 0.7841961852861036,
+        "f1": 0.3890240605569073,
+        "alert_rate": 0.6559367999056716,
+        "top5": {
+          "inspected": 0.049522461973823845,
+          "precision": 0.36904761904761907,
+          "recall": 0.08446866485013624,
+          "critical_recall": 0.0547945205479452
+        },
+        "top10": {
+          "inspected": 0.09951656644263648,
+          "precision": 0.34834123222748814,
+          "recall": 0.16021798365122616,
+          "critical_recall": 0.0958904109589041
+        }
+      }
+    },
+    "centralised_lightgbm": {
+      "0": {
+        "pr_auc": 0.59122888404394,
+        "prevalence": 0.2163659945761113,
+        "threshold": 0.3910941590654804,
+        "precision": 0.5144320297951583,
+        "recall": 0.6021798365122616,
+        "f1": 0.5548581471252826,
+        "alert_rate": 0.2532720198089848,
+        "top5": {
+          "inspected": 0.049522461973823845,
+          "precision": 0.8142857142857143,
+          "recall": 0.18637602179836513,
+          "critical_recall": 0.1780821917808219
+        },
+        "top10": {
+          "inspected": 0.09951656644263648,
+          "precision": 0.6907582938388626,
+          "recall": 0.3177111716621253,
+          "critical_recall": 0.2328767123287671
+        }
+      },
+      "1": {
+        "pr_auc": 0.5919248877780835,
+        "prevalence": 0.2163659945761113,
+        "threshold": 0.3918815967560247,
+        "precision": 0.5039080459770114,
+        "recall": 0.5972752043596731,
+        "f1": 0.5466334164588529,
+        "alert_rate": 0.2564556066501592,
+        "top5": {
+          "inspected": 0.049522461973823845,
+          "precision": 0.8023809523809524,
+          "recall": 0.18365122615803814,
+          "critical_recall": 0.1506849315068493
+        },
+        "top10": {
+          "inspected": 0.09951656644263648,
+          "precision": 0.707345971563981,
+          "recall": 0.32534059945504085,
+          "critical_recall": 0.2602739726027397
+        }
+      },
+      "2": {
+        "pr_auc": 0.5895292721024987,
+        "prevalence": 0.2163659945761113,
+        "threshold": 0.3811026589455099,
+        "precision": 0.4879898862199747,
+        "recall": 0.6310626702997275,
+        "f1": 0.5503802281368821,
+        "alert_rate": 0.2798019101521047,
+        "top5": {
+          "inspected": 0.049522461973823845,
+          "precision": 0.7833333333333333,
+          "recall": 0.179291553133515,
+          "critical_recall": 0.136986301369863
+        },
+        "top10": {
+          "inspected": 0.09951656644263648,
+          "precision": 0.6848341232227488,
+          "recall": 0.31498637602179835,
+          "critical_recall": 0.2328767123287671
+        }
+      }
+    },
+    "centralised_mlp": {
+      "0": {
+        "pr_auc": 0.445485675316012,
+        "prevalence": 0.2163659945761113,
+        "threshold": 0.5140407085418701,
+        "precision": 0.3596135867871611,
+        "recall": 0.6288828337874659,
+        "f1": 0.45757335448057096,
+        "alert_rate": 0.37837519160476357,
+        "top5": {
+          "inspected": 0.049522461973823845,
+          "precision": 0.6071428571428571,
+          "recall": 0.13896457765667575,
+          "critical_recall": 0.0684931506849315
+        },
+        "top10": {
+          "inspected": 0.09951656644263648,
+          "precision": 0.5154028436018957,
+          "recall": 0.23705722070844687,
+          "critical_recall": 0.1232876712328767
+        }
+      },
+      "1": {
+        "pr_auc": 0.47148579629743614,
+        "prevalence": 0.2163659945761113,
+        "threshold": 0.5328033566474915,
+        "precision": 0.38799076212471134,
+        "recall": 0.6408719346049047,
+        "f1": 0.4833538840937115,
+        "alert_rate": 0.3573871005777621,
+        "top5": {
+          "inspected": 0.049522461973823845,
+          "precision": 0.6404761904761904,
+          "recall": 0.14659400544959128,
+          "critical_recall": 0.1232876712328767
+        },
+        "top10": {
+          "inspected": 0.09951656644263648,
+          "precision": 0.5592417061611374,
+          "recall": 0.2572207084468665,
+          "critical_recall": 0.2328767123287671
+        }
+      },
+      "2": {
+        "pr_auc": 0.46633411086669174,
+        "prevalence": 0.2163659945761113,
+        "threshold": 0.5167050361633301,
+        "precision": 0.36254295532646047,
+        "recall": 0.6899182561307902,
+        "f1": 0.4753144358926225,
+        "alert_rate": 0.4117438981252211,
+        "top5": {
+          "inspected": 0.049522461973823845,
+          "precision": 0.6428571428571429,
+          "recall": 0.14713896457765668,
+          "critical_recall": 0.136986301369863
+        },
+        "top10": {
+          "inspected": 0.09951656644263648,
+          "precision": 0.5414691943127962,
+          "recall": 0.24904632152588557,
+          "critical_recall": 0.2465753424657534
+        }
+      }
+    },
+    "n5_natural_local": {
+      "0": {
+        "pr_auc": 0.3263037748492007,
+        "prevalence": 0.2163659945761113,
+        "top5": {
+          "inspected": 0.049522461973823845,
+          "precision": 0.44761904761904764,
+          "recall": 0.10245231607629428,
+          "critical_recall": 0.0821917808219178
+        },
+        "top10": {
+          "inspected": 0.09951656644263648,
+          "precision": 0.39928909952606634,
+          "recall": 0.18365122615803814,
+          "critical_recall": 0.136986301369863
+        },
+        "precision": 0.28202195791399814,
+        "recall": 0.6719346049046322,
+        "f1": 0.39729337844369256,
+        "alert_rate": 0.5155052470227568
+      },
+      "1": {
+        "pr_auc": 0.326676584330041,
+        "prevalence": 0.2163659945761113,
+        "top5": {
+          "inspected": 0.049522461973823845,
+          "precision": 0.3880952380952381,
+          "recall": 0.0888283378746594,
+          "critical_recall": 0.0273972602739726
+        },
+        "top10": {
+          "inspected": 0.09951656644263648,
+          "precision": 0.3684834123222749,
+          "recall": 0.16948228882833788,
+          "critical_recall": 0.0958904109589041
+        },
+        "precision": 0.28106904231625834,
+        "recall": 0.6877384196185287,
+        "f1": 0.3990513833992095,
+        "alert_rate": 0.5294187006249264
+      },
+      "2": {
+        "pr_auc": 0.33200061698152966,
+        "prevalence": 0.2163659945761113,
+        "top5": {
+          "inspected": 0.049522461973823845,
+          "precision": 0.430952380952381,
+          "recall": 0.09863760217983651,
+          "critical_recall": 0.0684931506849315
+        },
+        "top10": {
+          "inspected": 0.09951656644263648,
+          "precision": 0.3957345971563981,
+          "recall": 0.18201634877384196,
+          "critical_recall": 0.0958904109589041
+        },
+        "precision": 0.2919618861470804,
+        "recall": 0.6512261580381471,
+        "f1": 0.4031713900134953,
+        "alert_rate": 0.4826081829972881
+      }
+    },
+    "n5_natural_fedavg": {
+      "0": {
+        "pr_auc": 0.39310638965816724,
+        "prevalence": 0.2163659945761113,
+        "threshold": 0.4982304275035858,
+        "precision": 0.3341772151898734,
+        "recall": 0.6474114441416894,
+        "f1": 0.44081632653061226,
+        "alert_rate": 0.41917226742129465,
+        "top5": {
+          "inspected": 0.049522461973823845,
+          "precision": 0.55,
+          "recall": 0.12588555858310627,
+          "critical_recall": 0.0684931506849315
+        },
+        "top10": {
+          "inspected": 0.09951656644263648,
+          "precision": 0.4656398104265403,
+          "recall": 0.21416893732970027,
+          "critical_recall": 0.1643835616438356
+        },
+        "best_round": 26,
+        "total_bytes": 28433332,
+        "boundary_violations": 0
+      },
+      "1": {
+        "pr_auc": 0.404452822909148,
+        "prevalence": 0.2163659945761113,
+        "threshold": 0.5226997137069702,
+        "precision": 0.34375958295001535,
+        "recall": 0.6108991825613079,
+        "f1": 0.4399529042386186,
+        "alert_rate": 0.384506544039618,
+        "top5": {
+          "inspected": 0.049522461973823845,
+          "precision": 0.5761904761904761,
+          "recall": 0.13188010899182562,
+          "critical_recall": 0.0684931506849315
+        },
+        "top10": {
+          "inspected": 0.09951656644263648,
+          "precision": 0.48459715639810425,
+          "recall": 0.22288828337874658,
+          "critical_recall": 0.1506849315068493
+        },
+        "best_round": 29,
+        "total_bytes": 28433340,
+        "boundary_violations": 0
+      },
+      "2": {
+        "pr_auc": 0.397541130298229,
+        "prevalence": 0.2163659945761113,
+        "threshold": 0.45065322518348694,
+        "precision": 0.3083859332732191,
+        "recall": 0.7455040871934605,
+        "f1": 0.4362940519853293,
+        "alert_rate": 0.5230515269425775,
+        "top5": {
+          "inspected": 0.049522461973823845,
+          "precision": 0.5738095238095238,
+          "recall": 0.13133514986376021,
+          "critical_recall": 0.1232876712328767
+        },
+        "top10": {
+          "inspected": 0.09951656644263648,
+          "precision": 0.47393364928909953,
+          "recall": 0.21798365122615804,
+          "critical_recall": 0.1780821917808219
+        },
+        "best_round": 30,
+        "total_bytes": 28433348,
+        "boundary_violations": 0
+      }
+    },
+    "n10_natural_local": {
+      "0": {
+        "pr_auc": 0.3383120398285175,
+        "prevalence": 0.2163659945761113,
+        "top5": {
+          "inspected": 0.049522461973823845,
+          "precision": 0.44047619047619047,
+          "recall": 0.1008174386920981,
+          "critical_recall": 0.0410958904109589
+        },
+        "top10": {
+          "inspected": 0.09951656644263648,
+          "precision": 0.3981042654028436,
+          "recall": 0.18310626702997276,
+          "critical_recall": 0.0821917808219178
+        },
+        "precision": 0.29244114002478316,
+        "recall": 0.6430517711171662,
+        "f1": 0.4020442930153322,
+        "alert_rate": 0.47576936681995047
+      },
+      "1": {
+        "pr_auc": 0.3429145193178771,
+        "prevalence": 0.2163659945761113,
+        "top5": {
+          "inspected": 0.049522461973823845,
+          "precision": 0.4857142857142857,
+          "recall": 0.1111716621253406,
+          "critical_recall": 0.0821917808219178
+        },
+        "top10": {
+          "inspected": 0.09951656644263648,
+          "precision": 0.41232227488151657,
+          "recall": 0.1896457765667575,
+          "critical_recall": 0.0958904109589041
+        },
+        "precision": 0.28905010201768305,
+        "recall": 0.6948228882833788,
+        "f1": 0.4082612872238232,
+        "alert_rate": 0.5201037613488976
+      },
+      "2": {
+        "pr_auc": 0.35014923347333876,
+        "prevalence": 0.2163659945761113,
+        "top5": {
+          "inspected": 0.049522461973823845,
+          "precision": 0.45476190476190476,
+          "recall": 0.10408719346049046,
+          "critical_recall": 0.0958904109589041
+        },
+        "top10": {
+          "inspected": 0.09951656644263648,
+          "precision": 0.3909952606635071,
+          "recall": 0.17983651226158037,
+          "critical_recall": 0.1232876712328767
+        },
+        "precision": 0.27912449988232524,
+        "recall": 0.6463215258855586,
+        "f1": 0.38987508218277445,
+        "alert_rate": 0.5010022403018511
+      }
+    },
+    "n10_natural_fedavg": {
+      "0": {
+        "pr_auc": 0.38946495473856857,
+        "prevalence": 0.2163659945761113,
+        "threshold": 0.5019502639770508,
+        "precision": 0.3334284084426697,
+        "recall": 0.6370572207084468,
+        "f1": 0.437745740498034,
+        "alert_rate": 0.4133946468576819,
+        "top5": {
+          "inspected": 0.049522461973823845,
+          "precision": 0.5285714285714286,
+          "recall": 0.12098092643051771,
+          "critical_recall": 0.0273972602739726
+        },
+        "top10": {
+          "inspected": 0.09951656644263648,
+          "precision": 0.4561611374407583,
+          "recall": 0.2098092643051771,
+          "critical_recall": 0.1506849315068493
+        },
+        "best_round": 26,
+        "total_bytes": 56866363,
+        "boundary_violations": 0
+      },
+      "1": {
+        "pr_auc": 0.393513522251521,
+        "prevalence": 0.2163659945761113,
+        "threshold": 0.5455982685089111,
+        "precision": 0.34978180597515945,
+        "recall": 0.5678474114441416,
+        "f1": 0.43290402991275445,
+        "alert_rate": 0.35125574814290766,
+        "top5": {
+          "inspected": 0.049522461973823845,
+          "precision": 0.5619047619047619,
+          "recall": 0.12861035422343325,
+          "critical_recall": 0.0958904109589041
+        },
+        "top10": {
+          "inspected": 0.09951656644263648,
+          "precision": 0.466824644549763,
+          "recall": 0.21471389645776567,
+          "critical_recall": 0.136986301369863
+        },
+        "best_round": 30,
+        "total_bytes": 56866380,
+        "boundary_violations": 0
+      },
+      "2": {
+        "pr_auc": 0.3909640325917003,
+        "prevalence": 0.2163659945761113,
+        "threshold": 0.4837954044342041,
+        "precision": 0.32102486812358705,
+        "recall": 0.6964577656675749,
+        "f1": 0.4394773039889958,
+        "alert_rate": 0.4694021931376017,
+        "top5": {
+          "inspected": 0.049522461973823845,
+          "precision": 0.5476190476190477,
+          "recall": 0.12534059945504086,
+          "critical_recall": 0.0958904109589041
+        },
+        "top10": {
+          "inspected": 0.09951656644263648,
+          "precision": 0.4597156398104265,
+          "recall": 0.2114441416893733,
+          "critical_recall": 0.1643835616438356
+        },
+        "best_round": 30,
+        "total_bytes": 56866385,
+        "boundary_violations": 0
+      }
+    }
+  },
+  "partitions": {
+    "n5_natural": {
+      "n_clients": 5,
+      "clients": [
+        {
+          "client": 0,
+          "n": 19860,
+          "n_illicit": 4260,
+          "illicit_rate": 0.21450151057401812,
+          "typology_counts": {
+            "over_invoicing": 4073,
+            "under_invoicing": 187,
+            "multiple_invoicing": 0,
+            "phantom_shipment": 0,
+            "over_under_shipment": 0,
+            "misdescription": 0,
+            "third_party_payment": 0,
+            "circular_trading": 0,
+            "shell_company": 0,
+            "high_risk_routing": 0
+          },
+          "n_typologies_present": 2,
+          "by_split": {
+            "train": {
+              "n": 13909,
+              "n_illicit": 2966
+            },
+            "val": {
+              "n": 3001,
+              "n_illicit": 649
+            },
+            "test": {
+              "n": 2950,
+              "n_illicit": 645
+            }
+          }
+        },
+        {
+          "client": 1,
+          "n": 16520,
+          "n_illicit": 3537,
+          "illicit_rate": 0.2141041162227603,
+          "typology_counts": {
+            "over_invoicing": 3386,
+            "under_invoicing": 151,
+            "multiple_invoicing": 0,
+            "phantom_shipment": 0,
+            "over_under_shipment": 0,
+            "misdescription": 0,
+            "third_party_payment": 0,
+            "circular_trading": 0,
+            "shell_company": 0,
+            "high_risk_routing": 0
+          },
+          "n_typologies_present": 2,
+          "by_split": {
+            "train": {
+              "n": 11410,
+              "n_illicit": 2465
+            },
+            "val": {
+              "n": 2460,
+              "n_illicit": 515
+            },
+            "test": {
+              "n": 2650,
+              "n_illicit": 557
+            }
+          }
+        },
+        {
+          "client": 2,
+          "n": 8642,
+          "n_illicit": 1893,
+          "illicit_rate": 0.2190465170099514,
+          "typology_counts": {
+            "over_invoicing": 1797,
+            "under_invoicing": 96,
+            "multiple_invoicing": 0,
+            "phantom_shipment": 0,
+            "over_under_shipment": 0,
+            "misdescription": 0,
+            "third_party_payment": 0,
+            "circular_trading": 0,
+            "shell_company": 0,
+            "high_risk_routing": 0
+          },
+          "n_typologies_present": 2,
+          "by_split": {
+            "train": {
+              "n": 5889,
+              "n_illicit": 1330
+            },
+            "val": {
+              "n": 1330,
+              "n_illicit": 253
+            },
+            "test": {
+              "n": 1423,
+              "n_illicit": 310
+            }
+          }
+        },
+        {
+          "client": 3,
+          "n": 2802,
+          "n_illicit": 620,
+          "illicit_rate": 0.22127052105638828,
+          "typology_counts": {
+            "over_invoicing": 585,
+            "under_invoicing": 35,
+            "multiple_invoicing": 0,
+            "phantom_shipment": 0,
+            "over_under_shipment": 0,
+            "misdescription": 0,
+            "third_party_payment": 0,
+            "circular_trading": 0,
+            "shell_company": 0,
+            "high_risk_routing": 0
+          },
+          "n_typologies_present": 2,
+          "by_split": {
+            "train": {
+              "n": 1895,
+              "n_illicit": 421
+            },
+            "val": {
+              "n": 421,
+              "n_illicit": 82
+            },
+            "test": {
+              "n": 486,
+              "n_illicit": 117
+            }
+          }
+        },
+        {
+          "client": 4,
+          "n": 6176,
+          "n_illicit": 1343,
+          "illicit_rate": 0.21745466321243523,
+          "typology_counts": {
+            "over_invoicing": 1267,
+            "under_invoicing": 76,
+            "multiple_invoicing": 0,
+            "phantom_shipment": 0,
+            "over_under_shipment": 0,
+            "misdescription": 0,
+            "third_party_payment": 0,
+            "circular_trading": 0,
+            "shell_company": 0,
+            "high_risk_routing": 0
+          },
+          "n_typologies_present": 2,
+          "by_split": {
+            "train": {
+              "n": 4282,
+              "n_illicit": 932
+            },
+            "val": {
+              "n": 922,
+              "n_illicit": 205
+            },
+            "test": {
+              "n": 972,
+              "n_illicit": 206
+            }
+          }
+        }
+      ],
+      "size_imbalance": 7.08779443254818,
+      "illicit_rate_range": [
+        0.2141041162227603,
+        0.22127052105638828
+      ],
+      "offices": {
+        "0": [
+          "40"
+        ],
+        "1": [
+          "20"
+        ],
+        "2": [
+          "30"
+        ],
+        "3": [
+          "16"
+        ],
+        "4": [
+          "10",
+          "100",
+          "101",
+          "102",
+          "110",
+          "12",
+          "120",
+          "121",
+          "122",
+          "13",
+          "130",
+          "131",
+          "14",
+          "140",
+          "150",
+          "151",
+          "152",
+          "153",
+          "154",
+          "17",
+          "21",
+          "23",
+          "33",
+          "37",
+          "39",
+          "41",
+          "50",
+          "51",
+          "53",
+          "54",
+          "56",
+          "60",
+          "62",
+          "70",
+          "71",
+          "80",
+          "81",
+          "82",
+          "90"
+        ]
+      }
+    },
+    "n10_natural": {
+      "n_clients": 10,
+      "clients": [
+        {
+          "client": 0,
+          "n": 19860,
+          "n_illicit": 4260,
+          "illicit_rate": 0.21450151057401812,
+          "typology_counts": {
+            "over_invoicing": 4073,
+            "under_invoicing": 187,
+            "multiple_invoicing": 0,
+            "phantom_shipment": 0,
+            "over_under_shipment": 0,
+            "misdescription": 0,
+            "third_party_payment": 0,
+            "circular_trading": 0,
+            "shell_company": 0,
+            "high_risk_routing": 0
+          },
+          "n_typologies_present": 2,
+          "by_split": {
+            "train": {
+              "n": 13909,
+              "n_illicit": 2966
+            },
+            "val": {
+              "n": 3001,
+              "n_illicit": 649
+            },
+            "test": {
+              "n": 2950,
+              "n_illicit": 645
+            }
+          }
+        },
+        {
+          "client": 1,
+          "n": 16520,
+          "n_illicit": 3537,
+          "illicit_rate": 0.2141041162227603,
+          "typology_counts": {
+            "over_invoicing": 3386,
+            "under_invoicing": 151,
+            "multiple_invoicing": 0,
+            "phantom_shipment": 0,
+            "over_under_shipment": 0,
+            "misdescription": 0,
+            "third_party_payment": 0,
+            "circular_trading": 0,
+            "shell_company": 0,
+            "high_risk_routing": 0
+          },
+          "n_typologies_present": 2,
+          "by_split": {
+            "train": {
+              "n": 11410,
+              "n_illicit": 2465
+            },
+            "val": {
+              "n": 2460,
+              "n_illicit": 515
+            },
+            "test": {
+              "n": 2650,
+              "n_illicit": 557
+            }
+          }
+        },
+        {
+          "client": 2,
+          "n": 8642,
+          "n_illicit": 1893,
+          "illicit_rate": 0.2190465170099514,
+          "typology_counts": {
+            "over_invoicing": 1797,
+            "under_invoicing": 96,
+            "multiple_invoicing": 0,
+            "phantom_shipment": 0,
+            "over_under_shipment": 0,
+            "misdescription": 0,
+            "third_party_payment": 0,
+            "circular_trading": 0,
+            "shell_company": 0,
+            "high_risk_routing": 0
+          },
+          "n_typologies_present": 2,
+          "by_split": {
+            "train": {
+              "n": 5889,
+              "n_illicit": 1330
+            },
+            "val": {
+              "n": 1330,
+              "n_illicit": 253
+            },
+            "test": {
+              "n": 1423,
+              "n_illicit": 310
+            }
+          }
+        },
+        {
+          "client": 3,
+          "n": 2802,
+          "n_illicit": 620,
+          "illicit_rate": 0.22127052105638828,
+          "typology_counts": {
+            "over_invoicing": 585,
+            "under_invoicing": 35,
+            "multiple_invoicing": 0,
+            "phantom_shipment": 0,
+            "over_under_shipment": 0,
+            "misdescription": 0,
+            "third_party_payment": 0,
+            "circular_trading": 0,
+            "shell_company": 0,
+            "high_risk_routing": 0
+          },
+          "n_typologies_present": 2,
+          "by_split": {
+            "train": {
+              "n": 1895,
+              "n_illicit": 421
+            },
+            "val": {
+              "n": 421,
+              "n_illicit": 82
+            },
+            "test": {
+              "n": 486,
+              "n_illicit": 117
+            }
+          }
+        },
+        {
+          "client": 4,
+          "n": 1380,
+          "n_illicit": 307,
+          "illicit_rate": 0.22246376811594204,
+          "typology_counts": {
+            "over_invoicing": 288,
+            "under_invoicing": 19,
+            "multiple_invoicing": 0,
+            "phantom_shipment": 0,
+            "over_under_shipment": 0,
+            "misdescription": 0,
+            "third_party_payment": 0,
+            "circular_trading": 0,
+            "shell_company": 0,
+            "high_risk_routing": 0
+          },
+          "n_typologies_present": 2,
+          "by_split": {
+            "train": {
+              "n": 956,
+              "n_illicit": 217
+            },
+            "val": {
+              "n": 188,
+              "n_illicit": 41
+            },
+            "test": {
+              "n": 236,
+              "n_illicit": 49
+            }
+          }
+        },
+        {
+          "client": 5,
+          "n": 901,
+          "n_illicit": 196,
+          "illicit_rate": 0.21753607103218647,
+          "typology_counts": {
+            "over_invoicing": 188,
+            "under_invoicing": 8,
+            "multiple_invoicing": 0,
+            "phantom_shipment": 0,
+            "over_under_shipment": 0,
+            "misdescription": 0,
+            "third_party_payment": 0,
+            "circular_trading": 0,
+            "shell_company": 0,
+            "high_risk_routing": 0
+          },
+          "n_typologies_present": 2,
+          "by_split": {
+            "train": {
+              "n": 637,
+              "n_illicit": 140
+            },
+            "val": {
+              "n": 125,
+              "n_illicit": 30
+            },
+            "test": {
+              "n": 139,
+              "n_illicit": 26
+            }
+          }
+        },
+        {
+          "client": 6,
+          "n": 891,
+          "n_illicit": 178,
+          "illicit_rate": 0.19977553310886645,
+          "typology_counts": {
+            "over_invoicing": 171,
+            "under_invoicing": 7,
+            "multiple_invoicing": 0,
+            "phantom_shipment": 0,
+            "over_under_shipment": 0,
+            "misdescription": 0,
+            "third_party_payment": 0,
+            "circular_trading": 0,
+            "shell_company": 0,
+            "high_risk_routing": 0
+          },
+          "n_typologies_present": 2,
+          "by_split": {
+            "train": {
+              "n": 605,
+              "n_illicit": 111
+            },
+            "val": {
+              "n": 141,
+              "n_illicit": 35
+            },
+            "test": {
+              "n": 145,
+              "n_illicit": 32
+            }
+          }
+        },
+        {
+          "client": 7,
+          "n": 474,
+          "n_illicit": 98,
+          "illicit_rate": 0.20675105485232068,
+          "typology_counts": {
+            "over_invoicing": 93,
+            "under_invoicing": 5,
+            "multiple_invoicing": 0,
+            "phantom_shipment": 0,
+            "over_under_shipment": 0,
+            "misdescription": 0,
+            "third_party_payment": 0,
+            "circular_trading": 0,
+            "shell_company": 0,
+            "high_risk_routing": 0
+          },
+          "n_typologies_present": 2,
+          "by_split": {
+            "train": {
+              "n": 319,
+              "n_illicit": 66
+            },
+            "val": {
+              "n": 76,
+              "n_illicit": 19
+            },
+            "test": {
+              "n": 79,
+              "n_illicit": 13
+            }
+          }
+        },
+        {
+          "client": 8,
+          "n": 400,
+          "n_illicit": 97,
+          "illicit_rate": 0.2425,
+          "typology_counts": {
+            "over_invoicing": 89,
+            "under_invoicing": 8,
+            "multiple_invoicing": 0,
+            "phantom_shipment": 0,
+            "over_under_shipment": 0,
+            "misdescription": 0,
+            "third_party_payment": 0,
+            "circular_trading": 0,
+            "shell_company": 0,
+            "high_risk_routing": 0
+          },
+          "n_typologies_present": 2,
+          "by_split": {
+            "train": {
+              "n": 284,
+              "n_illicit": 67
+            },
+            "val": {
+              "n": 64,
+              "n_illicit": 15
+            },
+            "test": {
+              "n": 52,
+              "n_illicit": 15
+            }
+          }
+        },
+        {
+          "client": 9,
+          "n": 2130,
+          "n_illicit": 467,
+          "illicit_rate": 0.2192488262910798,
+          "typology_counts": {
+            "over_invoicing": 438,
+            "under_invoicing": 29,
+            "multiple_invoicing": 0,
+            "phantom_shipment": 0,
+            "over_under_shipment": 0,
+            "misdescription": 0,
+            "third_party_payment": 0,
+            "circular_trading": 0,
+            "shell_company": 0,
+            "high_risk_routing": 0
+          },
+          "n_typologies_present": 2,
+          "by_split": {
+            "train": {
+              "n": 1481,
+              "n_illicit": 331
+            },
+            "val": {
+              "n": 328,
+              "n_illicit": 65
+            },
+            "test": {
+              "n": 321,
+              "n_illicit": 71
+            }
+          }
+        }
+      ],
+      "size_imbalance": 49.65,
+      "illicit_rate_range": [
+        0.19977553310886645,
+        0.2425
+      ],
+      "offices": {
+        "0": [
+          "40"
+        ],
+        "1": [
+          "20"
+        ],
+        "2": [
+          "30"
+        ],
+        "3": [
+          "16"
+        ],
+        "4": [
+          "13"
+        ],
+        "5": [
+          "10"
+        ],
+        "6": [
+          "33"
+        ],
+        "7": [
+          "39"
+        ],
+        "8": [
+          "62"
+        ],
+        "9": [
+          "100",
+          "101",
+          "102",
+          "110",
+          "12",
+          "120",
+          "121",
+          "122",
+          "130",
+          "131",
+          "14",
+          "140",
+          "150",
+          "151",
+          "152",
+          "153",
+          "154",
+          "17",
+          "21",
+          "23",
+          "37",
+          "41",
+          "50",
+          "51",
+          "53",
+          "54",
+          "56",
+          "60",
+          "70",
+          "71",
+          "80",
+          "81",
+          "82",
+          "90"
+        ]
+      }
+    }
+  },
+  "mean": {
+    "centralised_logreg": {
+      "pr_auc": 0.29400576306785486,
+      "pr_auc_std": 0.0,
+      "prevalence": 0.2163659945761113,
+      "prevalence_std": 0.0,
+      "threshold": 0.45314836502075195,
+      "threshold_std": 0.0,
+      "precision": 0.25867337767391696,
+      "precision_std": 0.0,
+      "recall": 0.7841961852861036,
+      "recall_std": 0.0,
+      "f1": 0.3890240605569073,
+      "f1_std": 0.0,
+      "alert_rate": 0.6559367999056716,
+      "alert_rate_std": 0.0,
+      "top5": {
+        "inspected": 0.049522461973823845,
+        "inspected_std": 0.0,
+        "precision": 0.36904761904761907,
+        "precision_std": 0.0,
+        "recall": 0.08446866485013622,
+        "recall_std": 1.3877787807814457e-17,
+        "critical_recall": 0.0547945205479452,
+        "critical_recall_std": 0.0
+      },
+      "top10": {
+        "inspected": 0.09951656644263647,
+        "inspected_std": 1.3877787807814457e-17,
+        "precision": 0.34834123222748814,
+        "precision_std": 0.0,
+        "recall": 0.16021798365122616,
+        "recall_std": 0.0,
+        "critical_recall": 0.0958904109589041,
+        "critical_recall_std": 0.0
+      }
+    },
+    "centralised_lightgbm": {
+      "pr_auc": 0.5908943479748408,
+      "pr_auc_std": 0.0010062072027911444,
+      "prevalence": 0.2163659945761113,
+      "prevalence_std": 0.0,
+      "threshold": 0.3880261382556716,
+      "threshold_std": 0.004906182415945625,
+      "precision": 0.5021099873307148,
+      "precision_std": 0.010869575287142795,
+      "recall": 0.6101725703905541,
+      "recall_std": 0.014906621790320521,
+      "f1": 0.5506239305736725,
+      "f1_std": 0.0033621512748140364,
+      "alert_rate": 0.26317651220374955,
+      "alert_rate_std": 0.01182755818698301,
+      "top5": {
+        "inspected": 0.049522461973823845,
+        "inspected_std": 0.0,
+        "precision": 0.7999999999999999,
+        "precision_std": 0.012747919368419852,
+        "recall": 0.18310626702997276,
+        "recall_std": 0.0029177799099380547,
+        "critical_recall": 0.1552511415525114,
+        "critical_recall_std": 0.017085193546912975
+      },
+      "top10": {
+        "inspected": 0.09951656644263647,
+        "inspected_std": 1.3877787807814457e-17,
+        "precision": 0.6943127962085308,
+        "precision_std": 0.00952791317678895,
+        "recall": 0.3193460490463215,
+        "recall_std": 0.0043823208289972045,
+        "critical_recall": 0.24200913242009134,
+        "critical_recall_std": 0.012915192350439223
+      }
+    },
+    "centralised_mlp": {
+      "pr_auc": 0.4611018608267133,
+      "pr_auc_std": 0.01124081560275806,
+      "prevalence": 0.2163659945761113,
+      "prevalence_std": 0.0,
+      "threshold": 0.5211830337842306,
+      "threshold_std": 0.00828848952879581,
+      "precision": 0.37004910141277764,
+      "precision_std": 0.012742911541621046,
+      "recall": 0.6532243415077202,
+      "recall_std": 0.026404130514959667,
+      "f1": 0.47208055815563493,
+      "f1_std": 0.01077040391371471,
+      "alert_rate": 0.3825020634359156,
+      "alert_rate_std": 0.02238211582546698,
+      "top5": {
+        "inspected": 0.049522461973823845,
+        "inspected_std": 0.0,
+        "precision": 0.6301587301587301,
+        "precision_std": 0.016303681416011243,
+        "recall": 0.14423251589464123,
+        "recall_std": 0.0037316328036646963,
+        "critical_recall": 0.1095890410958904,
+        "critical_recall_std": 0.029592423280401185
+      },
+      "top10": {
+        "inspected": 0.09951656644263647,
+        "inspected_std": 1.3877787807814457e-17,
+        "precision": 0.5387045813586098,
+        "precision_std": 0.018003588183319888,
+        "recall": 0.24777475022706633,
+        "recall_std": 0.008280669442355308,
+        "critical_recall": 0.2009132420091324,
+        "critical_recall_std": 0.055173725906824525
+      }
+    },
+    "n5_natural_local": {
+      "pr_auc": 0.32832699205359045,
+      "pr_auc_std": 0.002602100025060962,
+      "prevalence": 0.2163659945761113,
+      "prevalence_std": 0.0,
+      "top5": {
+        "inspected": 0.049522461973823845,
+        "inspected_std": 0.0,
+        "precision": 0.4222222222222222,
+        "precision_std": 0.025072331744335423,
+        "recall": 0.0966394187102634,
+        "recall_std": 0.005738626339302933,
+        "critical_recall": 0.0593607305936073,
+        "critical_recall_std": 0.02328319412599445
+      },
+      "top10": {
+        "inspected": 0.09951656644263647,
+        "inspected_std": 1.3877787807814457e-17,
+        "precision": 0.38783570300157977,
+        "precision_std": 0.013760862077554767,
+        "recall": 0.17838328792007266,
+        "recall_std": 0.00632924664493527,
+        "critical_recall": 0.1095890410958904,
+        "critical_recall_std": 0.019372788525658834
+      },
+      "precision": 0.28501762879244563,
+      "precision_std": 0.004925717862379947,
+      "recall": 0.6702997275204359,
+      "recall_std": 0.014950828950810032,
+      "f1": 0.3998387172854658,
+      "f1_std": 0.002463422550033353,
+      "alert_rate": 0.5091773768816571,
+      "alert_rate_std": 0.019627151186283154
+    },
+    "n5_natural_fedavg": {
+      "pr_auc": 0.3983667809551814,
+      "pr_auc_std": 0.00466880863713182,
+      "prevalence": 0.2163659945761113,
+      "prevalence_std": 0.0,
+      "threshold": 0.49052778879801434,
+      "threshold_std": 0.029912896989008248,
+      "precision": 0.32877424380436926,
+      "precision_std": 0.014938046452121486,
+      "recall": 0.6679382379654859,
+      "recall_std": 0.056836795806186516,
+      "f1": 0.43902109425152,
+      "f1_std": 0.0019602625937649356,
+      "alert_rate": 0.4422434461344967,
+      "alert_rate_std": 0.0588664450957007,
+      "top5": {
+        "inspected": 0.049522461973823845,
+        "inspected_std": 0.0,
+        "precision": 0.5666666666666667,
+        "precision_std": 0.011825130496628006,
+        "recall": 0.12970027247956403,
+        "recall_std": 0.0027065693779748127,
+        "critical_recall": 0.0867579908675799,
+        "critical_recall_std": 0.025830384700878447
+      },
+      "top10": {
+        "inspected": 0.09951656644263647,
+        "inspected_std": 1.3877787807814457e-17,
+        "precision": 0.4747235387045814,
+        "precision_std": 0.007759432347704768,
+        "recall": 0.21834695731153497,
+        "recall_std": 0.0035689160225955453,
+        "critical_recall": 0.1643835616438356,
+        "critical_recall_std": 0.011184884670242822
+      },
+      "best_round": 28.333333333333332,
+      "best_round_std": 1.699673171197595,
+      "total_bytes": 28433340.0,
+      "total_bytes_std": 6.531972647421808,
+      "boundary_violations": 0.0,
+      "boundary_violations_std": 0.0
+    },
+    "n10_natural_local": {
+      "pr_auc": 0.34379193087324444,
+      "pr_auc_std": 0.004872177926716034,
+      "prevalence": 0.2163659945761113,
+      "prevalence_std": 0.0,
+      "top5": {
+        "inspected": 0.049522461973823845,
+        "inspected_std": 0.0,
+        "precision": 0.4603174603174603,
+        "precision_std": 0.018881551195825907,
+        "recall": 0.10535876475930972,
+        "recall_std": 0.00432166294400375,
+        "critical_recall": 0.0730593607305936,
+        "critical_recall_std": 0.02328319412599445
+      },
+      "top10": {
+        "inspected": 0.09951656644263647,
+        "inspected_std": 1.3877787807814457e-17,
+        "precision": 0.4004739336492891,
+        "precision_std": 0.008866486698516446,
+        "recall": 0.18419618528610351,
+        "recall_std": 0.004078100694031544,
+        "critical_recall": 0.1004566210045662,
+        "critical_recall_std": 0.017085193546912975
+      },
+      "precision": 0.2868719139749305,
+      "precision_std": 0.005650463316290866,
+      "recall": 0.6613987284287012,
+      "recall_std": 0.02367211679810431,
+      "f1": 0.4000602208073099,
+      "f1_std": 0.00763612208946646,
+      "alert_rate": 0.49895845615689965,
+      "alert_rate_std": 0.018157045001604748
+    },
+    "n10_natural_fedavg": {
+      "pr_auc": 0.39131416986059664,
+      "pr_auc_std": 0.001671261361374701,
+      "prevalence": 0.2163659945761113,
+      "prevalence_std": 0.0,
+      "threshold": 0.5104479789733887,
+      "threshold_std": 0.02593654914181167,
+      "precision": 0.33474502751380536,
+      "precision_std": 0.011776827048167038,
+      "recall": 0.6337874659400544,
+      "recall_std": 0.0525558387213277,
+      "f1": 0.4367090247999281,
+      "f1_std": 0.002781854009992989,
+      "alert_rate": 0.4113508627127304,
+      "alert_rate_std": 0.048254729691809696,
+      "top5": {
+        "inspected": 0.049522461973823845,
+        "inspected_std": 0.0,
+        "precision": 0.5460317460317461,
+        "precision_std": 0.01365448455086131,
+        "recall": 0.12497729336966394,
+        "recall_std": 0.0031252771179083173,
+        "critical_recall": 0.0730593607305936,
+        "critical_recall_std": 0.03228798087609806
+      },
+      "top10": {
+        "inspected": 0.09951656644263647,
+        "inspected_std": 1.3877787807814457e-17,
+        "precision": 0.4609004739336493,
+        "precision_std": 0.004433243349258216,
+        "recall": 0.21198910081743869,
+        "recall_std": 0.002039050347015777,
+        "critical_recall": 0.1506849315068493,
+        "critical_recall_std": 0.011184884670242822
+      },
+      "best_round": 28.666666666666668,
+      "best_round_std": 1.8856180831641267,
+      "total_bytes": 56866376.0,
+      "total_bytes_std": 9.41629792788369,
+      "boundary_violations": 0.0,
+      "boundary_violations_std": 0.0
+    }
+  },
+  "seconds": 247.8
+}

@@ -5,21 +5,21 @@
     "single": {
       "records": 300,
       "latency": {
-        "p50_ms": 2.281062537804246,
-        "p95_ms": 2.4201458552852273,
-        "mean_ms": 2.3083324862333634,
-        "max_ms": 4.956791875883937,
+        "p50_ms": 3.372791503352346,
+        "p95_ms": 3.4529542026575655,
+        "mean_ms": 3.373643607022435,
+        "max_ms": 3.648416997748427,
         "n": 300
       },
-      "records_per_second": 426.8673389160979,
+      "records_per_second": 292.064746858853,
       "cost_per_record": 572.6733333333333,
-      "seconds": 0.7027944577857852
+      "seconds": 1.0271695000046748
     },
     "verify": {
-      "p50_ms": 0.0020829029381275177,
-      "p95_ms": 0.002375105395913124,
-      "mean_ms": 0.0021348195150494576,
-      "max_ms": 0.006541144102811813,
+      "p50_ms": 0.0031249946914613247,
+      "p95_ms": 0.0035851015127263955,
+      "mean_ms": 0.003217254561604932,
+      "max_ms": 0.012917000276502222,
       "n": 200
     },
     "batched": [
@@ -27,47 +27,47 @@
         "batch_size": 1,
         "records": 2000,
         "ledger_writes": 2000,
-        "records_per_second": 439.36718233172996,
+        "records_per_second": 275.55900316877074,
         "cost_per_record": 569.653,
-        "ms_per_write": 2.276000666897744,
-        "seconds": 4.552001333795488
+        "ms_per_write": 3.6289868539970485,
+        "seconds": 7.257973707994097
       },
       {
         "batch_size": 10,
         "records": 2000,
         "ledger_writes": 200,
-        "records_per_second": 4047.4089940861836,
+        "records_per_second": 2325.3751102435854,
         "cost_per_record": 147.0,
-        "ms_per_write": 2.470716454554349,
-        "seconds": 0.49414329091086984
+        "ms_per_write": 4.300381454995659,
+        "seconds": 0.8600762909991317
       },
       {
         "batch_size": 50,
         "records": 2000,
         "ledger_writes": 40,
-        "records_per_second": 14297.096612224233,
+        "records_per_second": 7959.533730482471,
         "cost_per_record": 109.0,
-        "ms_per_write": 3.4972135501448065,
-        "seconds": 0.13988854200579226
+        "ms_per_write": 6.281775000024936,
+        "seconds": 0.25127100000099745
       },
       {
         "batch_size": 100,
         "records": 2000,
         "ledger_writes": 20,
-        "records_per_second": 21135.430630961037,
+        "records_per_second": 11403.882024035243,
         "cost_per_record": 105.0,
-        "ms_per_write": 4.731391649693251,
-        "seconds": 0.09462783299386501
+        "ms_per_write": 8.76894374996482,
+        "seconds": 0.17537887499929639
       }
     ],
     "merkle": {
       "batch_size": 500,
       "records": 10000,
       "ledger_writes": 20,
-      "records_per_second": 202042.82212382831,
+      "records_per_second": 117881.31950996572,
       "cost_per_record": 1.158,
       "storage_bytes_per_record": 1.158,
-      "seconds": 0.04949445812962949
+      "seconds": 0.08483108300424647
     },
     "storage_growth": [
       {
@@ -125,21 +125,21 @@
     "single": {
       "records": 300,
       "latency": {
-        "p50_ms": 6.3211871311068535,
-        "p95_ms": 6.44238336244598,
-        "mean_ms": 6.3554066404079395,
-        "max_ms": 14.06808290630579,
+        "p50_ms": 8.98466649960028,
+        "p95_ms": 9.920791646072757,
+        "mean_ms": 9.170072370228203,
+        "max_ms": 21.51041700562928,
         "n": 300
       },
-      "records_per_second": 145.5005648285162,
+      "records_per_second": 100.91485057479476,
       "cost_per_record": 103087.64,
-      "seconds": 2.061847666045651
+      "seconds": 2.9728032919956604
     },
     "verify": {
-      "p50_ms": 1.6100209904834628,
-      "p95_ms": 1.6826054430566728,
-      "mean_ms": 1.6096060222480446,
-      "max_ms": 1.7336250748485327,
+      "p50_ms": 2.311416501470376,
+      "p95_ms": 2.5686187495011836,
+      "mean_ms": 2.3759770549440873,
+      "max_ms": 4.364167005405761,
       "n": 200
     },
     "batched": [
@@ -147,47 +147,47 @@
         "batch_size": 1,
         "records": 2000,
         "ledger_writes": 2000,
-        "records_per_second": 184.31114292050037,
+        "records_per_second": 124.36240818056133,
         "cost_per_record": 104251.542,
-        "ms_per_write": 5.425607937504537,
-        "seconds": 10.851215875009075
+        "ms_per_write": 8.041015083497769,
+        "seconds": 16.082030166995537
       },
       {
         "batch_size": 10,
         "records": 2000,
         "ledger_writes": 200,
-        "records_per_second": 1265.792875990124,
+        "records_per_second": 802.133648551784,
         "cost_per_record": 76920.75,
-        "ms_per_write": 7.900186665356159,
-        "seconds": 1.5800373330712318
+        "ms_per_write": 12.466750420026074,
+        "seconds": 2.4933500840052147
       },
       {
         "batch_size": 50,
         "records": 2000,
         "ledger_writes": 40,
-        "records_per_second": 2627.4351192931917,
+        "records_per_second": 1528.7986980832598,
         "cost_per_record": 74492.775,
-        "ms_per_write": 19.02996562421322,
-        "seconds": 0.7611986249685287
+        "ms_per_write": 32.7054176999809,
+        "seconds": 1.308216707999236
       },
       {
         "batch_size": 100,
         "records": 2000,
         "ledger_writes": 20,
-        "records_per_second": 2792.5529354261544,
+        "records_per_second": 1675.5691161743694,
         "cost_per_record": 74208.55,
-        "ms_per_write": 35.80952709307894,
-        "seconds": 0.7161905418615788
+        "ms_per_write": 59.6812146002776,
+        "seconds": 1.193624292005552
       }
     ],
     "merkle": {
       "batch_size": 500,
       "records": 10000,
       "ledger_writes": 20,
-      "records_per_second": 68381.4066110224,
+      "records_per_second": 43336.83525239733,
       "cost_per_record": 206.1828,
       "storage_bytes_per_record": 0.192,
-      "seconds": 0.14623858290724456
+      "seconds": 0.23075058300310047
     },
     "storage_growth": [
       {
@@ -231,26 +231,26 @@
     "block_interval": {
       "block_interval_s": 1.0,
       "sequential_latency": {
-        "p50_ms": 1001.0792703833431,
-        "p95_ms": 1004.8516649403609,
-        "mean_ms": 1000.9430416394025,
-        "max_ms": 1006.3205421902239,
+        "p50_ms": 999.7050415004196,
+        "p95_ms": 1023.2602438543836,
+        "mean_ms": 1004.0184477511502,
+        "max_ms": 1031.8741670052987,
         "n": 8
       },
       "concurrent": {
         "records": 100,
-        "submit_seconds": 0.40173487504944205,
-        "seconds_until_all_final": 1.078341000014916,
+        "submit_seconds": 0.44471812499978114,
+        "seconds_until_all_final": 1.0707472909998614,
         "blocks_used": 1,
-        "records_per_second": 92.73504392267081
+        "records_per_second": 93.39271818901379
       }
     },
     "deploy_gas": 980755,
     "final_stats": {
       "backend": "evm",
-      "contract": "0x4826533B4897376654Bb4d4AD88B7faFD0C98528",
+      "contract": "0x68B1D87F95878fE05B998F19b66F4baba5De1aed",
       "chain_id": 31337,
-      "block_number": 8898,
+      "block_number": 4444,
       "n_records": 8828,
       "n_organisations": 6,
       "storage_bytes": 837888,

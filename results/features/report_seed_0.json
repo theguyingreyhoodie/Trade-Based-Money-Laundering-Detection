@@ -1,435 +1,435 @@
 {
   "n_features": 81,
-  "n_trades": 60408,
+  "n_trades": 60474,
   "split": {
     "train": {
-      "n": 35383,
-      "n_illicit": 1422,
-      "illicit_rate": 0.0401887912274256,
+      "n": 35347,
+      "n_illicit": 1230,
+      "illicit_rate": 0.0347978612046284,
       "typology_counts": {
-        "over_invoicing": 203,
-        "under_invoicing": 207,
-        "multiple_invoicing": 145,
-        "phantom_shipment": 144,
-        "over_under_shipment": 107,
-        "misdescription": 128,
-        "third_party_payment": 120,
-        "circular_trading": 131,
-        "shell_company": 133,
-        "high_risk_routing": 104
+        "over_invoicing": 167,
+        "under_invoicing": 162,
+        "multiple_invoicing": 156,
+        "phantom_shipment": 101,
+        "over_under_shipment": 144,
+        "misdescription": 147,
+        "third_party_payment": 132,
+        "circular_trading": 66,
+        "shell_company": 104,
+        "high_risk_routing": 51
       }
     },
     "val": {
-      "n": 12547,
-      "n_illicit": 530,
-      "illicit_rate": 0.04224117318881007,
+      "n": 12522,
+      "n_illicit": 533,
+      "illicit_rate": 0.042565085449608686,
       "typology_counts": {
-        "over_invoicing": 66,
-        "under_invoicing": 56,
-        "multiple_invoicing": 23,
-        "phantom_shipment": 50,
-        "over_under_shipment": 76,
-        "misdescription": 65,
-        "third_party_payment": 62,
-        "circular_trading": 51,
-        "shell_company": 46,
-        "high_risk_routing": 35
+        "over_invoicing": 67,
+        "under_invoicing": 42,
+        "multiple_invoicing": 31,
+        "phantom_shipment": 73,
+        "over_under_shipment": 32,
+        "misdescription": 50,
+        "third_party_payment": 47,
+        "circular_trading": 93,
+        "shell_company": 44,
+        "high_risk_routing": 54
       }
     },
     "test": {
-      "n": 12478,
-      "n_illicit": 451,
-      "illicit_rate": 0.03614361275845488,
+      "n": 12605,
+      "n_illicit": 637,
+      "illicit_rate": 0.05053550178500595,
       "typology_counts": {
-        "over_invoicing": 67,
-        "under_invoicing": 25,
-        "multiple_invoicing": 48,
-        "phantom_shipment": 46,
-        "over_under_shipment": 57,
-        "misdescription": 47,
-        "third_party_payment": 58,
-        "circular_trading": 37,
-        "shell_company": 37,
-        "high_risk_routing": 29
+        "over_invoicing": 102,
+        "under_invoicing": 84,
+        "multiple_invoicing": 29,
+        "phantom_shipment": 66,
+        "over_under_shipment": 64,
+        "misdescription": 43,
+        "third_party_payment": 61,
+        "circular_trading": 57,
+        "shell_company": 68,
+        "high_risk_routing": 63
       }
     }
   },
   "features": {
     "price_log_ratio": {
       "group": "invoice",
-      "mean_legit": 0.019231829792261124,
-      "mean_illicit": 0.008916334249079227,
-      "auc_any_illicit": 0.48933491110801697,
-      "best_typology": "over_invoicing",
-      "best_typology_separation": 0.9075630307197571
+      "mean_legit": 0.028933720663189888,
+      "mean_illicit": -0.03525533154606819,
+      "auc_any_illicit": 0.4752752184867859,
+      "best_typology": "under_invoicing",
+      "best_typology_separation": 0.8313763737678528
     },
     "price_z": {
       "group": "invoice",
-      "mean_legit": 0.08527718484401703,
-      "mean_illicit": -0.01173385325819254,
-      "auc_any_illicit": 0.4836735725402832,
+      "mean_legit": 0.006241234019398689,
+      "mean_illicit": -0.05708778277039528,
+      "auc_any_illicit": 0.4813418686389923,
       "best_typology": "under_invoicing",
-      "best_typology_separation": 0.9049272462725639
+      "best_typology_separation": 0.8228601068258286
     },
     "price_abs_z": {
       "group": "invoice",
-      "mean_legit": 0.7889902591705322,
-      "mean_illicit": 1.4140042066574097,
-      "auc_any_illicit": 0.5778101682662964,
-      "best_typology": "over_invoicing",
-      "best_typology_separation": 0.8572366833686829
+      "mean_legit": 0.8728690147399902,
+      "mean_illicit": 1.1615049839019775,
+      "auc_any_illicit": 0.5404993891716003,
+      "best_typology": "under_invoicing",
+      "best_typology_separation": 0.7275855541229248
     },
     "price_abs_z_declared_hs": {
       "group": "invoice",
-      "mean_legit": 0.7948653101921082,
-      "mean_illicit": 1.8343833684921265,
-      "auc_any_illicit": 0.6095013618469238,
+      "mean_legit": 0.8799315690994263,
+      "mean_illicit": 1.5550540685653687,
+      "auc_any_illicit": 0.5690281391143799,
       "best_typology": "misdescription",
-      "best_typology_separation": 0.8942843079566956
+      "best_typology_separation": 0.7961295247077942
     },
     "price_dev_exporter_hs": {
       "group": "invoice",
-      "mean_legit": -0.001987367868423462,
-      "mean_illicit": -0.014435970224440098,
-      "auc_any_illicit": 0.49123790860176086,
-      "best_typology": "over_invoicing",
-      "best_typology_separation": 0.7544951438903809
+      "mean_legit": 0.00020114128710702062,
+      "mean_illicit": -0.014964567497372627,
+      "auc_any_illicit": 0.49514278769493103,
+      "best_typology": "under_invoicing",
+      "best_typology_separation": 0.7096841335296631
     },
     "invoice_value_log": {
       "group": "invoice",
-      "mean_legit": 5.873113632202148,
-      "mean_illicit": 5.846370697021484,
-      "auc_any_illicit": 0.4982145428657532,
+      "mean_legit": 5.616106033325195,
+      "mean_illicit": 5.69980525970459,
+      "auc_any_illicit": 0.540950357913971,
       "best_typology": "shell_company",
-      "best_typology_separation": 0.6658274531364441
+      "best_typology_separation": 0.6834136843681335
     },
     "round_amount_level": {
       "group": "invoice",
-      "mean_legit": 0.15826977789402008,
-      "mean_illicit": 0.30590716004371643,
-      "auc_any_illicit": 0.5206225514411926,
+      "mean_legit": 0.15575812757015228,
+      "mean_illicit": 0.30243903398513794,
+      "auc_any_illicit": 0.5192157626152039,
       "best_typology": "shell_company",
-      "best_typology_separation": 0.7098127603530884
+      "best_typology_separation": 0.7081174254417419
     },
     "round_amount_flag": {
       "group": "invoice",
-      "mean_legit": 0.05026353895664215,
-      "mean_illicit": 0.08790435642004013,
-      "auc_any_illicit": 0.5188204050064087,
+      "mean_legit": 0.04991646483540535,
+      "mean_illicit": 0.08780487626791,
+      "auc_any_illicit": 0.5189442038536072,
       "best_typology": "shell_company",
-      "best_typology_separation": 0.7041915655136108
+      "best_typology_separation": 0.7010033130645752
     },
     "inv_pay_gap": {
       "group": "invoice",
-      "mean_legit": -0.0014981258427724242,
-      "mean_illicit": -0.001095522427931428,
-      "auc_any_illicit": 0.5085485577583313,
-      "best_typology": "under_invoicing",
-      "best_typology_separation": 0.5258423686027527
+      "mean_legit": -0.0014277019072324038,
+      "mean_illicit": -0.0014778272015973926,
+      "auc_any_illicit": 0.49965760111808777,
+      "best_typology": "third_party_payment",
+      "best_typology_separation": 0.5394997596740723
     },
     "inv_pay_abs_gap": {
       "group": "invoice",
-      "mean_legit": 0.0014981265412643552,
-      "mean_illicit": 0.0010955227771773934,
-      "auc_any_illicit": 0.5023642778396606,
+      "mean_legit": 0.0014277028385549784,
+      "mean_illicit": 0.0014778283657506108,
+      "auc_any_illicit": 0.5117174983024597,
       "best_typology": "third_party_payment",
-      "best_typology_separation": 0.6070222854614258
+      "best_typology_separation": 0.6639252305030823
     },
     "customs_value_log_ratio": {
       "group": "invoice",
-      "mean_legit": 0.029373763129115105,
-      "mean_illicit": -0.0048859259113669395,
-      "auc_any_illicit": 0.4407472014427185,
+      "mean_legit": 0.029368331655859947,
+      "mean_illicit": 0.005448307376354933,
+      "auc_any_illicit": 0.44405239820480347,
       "best_typology": "phantom_shipment",
-      "best_typology_separation": 0.9154352694749832
+      "best_typology_separation": 0.9037955328822136
     },
     "customs_value_abs_dev": {
       "group": "invoice",
-      "mean_legit": 0.030216293409466743,
-      "mean_illicit": 0.08768943697214127,
-      "auc_any_illicit": 0.5085100531578064,
+      "mean_legit": 0.030286496505141258,
+      "mean_illicit": 0.08807194232940674,
+      "auc_any_illicit": 0.5141063332557678,
       "best_typology": "phantom_shipment",
-      "best_typology_separation": 0.9192030727863312
+      "best_typology_separation": 0.8977081477642059
     },
     "missing_shipment": {
       "group": "shipment",
-      "mean_legit": 0.009893701411783695,
-      "mean_illicit": 0.07032348960638046,
-      "auc_any_illicit": 0.5302148461341858,
+      "mean_legit": 0.011401940137147903,
+      "mean_illicit": 0.053658537566661835,
+      "auc_any_illicit": 0.521128237247467,
       "best_typology": "phantom_shipment",
-      "best_typology_separation": 0.8075531721115112
+      "best_typology_separation": 0.79627925157547
     },
     "missing_customs": {
       "group": "shipment",
-      "mean_legit": 0.009187008254230022,
-      "mean_illicit": 0.08931083232164383,
-      "auc_any_illicit": 0.540061891078949,
+      "mean_legit": 0.008793270215392113,
+      "mean_illicit": 0.0731707289814949,
+      "auc_any_illicit": 0.5321887135505676,
       "best_typology": "phantom_shipment",
-      "best_typology_separation": 0.9155454039573669
+      "best_typology_separation": 0.9015439748764038
     },
     "missing_both": {
       "group": "shipment",
-      "mean_legit": 0.0010894850129261613,
-      "mean_illicit": 0.06329113990068436,
-      "auc_any_illicit": 0.5311008095741272,
+      "mean_legit": 0.001084503368474543,
+      "mean_illicit": 0.05203251913189888,
+      "auc_any_illicit": 0.5254740118980408,
       "best_typology": "phantom_shipment",
-      "best_typology_separation": 0.8119552731513977
+      "best_typology_separation": 0.8014379739761353
     },
     "ship_qty_log_ratio": {
       "group": "shipment",
-      "mean_legit": -0.004621321801096201,
-      "mean_illicit": -0.10205554217100143,
-      "auc_any_illicit": 0.44838714599609375,
+      "mean_legit": -0.005804438143968582,
+      "mean_illicit": -0.1276501715183258,
+      "auc_any_illicit": 0.42667585611343384,
       "best_typology": "multiple_invoicing",
-      "best_typology_separation": 0.9982746944297105
+      "best_typology_separation": 0.9910218454897404
     },
     "ship_qty_abs_dev": {
       "group": "shipment",
-      "mean_legit": 0.007860736921429634,
-      "mean_illicit": 0.1450575739145279,
-      "auc_any_illicit": 0.5904027819633484,
-      "best_typology": "multiple_invoicing",
-      "best_typology_separation": 0.9977741241455078
+      "mean_legit": 0.007703353185206652,
+      "mean_illicit": 0.19033551216125488,
+      "auc_any_illicit": 0.6173073649406433,
+      "best_typology": "over_under_shipment",
+      "best_typology_separation": 0.9961368441581726
     },
     "customs_qty_log_ratio": {
       "group": "shipment",
-      "mean_legit": -0.0047104149125516415,
-      "mean_illicit": -0.01284377183765173,
-      "auc_any_illicit": 0.5036665797233582,
+      "mean_legit": -0.005567774176597595,
+      "mean_illicit": -0.024945179000496864,
+      "auc_any_illicit": 0.48716554045677185,
       "best_typology": "over_under_shipment",
-      "best_typology_separation": 0.5403308868408203
+      "best_typology_separation": 0.5951712727546692
     },
     "customs_qty_abs_dev": {
       "group": "shipment",
-      "mean_legit": 0.007225307170301676,
-      "mean_illicit": 0.05680708587169647,
-      "auc_any_illicit": 0.5505034327507019,
+      "mean_legit": 0.007883566431701183,
+      "mean_illicit": 0.0850788876414299,
+      "auc_any_illicit": 0.5699918270111084,
       "best_typology": "over_under_shipment",
-      "best_typology_separation": 0.9961206316947937
+      "best_typology_separation": 0.9960477352142334
     },
     "weight_per_unit_log_ratio": {
       "group": "shipment",
-      "mean_legit": 0.040843259543180466,
-      "mean_illicit": 0.015096224844455719,
-      "auc_any_illicit": 0.47869426012039185,
+      "mean_legit": 0.04730639234185219,
+      "mean_illicit": 0.11043552309274673,
+      "auc_any_illicit": 0.5008683800697327,
       "best_typology": "phantom_shipment",
-      "best_typology_separation": 0.7300260961055756
+      "best_typology_separation": 0.7320867478847504
     },
     "weight_per_unit_abs_dev": {
       "group": "shipment",
-      "mean_legit": 0.08463217318058014,
-      "mean_illicit": 0.3814180791378021,
-      "auc_any_illicit": 0.5085693597793579,
+      "mean_legit": 0.0774945318698883,
+      "mean_illicit": 0.4210889935493469,
+      "auc_any_illicit": 0.5480018258094788,
       "best_typology": "misdescription",
-      "best_typology_separation": 0.9170947074890137
+      "best_typology_separation": 0.9554221034049988
     },
     "customs_weight_per_unit_log_ratio": {
       "group": "shipment",
-      "mean_legit": 0.039624594151973724,
-      "mean_illicit": 0.07518372684717178,
-      "auc_any_illicit": 0.4847918450832367,
+      "mean_legit": 0.04719109460711479,
+      "mean_illicit": 0.15627752244472504,
+      "auc_any_illicit": 0.5026437044143677,
       "best_typology": "phantom_shipment",
-      "best_typology_separation": 0.670849472284317
+      "best_typology_separation": 0.675376832485199
     },
     "hs_mismatch": {
       "group": "shipment",
-      "mean_legit": 0.01999352127313614,
-      "mean_illicit": 0.1054852306842804,
-      "auc_any_illicit": 0.54274582862854,
+      "mean_legit": 0.0188469085842371,
+      "mean_illicit": 0.13089430332183838,
+      "auc_any_illicit": 0.5560236573219299,
       "best_typology": "misdescription",
-      "best_typology_separation": 0.990003228187561
+      "best_typology_separation": 0.9905765652656555
     },
     "hs_heading_mismatch": {
       "group": "shipment",
-      "mean_legit": 0.004799623042345047,
-      "mean_illicit": 0.06610407680273056,
-      "auc_any_illicit": 0.5306521654129028,
+      "mean_legit": 0.004719054792076349,
+      "mean_illicit": 0.09186992049217224,
+      "auc_any_illicit": 0.5435754656791687,
       "best_typology": "misdescription",
-      "best_typology_separation": 0.8530689477920532
+      "best_typology_separation": 0.8547833561897278
     },
     "hs_chapter_mismatch": {
       "group": "shipment",
-      "mean_legit": 0.0009717028588056564,
-      "mean_illicit": 0.06258790194988251,
-      "auc_any_illicit": 0.5308080911636353,
+      "mean_legit": 0.001113814185373485,
+      "mean_illicit": 0.07967479526996613,
+      "auc_any_illicit": 0.5392805337905884,
       "best_typology": "misdescription",
-      "best_typology_separation": 0.8432641625404358
+      "best_typology_separation": 0.8259736895561218
     },
     "n_transshipments": {
       "group": "shipment",
-      "mean_legit": 0.25013986229896545,
-      "mean_illicit": 0.3804500699043274,
-      "auc_any_illicit": 0.5340538620948792,
+      "mean_legit": 0.2754345238208771,
+      "mean_illicit": 0.38780486583709717,
+      "auc_any_illicit": 0.5334680676460266,
       "best_typology": "high_risk_routing",
-      "best_typology_separation": 0.9475758671760559
+      "best_typology_separation": 0.9583032131195068
     },
     "route_detour_ratio": {
       "group": "shipment",
-      "mean_legit": 1.067486047744751,
-      "mean_illicit": 1.3110920190811157,
-      "auc_any_illicit": 0.5348514914512634,
+      "mean_legit": 1.0497102737426758,
+      "mean_illicit": 1.2078166007995605,
+      "auc_any_illicit": 0.5294930338859558,
       "best_typology": "high_risk_routing",
-      "best_typology_separation": 0.9761314392089844
+      "best_typology_separation": 0.9907670617103577
     },
     "route_via_high_risk": {
       "group": "shipment",
-      "mean_legit": 0.00282677193172276,
-      "mean_illicit": 0.059774965047836304,
-      "auc_any_illicit": 0.5204057097434998,
+      "mean_legit": 0.006565641611814499,
+      "mean_illicit": 0.042276423424482346,
+      "auc_any_illicit": 0.5150285363197327,
       "best_typology": "high_risk_routing",
-      "best_typology_separation": 0.7921140789985657
+      "best_typology_separation": 0.8403050303459167
     },
     "route_via_ftz": {
       "group": "shipment",
-      "mean_legit": 0.10464945435523987,
-      "mean_illicit": 0.19409282505512238,
-      "auc_any_illicit": 0.530340850353241,
+      "mean_legit": 0.038367968052625656,
+      "mean_illicit": 0.08536585420370102,
+      "auc_any_illicit": 0.5161172747612,
       "best_typology": "high_risk_routing",
-      "best_typology_separation": 0.862310528755188
+      "best_typology_separation": 0.8982184529304504
     },
     "route_max_stop_risk": {
       "group": "shipment",
-      "mean_legit": 0.08947911113500595,
-      "mean_illicit": 0.14898031949996948,
-      "auc_any_illicit": 0.5360912680625916,
+      "mean_legit": 0.08037259429693222,
+      "mean_illicit": 0.12543821334838867,
+      "auc_any_illicit": 0.5354798436164856,
       "best_typology": "high_risk_routing",
-      "best_typology_separation": 0.9716176390647888
+      "best_typology_separation": 0.9897469282150269
     },
     "route_rarity": {
       "group": "shipment",
-      "mean_legit": 0.672570526599884,
-      "mean_illicit": 0.7804949283599854,
-      "auc_any_illicit": 0.5268919467926025,
+      "mean_legit": 0.8059046864509583,
+      "mean_illicit": 0.8189568519592285,
+      "auc_any_illicit": 0.5343884229660034,
       "best_typology": "high_risk_routing",
-      "best_typology_separation": 0.9320787787437439
+      "best_typology_separation": 0.890903115272522
     },
     "days_invoice_to_ship": {
       "group": "shipment",
-      "mean_legit": 7.933570861816406,
-      "mean_illicit": 6.386075973510742,
-      "auc_any_illicit": 0.41496583819389343,
+      "mean_legit": 7.931178092956543,
+      "mean_illicit": 6.608942985534668,
+      "auc_any_illicit": 0.43242040276527405,
       "best_typology": "circular_trading",
-      "best_typology_separation": 0.8657358586788177
+      "best_typology_separation": 0.8524762392044067
     },
     "invoices_per_bl": {
       "group": "shipment",
-      "mean_legit": 1.0289744138717651,
-      "mean_illicit": 1.1504923105239868,
-      "auc_any_illicit": 0.5372002720832825,
+      "mean_legit": 1.0278453826904297,
+      "mean_illicit": 1.1691056489944458,
+      "auc_any_illicit": 0.5492901802062988,
       "best_typology": "multiple_invoicing",
-      "best_typology_separation": 0.9924067258834839
+      "best_typology_separation": 0.98448646068573
     },
     "bl_payer_banks": {
       "group": "shipment",
       "mean_legit": 1.0,
-      "mean_illicit": 1.0668072700500488,
-      "auc_any_illicit": 0.5312939286231995,
+      "mean_illicit": 1.07073175907135,
+      "auc_any_illicit": 0.5317073464393616,
       "best_typology": "multiple_invoicing",
-      "best_typology_separation": 0.8068965673446655
+      "best_typology_separation": 0.75
     },
     "third_party_payer": {
       "group": "payment",
-      "mean_legit": 0.0368952639400959,
-      "mean_illicit": 0.12095639854669571,
-      "auc_any_illicit": 0.5420305132865906,
+      "mean_legit": 0.03564205393195152,
+      "mean_illicit": 0.13414634764194489,
+      "auc_any_illicit": 0.5492521524429321,
       "best_typology": "third_party_payment",
-      "best_typology_separation": 0.9815523624420166
+      "best_typology_separation": 0.9821789860725403
     },
     "n_distinct_payers": {
       "group": "payment",
       "mean_legit": 1.0,
-      "mean_illicit": 1.0203938484191895,
-      "auc_any_illicit": 0.51019686460495,
+      "mean_illicit": 1.0186991691589355,
+      "auc_any_illicit": 0.5093495845794678,
       "best_typology": "third_party_payment",
-      "best_typology_separation": 0.6208333373069763
+      "best_typology_separation": 0.5871211886405945
     },
     "payer_country_differs": {
       "group": "payment",
-      "mean_legit": 0.027237124741077423,
-      "mean_illicit": 0.10900140553712845,
-      "auc_any_illicit": 0.5408821702003479,
+      "mean_legit": 0.02635050006210804,
+      "mean_illicit": 0.1260162591934204,
+      "auc_any_illicit": 0.5498329401016235,
       "best_typology": "third_party_payment",
-      "best_typology_separation": 0.9655480980873108
+      "best_typology_separation": 0.9792490005493164
     },
     "payer_risk": {
       "group": "payment",
-      "mean_legit": 0.008303642272949219,
-      "mean_illicit": 0.05137130990624428,
-      "auc_any_illicit": 0.543050229549408,
+      "mean_legit": 0.010335035622119904,
+      "mean_illicit": 0.08414918184280396,
+      "auc_any_illicit": 0.5507363677024841,
       "best_typology": "third_party_payment",
-      "best_typology_separation": 0.9939233064651489
+      "best_typology_separation": 0.9966364502906799
     },
     "payer_related": {
       "group": "payment",
-      "mean_legit": 0.015223344787955284,
-      "mean_illicit": 0.019690576940774918,
-      "auc_any_illicit": 0.502233624458313,
+      "mean_legit": 0.013746812008321285,
+      "mean_illicit": 0.01138211414217949,
+      "auc_any_illicit": 0.49881765246391296,
       "best_typology": "third_party_payment",
-      "best_typology_separation": 0.5257216691970825
+      "best_typology_separation": 0.5120660066604614
     },
     "payer_is_finance_house": {
       "group": "payment",
-      "mean_legit": 0.010129265487194061,
-      "mean_illicit": 0.01195499300956726,
-      "auc_any_illicit": 0.5009128451347351,
-      "best_typology": "misdescription",
-      "best_typology_separation": 0.5066541433334351
+      "mean_legit": 0.009965706616640091,
+      "mean_illicit": 0.007317073177546263,
+      "auc_any_illicit": 0.4986756145954132,
+      "best_typology": "multiple_invoicing",
+      "best_typology_separation": 0.5049828588962555
     },
     "payer_age_log": {
       "group": "payment",
-      "mean_legit": 7.94187068939209,
-      "mean_illicit": 7.651264190673828,
-      "auc_any_illicit": 0.45247745513916016,
+      "mean_legit": 7.9261064529418945,
+      "mean_illicit": 7.644490718841553,
+      "auc_any_illicit": 0.43051648139953613,
       "best_typology": "third_party_payment",
-      "best_typology_separation": 0.9173594936728477
+      "best_typology_separation": 0.8671567738056183
     },
     "days_invoice_to_payment": {
       "group": "payment",
-      "mean_legit": 48.368011474609375,
-      "mean_illicit": 40.58087158203125,
-      "auc_any_illicit": 0.4295034110546112,
+      "mean_legit": 49.344871520996094,
+      "mean_illicit": 42.794307708740234,
+      "auc_any_illicit": 0.43721187114715576,
       "best_typology": "circular_trading",
-      "best_typology_separation": 0.8753789439797401
+      "best_typology_separation": 0.8731228858232498
     },
     "days_payment_minus_ship": {
       "group": "payment",
-      "mean_legit": 40.00373840332031,
-      "mean_illicit": 32.45358657836914,
-      "auc_any_illicit": 0.4293864369392395,
+      "mean_legit": 40.85757827758789,
+      "mean_illicit": 35.421138763427734,
+      "auc_any_illicit": 0.4447225034236908,
       "best_typology": "phantom_shipment",
-      "best_typology_separation": 0.8364811390638351
+      "best_typology_separation": 0.8436539173126221
     },
     "paid_before_shipment": {
       "group": "payment",
-      "mean_legit": 0.10871293395757675,
-      "mean_illicit": 0.17862166464328766,
-      "auc_any_illicit": 0.5349543690681458,
+      "mean_legit": 0.11325731873512268,
+      "mean_illicit": 0.19349592924118042,
+      "auc_any_illicit": 0.5401193499565125,
       "best_typology": "phantom_shipment",
-      "best_typology_separation": 0.7998101711273193
+      "best_typology_separation": 0.7998070120811462
     },
     "n_payments": {
       "group": "payment",
-      "mean_legit": 1.2143635749816895,
-      "mean_illicit": 1.2440224885940552,
-      "auc_any_illicit": 0.5122362375259399,
+      "mean_legit": 1.2132368087768555,
+      "mean_illicit": 1.267479658126831,
+      "auc_any_illicit": 0.5255672335624695,
       "best_typology": "third_party_payment",
-      "best_typology_separation": 0.6657487154006958
+      "best_typology_separation": 0.684137761592865
     },
     "payment_span_days": {
       "group": "payment",
-      "mean_legit": 6.4506049156188965,
-      "mean_illicit": 7.453586578369141,
-      "auc_any_illicit": 0.5126042366027832,
+      "mean_legit": 6.418002605438232,
+      "mean_illicit": 8.143089294433594,
+      "auc_any_illicit": 0.5260782837867737,
       "best_typology": "third_party_payment",
-      "best_typology_separation": 0.6691617965698242
+      "best_typology_separation": 0.6908136010169983
     },
     "currency_mismatch": {
       "group": "payment",
-      "mean_legit": 0.015606136061251163,
-      "mean_illicit": 0.03445851057767868,
-      "auc_any_illicit": 0.5094261169433594,
+      "mean_legit": 0.015270979143679142,
+      "mean_illicit": 0.04796747863292694,
+      "auc_any_illicit": 0.5163482427597046,
       "best_typology": "third_party_payment",
-      "best_typology_separation": 0.6171969175338745
+      "best_typology_separation": 0.6590311527252197
     },
     "currency_unusual": {
       "group": "payment",
@@ -441,1572 +441,1572 @@
     },
     "payee_bank_offshore": {
       "group": "payment",
-      "mean_legit": 0.019964076578617096,
-      "mean_illicit": 0.08860759437084198,
-      "auc_any_illicit": 0.5343217253684998,
+      "mean_legit": 0.01981416903436184,
+      "mean_illicit": 0.0674796774983406,
+      "auc_any_illicit": 0.5238327383995056,
       "best_typology": "high_risk_routing",
-      "best_typology_separation": 0.7592487335205078
+      "best_typology_separation": 0.7547987699508667
     },
     "payee_bank_risk": {
       "group": "payment",
-      "mean_legit": 0.00925767794251442,
-      "mean_illicit": 0.05654008686542511,
-      "auc_any_illicit": 0.5345788598060608,
+      "mean_legit": 0.00715249590575695,
+      "mean_illicit": 0.038971055299043655,
+      "auc_any_illicit": 0.5241298675537109,
       "best_typology": "high_risk_routing",
-      "best_typology_separation": 0.7613654136657715
+      "best_typology_separation": 0.758608341217041
     },
     "payer_bank_offshore": {
       "group": "payment",
       "mean_legit": 0.0,
-      "mean_illicit": 0.017580872401595116,
-      "auc_any_illicit": 0.5087904334068298,
+      "mean_illicit": 0.01869918778538704,
+      "auc_any_illicit": 0.5093495845794678,
       "best_typology": "multiple_invoicing",
-      "best_typology_separation": 0.5862069129943848
+      "best_typology_separation": 0.5737179517745972
     },
     "exporter_age_log": {
       "group": "counterparty",
-      "mean_legit": 7.790804386138916,
-      "mean_illicit": 7.6570258140563965,
-      "auc_any_illicit": 0.4868627190589905,
+      "mean_legit": 7.964876174926758,
+      "mean_illicit": 7.450253486633301,
+      "auc_any_illicit": 0.3977564573287964,
       "best_typology": "shell_company",
-      "best_typology_separation": 0.6798305511474609
+      "best_typology_separation": 0.8041551262140274
     },
     "importer_age_log": {
       "group": "counterparty",
-      "mean_legit": 7.912981033325195,
-      "mean_illicit": 7.753281116485596,
-      "auc_any_illicit": 0.4960609972476959,
-      "best_typology": "shell_company",
-      "best_typology_separation": 0.6600051820278168
+      "mean_legit": 7.891951560974121,
+      "mean_illicit": 7.7442216873168945,
+      "auc_any_illicit": 0.47141897678375244,
+      "best_typology": "circular_trading",
+      "best_typology_separation": 0.6925019919872284
     },
     "min_party_age_log": {
       "group": "counterparty",
-      "mean_legit": 7.362336158752441,
-      "mean_illicit": 7.0284342765808105,
-      "auc_any_illicit": 0.446100652217865,
+      "mean_legit": 7.454612731933594,
+      "mean_illicit": 6.900353908538818,
+      "auc_any_illicit": 0.370331734418869,
       "best_typology": "shell_company",
-      "best_typology_separation": 0.866811066865921
+      "best_typology_separation": 0.8749051690101624
     },
     "exporter_country_risk": {
       "group": "counterparty",
-      "mean_legit": 0.2663864493370056,
-      "mean_illicit": 0.32303091883659363,
-      "auc_any_illicit": 0.5563329458236694,
-      "best_typology": "circular_trading",
-      "best_typology_separation": 0.6713132262229919
+      "mean_legit": 0.3245118260383606,
+      "mean_illicit": 0.36136236786842346,
+      "auc_any_illicit": 0.5280404686927795,
+      "best_typology": "shell_company",
+      "best_typology_separation": 0.6506019234657288
     },
     "importer_country_risk": {
       "group": "counterparty",
-      "mean_legit": 0.28413474559783936,
-      "mean_illicit": 0.35784104466438293,
-      "auc_any_illicit": 0.5700356364250183,
-      "best_typology": "circular_trading",
-      "best_typology_separation": 0.6538565158843994
+      "mean_legit": 0.34247922897338867,
+      "mean_illicit": 0.35681283473968506,
+      "auc_any_illicit": 0.5276626348495483,
+      "best_typology": "over_under_shipment",
+      "best_typology_separation": 0.6797559261322021
     },
     "max_party_risk": {
       "group": "counterparty",
-      "mean_legit": 0.38526540994644165,
-      "mean_illicit": 0.4941631257534027,
-      "auc_any_illicit": 0.6105552911758423,
-      "best_typology": "circular_trading",
-      "best_typology_separation": 0.7222939133644104
+      "mean_legit": 0.440652459859848,
+      "mean_illicit": 0.4779132008552551,
+      "auc_any_illicit": 0.5493287444114685,
+      "best_typology": "over_under_shipment",
+      "best_typology_separation": 0.6502161026000977
     },
     "parties_related": {
       "group": "counterparty",
-      "mean_legit": 0.00041223756852559745,
-      "mean_illicit": 0.01195499300956726,
-      "auc_any_illicit": 0.5057713389396667,
+      "mean_legit": 0.00032241991721093655,
+      "mean_illicit": 0.00325203244574368,
+      "auc_any_illicit": 0.5014647841453552,
       "best_typology": "circular_trading",
-      "best_typology_separation": 0.5379618406295776
+      "best_typology_separation": 0.5225660800933838
     },
     "max_addr_shared_log": {
       "group": "counterparty",
-      "mean_legit": 0.6312450766563416,
-      "mean_illicit": 0.7758527398109436,
-      "auc_any_illicit": 0.5374577045440674,
-      "best_typology": "multiple_invoicing",
-      "best_typology_separation": 0.5979474186897278
+      "mean_legit": 0.6167660355567932,
+      "mean_illicit": 0.6681324243545532,
+      "auc_any_illicit": 0.5223539471626282,
+      "best_typology": "circular_trading",
+      "best_typology_separation": 0.6518895030021667
     },
     "max_dir_shared_log": {
       "group": "counterparty",
-      "mean_legit": 0.4324410557746887,
-      "mean_illicit": 0.4517514109611511,
-      "auc_any_illicit": 0.5213392972946167,
-      "best_typology": "circular_trading",
-      "best_typology_separation": 0.6089901924133301
+      "mean_legit": 0.3554159700870514,
+      "mean_illicit": 0.5141329765319824,
+      "auc_any_illicit": 0.5539088249206543,
+      "best_typology": "shell_company",
+      "best_typology_separation": 0.667822539806366
     },
     "exporter_n_trades_log": {
       "group": "counterparty",
-      "mean_legit": 4.470267295837402,
-      "mean_illicit": 3.493933916091919,
-      "auc_any_illicit": 0.2810175120830536,
-      "best_typology": "circular_trading",
-      "best_typology_separation": 0.8336320221424103
+      "mean_legit": 4.330700397491455,
+      "mean_illicit": 3.4489662647247314,
+      "auc_any_illicit": 0.28348156809806824,
+      "best_typology": "shell_company",
+      "best_typology_separation": 0.8604166954755783
     },
     "importer_n_trades_log": {
       "group": "counterparty",
-      "mean_legit": 3.593515634536743,
-      "mean_illicit": 3.3411409854888916,
-      "auc_any_illicit": 0.4472740888595581,
-      "best_typology": "circular_trading",
-      "best_typology_separation": 0.6975947618484497
+      "mean_legit": 3.5925936698913574,
+      "mean_illicit": 3.370685577392578,
+      "auc_any_illicit": 0.4375338554382324,
+      "best_typology": "phantom_shipment",
+      "best_typology_separation": 0.674852579832077
     },
     "younger_party_volume_per_age": {
       "group": "counterparty",
-      "mean_legit": 7.170045375823975,
-      "mean_illicit": 6.909786701202393,
-      "auc_any_illicit": 0.4252163767814636,
-      "best_typology": "misdescription",
-      "best_typology_separation": 0.6903888881206512
+      "mean_legit": 6.844489097595215,
+      "mean_illicit": 6.8025078773498535,
+      "auc_any_illicit": 0.4875451922416687,
+      "best_typology": "phantom_shipment",
+      "best_typology_separation": 0.658812552690506
     },
     "pair_n_trades_log": {
       "group": "counterparty",
-      "mean_legit": 2.428387403488159,
-      "mean_illicit": 1.730501413345337,
-      "auc_any_illicit": 0.3088674247264862,
+      "mean_legit": 2.4332540035247803,
+      "mean_illicit": 1.840751051902771,
+      "auc_any_illicit": 0.3384501039981842,
       "best_typology": "circular_trading",
-      "best_typology_separation": 0.8659354597330093
+      "best_typology_separation": 0.8710484653711319
     },
     "pair_share_exporter": {
       "group": "counterparty",
-      "mean_legit": 0.256570041179657,
-      "mean_illicit": 0.28895464539527893,
-      "auc_any_illicit": 0.5469000935554504,
-      "best_typology": "circular_trading",
-      "best_typology_separation": 0.6360559463500977
+      "mean_legit": 0.2799554467201233,
+      "mean_illicit": 0.3305138051509857,
+      "auc_any_illicit": 0.5610692501068115,
+      "best_typology": "multiple_invoicing",
+      "best_typology_separation": 0.6519280076026917
     },
     "exporter_hhi": {
       "group": "counterparty",
-      "mean_legit": 0.31929731369018555,
-      "mean_illicit": 0.3754490613937378,
-      "auc_any_illicit": 0.6028292775154114,
-      "best_typology": "circular_trading",
-      "best_typology_separation": 0.7145040035247803
+      "mean_legit": 0.36268749833106995,
+      "mean_illicit": 0.4439534544944763,
+      "auc_any_illicit": 0.6140000224113464,
+      "best_typology": "high_risk_routing",
+      "best_typology_separation": 0.7230654358863831
     },
     "importer_hhi": {
       "group": "counterparty",
-      "mean_legit": 0.5413300395011902,
-      "mean_illicit": 0.4661044180393219,
-      "auc_any_illicit": 0.39428868889808655,
-      "best_typology": "shell_company",
-      "best_typology_separation": 0.7205445468425751
+      "mean_legit": 0.524986982345581,
+      "mean_illicit": 0.46079862117767334,
+      "auc_any_illicit": 0.40782299637794495,
+      "best_typology": "multiple_invoicing",
+      "best_typology_separation": 0.6536426544189453
     },
     "max_hs_diversity": {
       "group": "counterparty",
-      "mean_legit": 4.777656555175781,
-      "mean_illicit": 6.630098342895508,
-      "auc_any_illicit": 0.7330673933029175,
-      "best_typology": "third_party_payment",
-      "best_typology_separation": 0.8213752508163452
+      "mean_legit": 5.001436233520508,
+      "mean_illicit": 6.278048992156982,
+      "auc_any_illicit": 0.6722778081893921,
+      "best_typology": "under_invoicing",
+      "best_typology_separation": 0.775137186050415
     },
     "exporter_import_share": {
       "group": "counterparty",
-      "mean_legit": 0.16506026685237885,
-      "mean_illicit": 0.21267379820346832,
-      "auc_any_illicit": 0.5077494978904724,
+      "mean_legit": 0.15144343674182892,
+      "mean_illicit": 0.22082281112670898,
+      "auc_any_illicit": 0.5424778461456299,
       "best_typology": "circular_trading",
-      "best_typology_separation": 0.8745296597480774
+      "best_typology_separation": 0.8736935257911682
     },
     "importer_export_share": {
       "group": "counterparty",
-      "mean_legit": 0.16618144512176514,
-      "mean_illicit": 0.18589715659618378,
-      "auc_any_illicit": 0.5083068609237671,
+      "mean_legit": 0.1536596417427063,
+      "mean_illicit": 0.1593509167432785,
+      "auc_any_illicit": 0.4778238832950592,
       "best_typology": "circular_trading",
-      "best_typology_separation": 0.8216856718063354
+      "best_typology_separation": 0.8520269989967346
     },
     "exporter_out_degree_log": {
       "group": "network",
-      "mean_legit": 2.5596065521240234,
-      "mean_illicit": 2.1120102405548096,
-      "auc_any_illicit": 0.3425782322883606,
+      "mean_legit": 2.460192918777466,
+      "mean_illicit": 1.966237187385559,
+      "auc_any_illicit": 0.30442625284194946,
       "best_typology": "circular_trading",
-      "best_typology_separation": 0.831683561205864
+      "best_typology_separation": 0.8010353893041611
     },
     "exporter_in_degree_log": {
       "group": "network",
-      "mean_legit": 1.2770543098449707,
-      "mean_illicit": 0.9942888617515564,
-      "auc_any_illicit": 0.411386638879776,
-      "best_typology": "multiple_invoicing",
-      "best_typology_separation": 0.7017404437065125
+      "mean_legit": 1.1134698390960693,
+      "mean_illicit": 0.9889511466026306,
+      "auc_any_illicit": 0.4613606929779053,
+      "best_typology": "circular_trading",
+      "best_typology_separation": 0.6856237053871155
     },
     "importer_in_degree_log": {
       "group": "network",
-      "mean_legit": 1.7867381572723389,
-      "mean_illicit": 1.881431221961975,
-      "auc_any_illicit": 0.5828157663345337,
-      "best_typology": "phantom_shipment",
-      "best_typology_separation": 0.681296169757843
+      "mean_legit": 1.770673155784607,
+      "mean_illicit": 1.9083329439163208,
+      "auc_any_illicit": 0.6042895317077637,
+      "best_typology": "third_party_payment",
+      "best_typology_separation": 0.7129452228546143
     },
     "importer_out_degree_log": {
       "group": "network",
-      "mean_legit": 0.923608124256134,
-      "mean_illicit": 0.8654055595397949,
-      "auc_any_illicit": 0.48739442229270935,
+      "mean_legit": 0.8706230521202087,
+      "mean_illicit": 0.746734082698822,
+      "auc_any_illicit": 0.4596155881881714,
       "best_typology": "circular_trading",
-      "best_typology_separation": 0.7167713046073914
+      "best_typology_separation": 0.7664223313331604
     },
     "exporter_pagerank_log": {
       "group": "network",
-      "mean_legit": 0.2750566303730011,
-      "mean_illicit": 0.0531667061150074,
-      "auc_any_illicit": 0.42345941066741943,
+      "mean_legit": 0.12478705495595932,
+      "mean_illicit": -0.08379673212766647,
+      "auc_any_illicit": 0.4240158498287201,
       "best_typology": "circular_trading",
-      "best_typology_separation": 0.7093136310577393
+      "best_typology_separation": 0.7277907729148865
     },
     "importer_pagerank_log": {
       "group": "network",
-      "mean_legit": 0.22792968153953552,
-      "mean_illicit": 0.41550230979919434,
-      "auc_any_illicit": 0.6265073418617249,
+      "mean_legit": 0.22670961916446686,
+      "mean_illicit": 0.42994770407676697,
+      "auc_any_illicit": 0.6335450410842896,
       "best_typology": "circular_trading",
-      "best_typology_separation": 0.8124580979347229
+      "best_typology_separation": 0.78269362449646
     },
     "edge_reciprocal": {
       "group": "network",
-      "mean_legit": 0.14678601920604706,
-      "mean_illicit": 0.14838255941867828,
-      "auc_any_illicit": 0.5007982850074768,
+      "mean_legit": 0.1552891582250595,
+      "mean_illicit": 0.1373983770608902,
+      "auc_any_illicit": 0.49105459451675415,
       "best_typology": "circular_trading",
-      "best_typology_separation": 0.6632482409477234
+      "best_typology_separation": 0.7178099751472473
     },
     "edge_in_cycle": {
       "group": "network",
-      "mean_legit": 0.4198639690876007,
-      "mean_illicit": 0.3572433292865753,
-      "auc_any_illicit": 0.4686896502971649,
+      "mean_legit": 0.3664155602455139,
+      "mean_illicit": 0.27967479825019836,
+      "auc_any_illicit": 0.45662960410118103,
       "best_typology": "circular_trading",
-      "best_typology_separation": 0.7900680303573608
+      "best_typology_separation": 0.8167921900749207
     },
     "edge_in_cycle_same_hs": {
       "group": "network",
-      "mean_legit": 0.12976649403572083,
-      "mean_illicit": 0.14627285301685333,
-      "auc_any_illicit": 0.5082532167434692,
+      "mean_legit": 0.13362839818000793,
+      "mean_illicit": 0.09674796462059021,
+      "auc_any_illicit": 0.48155978322029114,
       "best_typology": "circular_trading",
-      "best_typology_separation": 0.9236663579940796
+      "best_typology_separation": 0.9331858158111572
     },
     "cycle_len_same_hs": {
       "group": "network",
-      "mean_legit": 0.2815288007259369,
-      "mean_illicit": 0.4113923907279968,
-      "auc_any_illicit": 0.5131219625473022,
+      "mean_legit": 0.2813553214073181,
+      "mean_illicit": 0.2869918644428253,
+      "auc_any_illicit": 0.4849143624305725,
       "best_typology": "circular_trading",
-      "best_typology_separation": 0.9639337062835693
+      "best_typology_separation": 0.9845818281173706
     },
     "exporter_resale_days_log": {
       "group": "network",
-      "mean_legit": 5.134515285491943,
-      "mean_illicit": 5.18050479888916,
-      "auc_any_illicit": 0.5251081585884094,
+      "mean_legit": 5.214706897735596,
+      "mean_illicit": 5.418809413909912,
+      "auc_any_illicit": 0.5567843914031982,
       "best_typology": "circular_trading",
-      "best_typology_separation": 0.8478194922208786
+      "best_typology_separation": 0.8444046378135681
     }
   },
   "typologies": {
     "over_invoicing": {
       "top_features": [
         {
-          "feature": "price_log_ratio",
-          "separation": 0.9075630307197571
-        },
-        {
           "feature": "price_z",
-          "separation": 0.8989191055297852
-        },
-        {
-          "feature": "price_abs_z",
-          "separation": 0.8572366833686829
-        },
-        {
-          "feature": "price_abs_z_declared_hs",
-          "separation": 0.8565948605537415
-        },
-        {
-          "feature": "price_dev_exporter_hs",
-          "separation": 0.7544951438903809
+          "separation": 0.7562996745109558
         },
         {
           "feature": "exporter_n_trades_log",
-          "separation": 0.7252784073352814
+          "separation": 0.7387558817863464
+        },
+        {
+          "feature": "price_log_ratio",
+          "separation": 0.7342061400413513
+        },
+        {
+          "feature": "price_abs_z",
+          "separation": 0.7241697907447815
+        },
+        {
+          "feature": "price_abs_z_declared_hs",
+          "separation": 0.7215293049812317
+        },
+        {
+          "feature": "exporter_out_degree_log",
+          "separation": 0.7015042006969452
         }
       ],
       "top_targeted": [
         {
-          "feature": "price_log_ratio",
-          "separation": 0.9075630307197571
+          "feature": "price_z",
+          "separation": 0.7562996745109558
         },
         {
-          "feature": "price_z",
-          "separation": 0.8989191055297852
+          "feature": "price_log_ratio",
+          "separation": 0.7342061400413513
         },
         {
           "feature": "price_abs_z",
-          "separation": 0.8572366833686829
+          "separation": 0.7241697907447815
         },
         {
-          "feature": "price_dev_exporter_hs",
-          "separation": 0.7544951438903809
+          "feature": "customs_value_abs_dev",
+          "separation": 0.6994028687477112
         }
       ],
-      "best_targeted_separation": 0.9075630307197571
+      "best_targeted_separation": 0.7562996745109558
     },
     "under_invoicing": {
       "top_features": [
         {
-          "feature": "price_z",
-          "separation": 0.9049272462725639
-        },
-        {
           "feature": "price_log_ratio",
-          "separation": 0.8956826329231262
+          "separation": 0.8313763737678528
         },
         {
-          "feature": "price_abs_z",
-          "separation": 0.836275041103363
-        },
-        {
-          "feature": "price_abs_z_declared_hs",
-          "separation": 0.8356552720069885
+          "feature": "price_z",
+          "separation": 0.8228601068258286
         },
         {
           "feature": "max_hs_diversity",
-          "separation": 0.7711279988288879
+          "separation": 0.775137186050415
+        },
+        {
+          "feature": "price_abs_z",
+          "separation": 0.7275855541229248
+        },
+        {
+          "feature": "price_abs_z_declared_hs",
+          "separation": 0.7270976305007935
         },
         {
           "feature": "price_dev_exporter_hs",
-          "separation": 0.7485756278038025
+          "separation": 0.7096841335296631
         }
       ],
       "top_targeted": [
         {
-          "feature": "price_z",
-          "separation": 0.9049272462725639
+          "feature": "price_log_ratio",
+          "separation": 0.8313763737678528
         },
         {
-          "feature": "price_log_ratio",
-          "separation": 0.8956826329231262
+          "feature": "price_z",
+          "separation": 0.8228601068258286
         },
         {
           "feature": "price_abs_z",
-          "separation": 0.836275041103363
+          "separation": 0.7275855541229248
         },
         {
           "feature": "price_dev_exporter_hs",
-          "separation": 0.7485756278038025
+          "separation": 0.7096841335296631
         }
       ],
-      "best_targeted_separation": 0.9049272462725639
+      "best_targeted_separation": 0.8313763737678528
     },
     "multiple_invoicing": {
       "top_features": [
         {
           "feature": "ship_qty_log_ratio",
-          "separation": 0.9982746944297105
+          "separation": 0.9910218454897404
         },
         {
           "feature": "ship_qty_abs_dev",
-          "separation": 0.9977741241455078
+          "separation": 0.990426242351532
         },
         {
           "feature": "invoices_per_bl",
-          "separation": 0.9924067258834839
+          "separation": 0.98448646068573
         },
         {
           "feature": "bl_payer_banks",
-          "separation": 0.8068965673446655
+          "separation": 0.75
         },
         {
-          "feature": "exporter_n_trades_log",
-          "separation": 0.7344519793987274
+          "feature": "importer_pagerank_log",
+          "separation": 0.725801408290863
         },
         {
-          "feature": "exporter_pagerank_log",
-          "separation": 0.7037962377071381
+          "feature": "exporter_out_degree_log",
+          "separation": 0.7168819606304169
         }
       ],
       "top_targeted": [
         {
           "feature": "ship_qty_log_ratio",
-          "separation": 0.9982746944297105
+          "separation": 0.9910218454897404
         },
         {
           "feature": "ship_qty_abs_dev",
-          "separation": 0.9977741241455078
+          "separation": 0.990426242351532
         },
         {
           "feature": "invoices_per_bl",
-          "separation": 0.9924067258834839
+          "separation": 0.98448646068573
         },
         {
           "feature": "bl_payer_banks",
-          "separation": 0.8068965673446655
+          "separation": 0.75
         }
       ],
-      "best_targeted_separation": 0.9982746944297105
+      "best_targeted_separation": 0.9910218454897404
     },
     "phantom_shipment": {
       "top_features": [
         {
-          "feature": "customs_value_abs_dev",
-          "separation": 0.9192030727863312
+          "feature": "customs_value_log_ratio",
+          "separation": 0.9037955328822136
         },
         {
           "feature": "missing_customs",
-          "separation": 0.9155454039573669
+          "separation": 0.9015439748764038
         },
         {
-          "feature": "customs_value_log_ratio",
-          "separation": 0.9154352694749832
+          "feature": "customs_value_abs_dev",
+          "separation": 0.8977081477642059
         },
         {
           "feature": "days_payment_minus_ship",
-          "separation": 0.8364811390638351
+          "separation": 0.8436539173126221
         },
         {
-          "feature": "missing_both",
-          "separation": 0.8119552731513977
+          "feature": "route_rarity",
+          "separation": 0.810741975903511
         },
         {
-          "feature": "missing_shipment",
-          "separation": 0.8075531721115112
+          "feature": "days_invoice_to_ship",
+          "separation": 0.8072876483201981
         }
       ],
       "top_targeted": [
         {
           "feature": "missing_customs",
-          "separation": 0.9155454039573669
+          "separation": 0.9015439748764038
         },
         {
           "feature": "days_payment_minus_ship",
-          "separation": 0.8364811390638351
+          "separation": 0.8436539173126221
+        },
+        {
+          "feature": "days_invoice_to_ship",
+          "separation": 0.8072876483201981
         },
         {
           "feature": "missing_both",
-          "separation": 0.8119552731513977
-        },
-        {
-          "feature": "missing_shipment",
-          "separation": 0.8075531721115112
+          "separation": 0.8014379739761353
         }
       ],
-      "best_targeted_separation": 0.9155454039573669
+      "best_targeted_separation": 0.9015439748764038
     },
     "over_under_shipment": {
       "top_features": [
         {
-          "feature": "customs_qty_abs_dev",
-          "separation": 0.9961206316947937
-        },
-        {
           "feature": "ship_qty_abs_dev",
-          "separation": 0.9908555150032043
+          "separation": 0.9961368441581726
         },
         {
-          "feature": "max_hs_diversity",
-          "separation": 0.7458111047744751
+          "feature": "customs_qty_abs_dev",
+          "separation": 0.9960477352142334
         },
         {
           "feature": "exporter_n_trades_log",
-          "separation": 0.7030248045921326
-        },
-        {
-          "feature": "pair_n_trades_log",
-          "separation": 0.6962304413318634
+          "separation": 0.7114917933940887
         },
         {
           "feature": "exporter_out_degree_log",
-          "separation": 0.6591945588588715
+          "separation": 0.6950467526912689
+        },
+        {
+          "feature": "importer_country_risk",
+          "separation": 0.6797559261322021
+        },
+        {
+          "feature": "max_hs_diversity",
+          "separation": 0.6716458797454834
         }
       ],
       "top_targeted": [
         {
-          "feature": "customs_qty_abs_dev",
-          "separation": 0.9961206316947937
+          "feature": "ship_qty_abs_dev",
+          "separation": 0.9961368441581726
         },
         {
-          "feature": "ship_qty_abs_dev",
-          "separation": 0.9908555150032043
+          "feature": "customs_qty_abs_dev",
+          "separation": 0.9960477352142334
         },
         {
           "feature": "customs_qty_log_ratio",
-          "separation": 0.5403308868408203
+          "separation": 0.5951712727546692
         },
         {
           "feature": "ship_qty_log_ratio",
-          "separation": 0.5356046259403229
+          "separation": 0.5951360464096069
         }
       ],
-      "best_targeted_separation": 0.9961206316947937
+      "best_targeted_separation": 0.9961368441581726
     },
     "misdescription": {
       "top_features": [
         {
           "feature": "hs_mismatch",
-          "separation": 0.990003228187561
+          "separation": 0.9905765652656555
         },
         {
           "feature": "weight_per_unit_abs_dev",
-          "separation": 0.9170947074890137
-        },
-        {
-          "feature": "price_abs_z_declared_hs",
-          "separation": 0.8942843079566956
+          "separation": 0.9554221034049988
         },
         {
           "feature": "hs_heading_mismatch",
-          "separation": 0.8530689477920532
+          "separation": 0.8547833561897278
         },
         {
           "feature": "hs_chapter_mismatch",
-          "separation": 0.8432641625404358
+          "separation": 0.8259736895561218
         },
         {
-          "feature": "max_hs_diversity",
-          "separation": 0.7617907524108887
+          "feature": "price_abs_z_declared_hs",
+          "separation": 0.7961295247077942
+        },
+        {
+          "feature": "exporter_n_trades_log",
+          "separation": 0.7119568884372711
         }
       ],
       "top_targeted": [
         {
           "feature": "hs_mismatch",
-          "separation": 0.990003228187561
+          "separation": 0.9905765652656555
         },
         {
           "feature": "weight_per_unit_abs_dev",
-          "separation": 0.9170947074890137
-        },
-        {
-          "feature": "price_abs_z_declared_hs",
-          "separation": 0.8942843079566956
+          "separation": 0.9554221034049988
         },
         {
           "feature": "hs_heading_mismatch",
-          "separation": 0.8530689477920532
+          "separation": 0.8547833561897278
+        },
+        {
+          "feature": "hs_chapter_mismatch",
+          "separation": 0.8259736895561218
         }
       ],
-      "best_targeted_separation": 0.990003228187561
+      "best_targeted_separation": 0.9905765652656555
     },
     "third_party_payment": {
       "top_features": [
         {
           "feature": "payer_risk",
-          "separation": 0.9939233064651489
+          "separation": 0.9966364502906799
         },
         {
           "feature": "third_party_payer",
-          "separation": 0.9815523624420166
+          "separation": 0.9821789860725403
         },
         {
           "feature": "payer_country_differs",
-          "separation": 0.9655480980873108
+          "separation": 0.9792490005493164
         },
         {
           "feature": "payer_age_log",
-          "separation": 0.9173594936728477
+          "separation": 0.8671567738056183
         },
         {
           "feature": "max_hs_diversity",
-          "separation": 0.8213752508163452
+          "separation": 0.7240442037582397
         },
         {
-          "feature": "max_party_risk",
-          "separation": 0.6801999807357788
+          "feature": "importer_in_degree_log",
+          "separation": 0.7129452228546143
         }
       ],
       "top_targeted": [
         {
           "feature": "payer_risk",
-          "separation": 0.9939233064651489
+          "separation": 0.9966364502906799
         },
         {
           "feature": "third_party_payer",
-          "separation": 0.9815523624420166
+          "separation": 0.9821789860725403
         },
         {
           "feature": "payer_country_differs",
-          "separation": 0.9655480980873108
+          "separation": 0.9792490005493164
         },
         {
           "feature": "payer_age_log",
-          "separation": 0.9173594936728477
+          "separation": 0.8671567738056183
         }
       ],
-      "best_targeted_separation": 0.9939233064651489
+      "best_targeted_separation": 0.9966364502906799
     },
     "circular_trading": {
       "top_features": [
         {
           "feature": "cycle_len_same_hs",
-          "separation": 0.9639337062835693
+          "separation": 0.9845818281173706
         },
         {
           "feature": "edge_in_cycle_same_hs",
-          "separation": 0.9236663579940796
-        },
-        {
-          "feature": "days_invoice_to_payment",
-          "separation": 0.8753789439797401
+          "separation": 0.9331858158111572
         },
         {
           "feature": "exporter_import_share",
-          "separation": 0.8745296597480774
+          "separation": 0.8736935257911682
+        },
+        {
+          "feature": "days_invoice_to_payment",
+          "separation": 0.8731228858232498
         },
         {
           "feature": "pair_n_trades_log",
-          "separation": 0.8659354597330093
+          "separation": 0.8710484653711319
         },
         {
           "feature": "days_invoice_to_ship",
-          "separation": 0.8657358586788177
+          "separation": 0.8524762392044067
         }
       ],
       "top_targeted": [
         {
           "feature": "cycle_len_same_hs",
-          "separation": 0.9639337062835693
+          "separation": 0.9845818281173706
         },
         {
           "feature": "edge_in_cycle_same_hs",
-          "separation": 0.9236663579940796
-        },
-        {
-          "feature": "days_invoice_to_payment",
-          "separation": 0.8753789439797401
+          "separation": 0.9331858158111572
         },
         {
           "feature": "exporter_import_share",
-          "separation": 0.8745296597480774
+          "separation": 0.8736935257911682
+        },
+        {
+          "feature": "days_invoice_to_payment",
+          "separation": 0.8731228858232498
         }
       ],
-      "best_targeted_separation": 0.9639337062835693
+      "best_targeted_separation": 0.9845818281173706
     },
     "shell_company": {
       "top_features": [
         {
           "feature": "min_party_age_log",
-          "separation": 0.866811066865921
+          "separation": 0.8749051690101624
         },
         {
           "feature": "pair_n_trades_log",
-          "separation": 0.8514329642057419
+          "separation": 0.8686768710613251
         },
         {
           "feature": "exporter_n_trades_log",
-          "separation": 0.787206381559372
+          "separation": 0.8604166954755783
         },
         {
-          "feature": "importer_hhi",
-          "separation": 0.7205445468425751
+          "feature": "exporter_age_log",
+          "separation": 0.8041551262140274
         },
         {
-          "feature": "round_amount_level",
-          "separation": 0.7098127603530884
+          "feature": "exporter_out_degree_log",
+          "separation": 0.7766375541687012
         },
         {
-          "feature": "max_hs_diversity",
-          "separation": 0.7060002088546753
+          "feature": "days_invoice_to_payment",
+          "separation": 0.75217704474926
         }
       ],
       "top_targeted": [
         {
           "feature": "min_party_age_log",
-          "separation": 0.866811066865921
+          "separation": 0.8749051690101624
         },
         {
           "feature": "exporter_n_trades_log",
-          "separation": 0.787206381559372
+          "separation": 0.8604166954755783
         },
         {
-          "feature": "importer_hhi",
-          "separation": 0.7205445468425751
+          "feature": "exporter_age_log",
+          "separation": 0.8041551262140274
         },
         {
-          "feature": "round_amount_level",
-          "separation": 0.7098127603530884
+          "feature": "exporter_out_degree_log",
+          "separation": 0.7766375541687012
         }
       ],
-      "best_targeted_separation": 0.866811066865921
+      "best_targeted_separation": 0.8749051690101624
     },
     "high_risk_routing": {
       "top_features": [
         {
           "feature": "route_detour_ratio",
-          "separation": 0.9761314392089844
+          "separation": 0.9907670617103577
         },
         {
           "feature": "route_max_stop_risk",
-          "separation": 0.9716176390647888
+          "separation": 0.9897469282150269
         },
         {
           "feature": "n_transshipments",
-          "separation": 0.9475758671760559
-        },
-        {
-          "feature": "route_rarity",
-          "separation": 0.9320787787437439
+          "separation": 0.9583032131195068
         },
         {
           "feature": "route_via_ftz",
-          "separation": 0.862310528755188
+          "separation": 0.8982184529304504
+        },
+        {
+          "feature": "route_rarity",
+          "separation": 0.890903115272522
         },
         {
           "feature": "route_via_high_risk",
-          "separation": 0.7921140789985657
+          "separation": 0.8403050303459167
         }
       ],
       "top_targeted": [
         {
           "feature": "route_detour_ratio",
-          "separation": 0.9761314392089844
+          "separation": 0.9907670617103577
         },
         {
           "feature": "route_max_stop_risk",
-          "separation": 0.9716176390647888
+          "separation": 0.9897469282150269
         },
         {
           "feature": "n_transshipments",
-          "separation": 0.9475758671760559
+          "separation": 0.9583032131195068
         },
         {
-          "feature": "route_rarity",
-          "separation": 0.9320787787437439
+          "feature": "route_via_ftz",
+          "separation": 0.8982184529304504
         }
       ],
-      "best_targeted_separation": 0.9761314392089844
+      "best_targeted_separation": 0.9907670617103577
     }
   },
   "separation_matrix": {
     "over_invoicing": [
-      0.9076,
-      0.8989,
-      0.8572,
-      0.8566,
-      0.7545,
-      0.6449,
-      0.5159,
-      0.5094,
-      0.5051,
-      0.5007,
-      0.6996,
-      0.6826,
-      0.5,
+      0.7342,
+      0.7563,
+      0.7242,
+      0.7215,
+      0.6463,
+      0.6235,
+      0.5075,
+      0.508,
+      0.515,
+      0.5256,
+      0.6936,
+      0.6994,
+      0.5003,
       0.5046,
-      0.5005,
-      0.5002,
-      0.5089,
-      0.5002,
-      0.5088,
-      0.5063,
-      0.5062,
-      0.5098,
-      0.51,
+      0.5054,
+      0.502,
+      0.5148,
+      0.5019,
+      0.5151,
+      0.501,
+      0.5183,
+      0.5072,
+      0.5034,
+      0.5006,
       0.5024,
-      0.5005,
-      0.5115,
-      0.5098,
-      0.5014,
-      0.5104,
-      0.5126,
-      0.5381,
-      0.5118,
-      0.5145,
-      0.5,
-      0.5037,
-      0.5,
-      0.5012,
-      0.5038,
-      0.5027,
-      0.5023,
-      0.5131,
-      0.5013,
-      0.5041,
-      0.5002,
-      0.5095,
-      0.5103,
-      0.5053,
-      0.5,
-      0.5048,
-      0.5048,
-      0.5,
-      0.509,
-      0.5116,
-      0.5316,
-      0.5158,
-      0.5763,
-      0.5923,
-      0.5002,
+      0.5089,
+      0.5148,
+      0.5003,
+      0.5071,
       0.5082,
-      0.543,
-      0.7253,
-      0.5291,
-      0.5099,
-      0.6552,
-      0.5674,
-      0.6218,
-      0.602,
-      0.695,
-      0.5252,
-      0.5087,
-      0.6508,
-      0.5799,
-      0.5702,
-      0.5273,
-      0.5725,
-      0.616,
-      0.5167,
-      0.5203,
-      0.523,
-      0.5191,
-      0.572
+      0.5107,
+      0.5178,
+      0.5139,
+      0.5,
+      0.5118,
+      0.5,
+      0.5102,
+      0.5119,
+      0.5069,
+      0.502,
+      0.6341,
+      0.505,
+      0.5064,
+      0.5027,
+      0.5013,
+      0.5033,
+      0.5013,
+      0.5,
+      0.5009,
+      0.501,
+      0.5,
+      0.628,
+      0.6363,
+      0.5962,
+      0.5212,
+      0.5197,
+      0.521,
+      0.5002,
+      0.5206,
+      0.5029,
+      0.7388,
+      0.5259,
+      0.5315,
+      0.6593,
+      0.6183,
+      0.6315,
+      0.6314,
+      0.6645,
+      0.5209,
+      0.6146,
+      0.7015,
+      0.5865,
+      0.6193,
+      0.6191,
+      0.6296,
+      0.5972,
+      0.5357,
+      0.5754,
+      0.5459,
+      0.546,
+      0.5849
     ],
     "under_invoicing": [
-      0.8957,
-      0.9049,
-      0.8363,
-      0.8357,
-      0.7486,
-      0.6184,
-      0.5055,
-      0.5039,
-      0.5258,
-      0.5288,
-      0.5874,
-      0.5937,
-      0.5049,
-      0.5027,
-      0.5005,
-      0.5001,
-      0.5143,
-      0.5048,
-      0.5094,
-      0.5006,
-      0.526,
-      0.504,
-      0.5028,
-      0.5,
-      0.5005,
-      0.5084,
-      0.5105,
-      0.5014,
-      0.5194,
-      0.51,
-      0.5112,
-      0.5047,
-      0.5145,
-      0.5,
-      0.5033,
-      0.5,
-      0.5033,
-      0.5033,
-      0.5021,
-      0.5022,
-      0.5741,
-      0.5203,
-      0.5189,
-      0.5157,
-      0.5104,
-      0.5098,
-      0.5078,
-      0.5,
-      0.5166,
-      0.5166,
-      0.5,
-      0.5365,
-      0.5709,
-      0.5656,
-      0.5009,
-      0.5828,
-      0.5787,
-      0.5143,
-      0.5103,
-      0.5831,
-      0.6508,
+      0.8314,
+      0.8229,
+      0.7276,
+      0.7271,
+      0.7097,
+      0.6022,
+      0.5085,
+      0.509,
+      0.5037,
+      0.5122,
+      0.5475,
+      0.5446,
       0.5026,
-      0.6062,
-      0.5968,
-      0.5339,
-      0.5953,
-      0.5707,
-      0.7711,
-      0.5967,
-      0.5439,
-      0.6002,
-      0.6373,
-      0.5901,
+      0.5013,
+      0.5005,
+      0.504,
+      0.5038,
+      0.5041,
+      0.5035,
+      0.5555,
+      0.5398,
+      0.5471,
+      0.5029,
+      0.5007,
+      0.5025,
+      0.5006,
+      0.5131,
+      0.5002,
+      0.5067,
+      0.5025,
+      0.5397,
+      0.5299,
+      0.5139,
+      0.5,
+      0.5024,
+      0.5,
+      0.507,
+      0.5027,
+      0.5069,
+      0.5019,
+      0.5738,
+      0.5227,
+      0.5286,
+      0.5011,
+      0.5219,
+      0.5231,
+      0.5016,
+      0.5,
+      0.5037,
+      0.5037,
+      0.5,
+      0.6771,
+      0.5828,
+      0.6764,
+      0.5006,
+      0.5502,
+      0.5412,
+      0.5002,
+      0.5863,
+      0.5171,
+      0.6497,
+      0.502,
+      0.5315,
+      0.6074,
+      0.5541,
+      0.5555,
+      0.6111,
+      0.7751,
+      0.5644,
       0.5492,
-      0.6236,
-      0.5802,
-      0.513,
-      0.623,
-      0.5383,
-      0.5374,
-      0.5874
+      0.6706,
+      0.5027,
+      0.6306,
+      0.547,
+      0.5749,
+      0.6247,
+      0.5097,
+      0.5721,
+      0.5174,
+      0.5153,
+      0.5559
     ],
     "multiple_invoicing": [
-      0.5475,
-      0.5651,
-      0.5474,
-      0.5479,
-      0.5056,
+      0.5206,
+      0.5199,
+      0.5087,
+      0.5093,
+      0.5111,
+      0.5505,
+      0.5102,
+      0.5103,
+      0.5136,
       0.5174,
-      0.5127,
-      0.5128,
-      0.5229,
-      0.5099,
-      0.5611,
-      0.5691,
-      0.5049,
-      0.5046,
-      0.5005,
-      0.9983,
-      0.9978,
-      0.5377,
-      0.612,
-      0.5416,
-      0.5292,
-      0.5442,
-      0.5107,
-      0.5024,
-      0.5005,
-      0.5218,
-      0.5247,
-      0.5014,
-      0.5219,
-      0.5224,
-      0.5416,
-      0.6575,
-      0.9924,
-      0.8069,
+      0.5447,
+      0.5524,
       0.5057,
-      0.5,
-      0.5071,
-      0.5056,
-      0.5062,
-      0.5018,
-      0.5249,
-      0.5119,
-      0.5579,
-      0.5164,
-      0.5123,
-      0.5112,
+      0.5044,
+      0.5005,
+      0.991,
+      0.9904,
+      0.5074,
+      0.6259,
+      0.5134,
+      0.5266,
+      0.515,
       0.5094,
+      0.5024,
+      0.5006,
+      0.538,
+      0.5067,
+      0.5033,
+      0.5034,
+      0.5324,
+      0.5629,
+      0.6789,
+      0.9845,
+      0.75,
+      0.505,
       0.5,
-      0.5031,
+      0.5004,
+      0.5048,
+      0.5027,
+      0.505,
+      0.558,
+      0.5004,
+      0.5569,
+      0.5182,
+      0.5059,
+      0.5064,
+      0.5076,
+      0.5,
+      0.5029,
       0.503,
-      0.5862,
-      0.5357,
-      0.5154,
-      0.5297,
-      0.5104,
-      0.5197,
-      0.5364,
+      0.5737,
+      0.5037,
+      0.5595,
+      0.5707,
+      0.5114,
+      0.5481,
+      0.5302,
       0.5002,
-      0.5979,
-      0.536,
-      0.7345,
-      0.5735,
-      0.6288,
-      0.6541,
-      0.5865,
-      0.6106,
-      0.5812,
-      0.6743,
-      0.6365,
-      0.513,
-      0.6627,
-      0.7017,
-      0.5525,
-      0.5216,
-      0.7038,
-      0.5578,
-      0.5286,
-      0.5858,
-      0.5511,
-      0.5512,
-      0.5743
+      0.5422,
+      0.6036,
+      0.7094,
+      0.5146,
+      0.526,
+      0.526,
+      0.6519,
+      0.7119,
+      0.6536,
+      0.6588,
+      0.5206,
+      0.5339,
+      0.7169,
+      0.5585,
+      0.6535,
+      0.5484,
+      0.553,
+      0.7258,
+      0.5039,
+      0.5069,
+      0.5476,
+      0.5477,
+      0.6005
     ],
     "phantom_shipment": [
-      0.5214,
-      0.5162,
-      0.5038,
-      0.5033,
-      0.5185,
-      0.5783,
-      0.5116,
-      0.5112,
-      0.5219,
-      0.508,
-      0.9154,
-      0.9192,
-      0.8076,
-      0.9155,
-      0.812,
-      0.5019,
-      0.5172,
-      0.5086,
-      0.5241,
-      0.73,
-      0.7003,
-      0.6708,
-      0.51,
-      0.5024,
-      0.5005,
-      0.5545,
-      0.5576,
-      0.5014,
-      0.5164,
-      0.5554,
-      0.7927,
-      0.8075,
-      0.5145,
-      0.5,
-      0.5024,
-      0.5,
-      0.5072,
-      0.5024,
-      0.5028,
-      0.5019,
-      0.5769,
-      0.7288,
-      0.8365,
-      0.7998,
-      0.5072,
-      0.5062,
-      0.5026,
-      0.5,
-      0.5065,
-      0.5066,
-      0.5,
-      0.6023,
-      0.5823,
-      0.5285,
-      0.575,
-      0.5861,
-      0.6536,
+      0.5111,
+      0.5339,
+      0.5323,
+      0.5328,
+      0.5052,
+      0.5025,
+      0.5008,
       0.5002,
-      0.5112,
-      0.5136,
-      0.7194,
-      0.5377,
-      0.6223,
-      0.6351,
-      0.5912,
-      0.5985,
-      0.6948,
-      0.8024,
-      0.5361,
-      0.5216,
-      0.6593,
-      0.6011,
-      0.6813,
-      0.5167,
-      0.6239,
-      0.6381,
-      0.5109,
-      0.5572,
-      0.5163,
-      0.5138,
-      0.5429
+      0.5015,
+      0.5186,
+      0.9038,
+      0.8977,
+      0.7963,
+      0.9015,
+      0.8014,
+      0.516,
+      0.5265,
+      0.5064,
+      0.5371,
+      0.7321,
+      0.6768,
+      0.6754,
+      0.5094,
+      0.5024,
+      0.5006,
+      0.5731,
+      0.571,
+      0.5033,
+      0.5007,
+      0.5691,
+      0.8107,
+      0.8073,
+      0.5139,
+      0.5,
+      0.5079,
+      0.5,
+      0.5033,
+      0.5081,
+      0.5069,
+      0.5049,
+      0.5982,
+      0.7826,
+      0.8437,
+      0.7998,
+      0.5372,
+      0.5372,
+      0.5076,
+      0.5,
+      0.505,
+      0.505,
+      0.5,
+      0.569,
+      0.5996,
+      0.5976,
+      0.627,
+      0.5283,
+      0.5861,
+      0.5002,
+      0.5253,
+      0.5364,
+      0.718,
+      0.6749,
+      0.6588,
+      0.7409,
+      0.5344,
+      0.504,
+      0.5452,
+      0.5901,
+      0.5789,
+      0.5476,
+      0.6275,
+      0.651,
+      0.5196,
+      0.5744,
+      0.6602,
+      0.5498,
+      0.5677,
+      0.5792,
+      0.5619,
+      0.5619,
+      0.6006
     ],
     "over_under_shipment": [
-      0.5157,
-      0.543,
-      0.5588,
-      0.5592,
-      0.5253,
-      0.5393,
-      0.5163,
-      0.5158,
-      0.504,
-      0.5019,
-      0.5111,
-      0.5049,
-      0.5003,
-      0.5046,
-      0.5005,
-      0.5356,
-      0.9909,
-      0.5403,
-      0.9961,
-      0.5098,
-      0.5254,
-      0.5104,
-      0.5053,
-      0.5024,
-      0.5005,
-      0.5007,
-      0.5003,
-      0.5014,
-      0.5184,
-      0.5009,
-      0.5093,
-      0.5213,
-      0.5145,
-      0.5,
-      0.5138,
-      0.5,
-      0.5089,
-      0.5138,
+      0.5425,
+      0.5203,
+      0.5685,
+      0.569,
+      0.5092,
+      0.5281,
+      0.5078,
       0.5076,
-      0.5004,
-      0.5263,
-      0.5302,
-      0.5385,
-      0.531,
-      0.5061,
-      0.5073,
-      0.5062,
-      0.5,
-      0.5053,
-      0.5053,
-      0.5,
-      0.5238,
-      0.5257,
-      0.571,
-      0.5761,
-      0.5134,
-      0.5928,
+      0.5141,
+      0.5096,
+      0.5192,
+      0.5116,
+      0.5057,
+      0.5044,
+      0.5005,
+      0.5951,
+      0.9961,
+      0.5952,
+      0.996,
       0.5002,
-      0.5637,
-      0.5489,
-      0.703,
-      0.5142,
-      0.5898,
-      0.6962,
-      0.5017,
-      0.5784,
-      0.6446,
-      0.7458,
-      0.5157,
-      0.5335,
-      0.6592,
-      0.5597,
-      0.6395,
-      0.5437,
-      0.5935,
-      0.6551,
-      0.5267,
-      0.5744,
-      0.5509,
-      0.551,
-      0.5541
+      0.5204,
+      0.503,
+      0.5025,
+      0.5046,
+      0.5006,
+      0.525,
+      0.5211,
+      0.5071,
+      0.5018,
+      0.5242,
+      0.5517,
+      0.506,
+      0.5139,
+      0.5,
+      0.5065,
+      0.5,
+      0.5077,
+      0.5064,
+      0.5035,
+      0.502,
+      0.5573,
+      0.5368,
+      0.5399,
+      0.515,
+      0.5298,
+      0.529,
+      0.5042,
+      0.5,
+      0.5075,
+      0.5074,
+      0.5,
+      0.5979,
+      0.5546,
+      0.6175,
+      0.5484,
+      0.6798,
+      0.6502,
+      0.5002,
+      0.5066,
+      0.5669,
+      0.7115,
+      0.5704,
+      0.5088,
+      0.6315,
+      0.5294,
+      0.6135,
+      0.5643,
+      0.6716,
+      0.5468,
+      0.5946,
+      0.695,
+      0.5849,
+      0.6263,
+      0.6215,
+      0.644,
+      0.6028,
+      0.5707,
+      0.6415,
+      0.5633,
+      0.5634,
+      0.5776
     ],
     "misdescription": [
-      0.529,
-      0.525,
-      0.5425,
-      0.8943,
-      0.5109,
-      0.5739,
-      0.5018,
-      0.5022,
-      0.5163,
-      0.5117,
-      0.5485,
-      0.5897,
-      0.5029,
-      0.5046,
+      0.546,
+      0.5384,
+      0.5513,
+      0.7961,
+      0.5141,
+      0.5273,
+      0.5153,
+      0.5148,
+      0.5337,
+      0.5402,
+      0.507,
+      0.6245,
+      0.5057,
+      0.5044,
       0.5005,
-      0.5156,
-      0.5008,
-      0.5156,
-      0.5009,
-      0.5445,
-      0.9171,
-      0.5414,
-      0.99,
-      0.8531,
-      0.8433,
-      0.5172,
-      0.5176,
-      0.5014,
-      0.5081,
-      0.5149,
-      0.5647,
-      0.5172,
-      0.5145,
-      0.5,
-      0.5028,
-      0.5,
-      0.5019,
-      0.5029,
-      0.5076,
-      0.5067,
-      0.5678,
-      0.5361,
-      0.5371,
-      0.5036,
-      0.5238,
-      0.5231,
-      0.5078,
-      0.5,
-      0.5022,
+      0.5287,
+      0.52,
+      0.5287,
+      0.5197,
+      0.5955,
+      0.9554,
+      0.5945,
+      0.9906,
+      0.8548,
+      0.826,
+      0.5252,
+      0.5328,
+      0.5069,
       0.5021,
+      0.5284,
+      0.5513,
+      0.5064,
+      0.5139,
       0.5,
-      0.6408,
-      0.5623,
-      0.5852,
-      0.575,
-      0.5695,
-      0.5944,
-      0.5002,
-      0.5043,
-      0.5218,
-      0.7104,
-      0.6227,
-      0.6904,
-      0.7064,
-      0.5117,
-      0.58,
-      0.604,
-      0.7618,
-      0.5275,
-      0.5954,
-      0.6604,
-      0.5778,
-      0.512,
-      0.6076,
-      0.5926,
-      0.5237,
-      0.5539,
-      0.6084,
-      0.5532,
-      0.5528,
-      0.5416
+      0.506,
+      0.5,
+      0.5038,
+      0.506,
+      0.5001,
+      0.5016,
+      0.5067,
+      0.5141,
+      0.5085,
+      0.5182,
+      0.5155,
+      0.5151,
+      0.5094,
+      0.5,
+      0.5003,
+      0.5003,
+      0.5,
+      0.5193,
+      0.5063,
+      0.5401,
+      0.5124,
+      0.5533,
+      0.5659,
+      0.5032,
+      0.5322,
+      0.5444,
+      0.712,
+      0.572,
+      0.5697,
+      0.6276,
+      0.5493,
+      0.6157,
+      0.5838,
+      0.6521,
+      0.5118,
+      0.5476,
+      0.6765,
+      0.5485,
+      0.5935,
+      0.5672,
+      0.582,
+      0.6062,
+      0.5006,
+      0.5574,
+      0.543,
+      0.5427,
+      0.5924
     ],
     "third_party_payment": [
-      0.5547,
-      0.5442,
-      0.5079,
-      0.5074,
-      0.5021,
-      0.5604,
-      0.5048,
-      0.5085,
-      0.5068,
-      0.607,
-      0.5183,
-      0.5214,
-      0.5008,
-      0.5004,
+      0.5186,
+      0.5258,
+      0.5538,
+      0.5543,
+      0.5062,
+      0.559,
+      0.501,
+      0.5016,
+      0.5395,
+      0.6639,
+      0.554,
+      0.5498,
+      0.5019,
+      0.5032,
+      0.5032,
+      0.507,
+      0.501,
+      0.5071,
+      0.5013,
+      0.5094,
+      0.5168,
+      0.5091,
+      0.5057,
+      0.509,
+      0.5006,
+      0.5181,
+      0.5043,
       0.5005,
       0.5001,
-      0.5199,
-      0.5001,
-      0.52,
-      0.5382,
-      0.5,
-      0.5317,
-      0.5017,
-      0.5024,
+      0.5239,
+      0.558,
       0.5005,
-      0.5302,
-      0.5342,
-      0.5014,
-      0.5219,
-      0.532,
-      0.5208,
-      0.5405,
-      0.5145,
-      0.5,
-      0.9816,
-      0.6208,
-      0.9655,
-      0.9939,
-      0.5257,
-      0.5051,
-      0.9174,
-      0.5237,
-      0.5171,
-      0.5169,
-      0.6657,
-      0.6692,
-      0.6172,
-      0.5,
-      0.5067,
-      0.5066,
-      0.5,
-      0.5245,
-      0.5716,
-      0.5265,
-      0.6153,
-      0.6086,
-      0.6802,
-      0.5002,
-      0.5522,
-      0.5113,
-      0.668,
-      0.5188,
-      0.594,
-      0.6684,
-      0.5059,
-      0.5962,
-      0.5724,
-      0.8214,
       0.5139,
-      0.5417,
-      0.6267,
-      0.5639,
-      0.6302,
-      0.5653,
-      0.5379,
-      0.6597,
-      0.5109,
-      0.5599,
-      0.5274,
-      0.5267,
-      0.565
+      0.5,
+      0.9822,
+      0.5871,
+      0.9792,
+      0.9966,
+      0.5121,
+      0.505,
+      0.8672,
+      0.5156,
+      0.5252,
+      0.5153,
+      0.6841,
+      0.6908,
+      0.659,
+      0.5,
+      0.5023,
+      0.5024,
+      0.5,
+      0.5633,
+      0.5088,
+      0.5617,
+      0.5471,
+      0.5115,
+      0.5508,
+      0.5002,
+      0.5388,
+      0.505,
+      0.6047,
+      0.5117,
+      0.5866,
+      0.6043,
+      0.5266,
+      0.5132,
+      0.6095,
+      0.724,
+      0.6549,
+      0.5371,
+      0.6365,
+      0.5844,
+      0.7129,
+      0.5264,
+      0.5086,
+      0.683,
+      0.5095,
+      0.5355,
+      0.5251,
+      0.5229,
+      0.5457
     ],
     "circular_trading": [
-      0.5926,
-      0.5801,
-      0.6796,
-      0.6799,
-      0.5024,
-      0.5225,
-      0.5102,
+      0.606,
+      0.6089,
+      0.6042,
+      0.6046,
+      0.5286,
+      0.6277,
+      0.5059,
+      0.5053,
+      0.5249,
       0.5099,
-      0.5027,
-      0.5068,
-      0.512,
-      0.5151,
-      0.5011,
-      0.5008,
+      0.521,
+      0.5177,
+      0.5019,
+      0.5108,
       0.5005,
-      0.5041,
-      0.5039,
-      0.5041,
-      0.504,
-      0.5206,
-      0.5207,
-      0.5048,
-      0.5015,
-      0.5014,
-      0.5005,
-      0.5412,
-      0.536,
-      0.5014,
-      0.5366,
-      0.5459,
-      0.5903,
-      0.8657,
-      0.5145,
-      0.5,
+      0.5179,
+      0.5052,
+      0.5178,
+      0.5055,
+      0.5163,
+      0.5627,
+      0.5308,
+      0.5094,
+      0.5024,
       0.5006,
+      0.5126,
+      0.5131,
+      0.5043,
+      0.5039,
+      0.5189,
+      0.5842,
+      0.8525,
+      0.5139,
       0.5,
-      0.506,
-      0.5005,
-      0.5038,
-      0.5051,
-      0.6432,
-      0.8754,
-      0.8242,
-      0.5505,
-      0.5152,
-      0.5157,
-      0.504,
+      0.5027,
       0.5,
-      0.5015,
-      0.5014,
+      0.5056,
+      0.503,
+      0.5069,
+      0.505,
+      0.7086,
+      0.8731,
+      0.8272,
+      0.5491,
+      0.5418,
+      0.5414,
+      0.5001,
       0.5,
-      0.5971,
-      0.6319,
-      0.7265,
-      0.6713,
-      0.6539,
-      0.7223,
-      0.538,
-      0.5739,
-      0.609,
-      0.8336,
-      0.6976,
-      0.5775,
-      0.8659,
-      0.6361,
-      0.7145,
-      0.5683,
-      0.632,
-      0.8745,
-      0.8217,
-      0.8317,
-      0.6113,
-      0.5523,
-      0.7168,
-      0.7093,
-      0.8125,
-      0.6632,
-      0.7901,
-      0.9237,
-      0.9639,
-      0.8478
+      0.5128,
+      0.5126,
+      0.5,
+      0.7211,
+      0.6925,
+      0.8295,
+      0.5325,
+      0.5466,
+      0.5603,
+      0.5226,
+      0.6519,
+      0.6619,
+      0.7993,
+      0.6635,
+      0.5061,
+      0.871,
+      0.5446,
+      0.6471,
+      0.5673,
+      0.6059,
+      0.8737,
+      0.852,
+      0.801,
+      0.6856,
+      0.5512,
+      0.7664,
+      0.7278,
+      0.7827,
+      0.7178,
+      0.8168,
+      0.9332,
+      0.9846,
+      0.8444
     ],
     "shell_company": [
-      0.5258,
-      0.5226,
-      0.5226,
-      0.5231,
-      0.5085,
-      0.6658,
-      0.7098,
-      0.7042,
+      0.5256,
+      0.5234,
+      0.5054,
       0.506,
-      0.5034,
-      0.5141,
-      0.5111,
-      0.5026,
-      0.5046,
-      0.5005,
-      0.5118,
-      0.503,
-      0.5079,
-      0.5072,
-      0.5041,
-      0.5108,
-      0.5006,
-      0.5025,
-      0.5024,
-      0.5005,
-      0.5117,
-      0.5174,
-      0.5023,
-      0.5048,
-      0.5119,
+      0.5133,
+      0.6834,
+      0.7081,
+      0.701,
+      0.5054,
+      0.5139,
+      0.5029,
+      0.5091,
       0.5057,
-      0.5342,
-      0.5145,
+      0.5044,
+      0.5005,
+      0.5162,
+      0.5178,
+      0.5161,
+      0.5181,
+      0.509,
+      0.5018,
+      0.5084,
+      0.5094,
+      0.5024,
+      0.5006,
+      0.5704,
+      0.5744,
+      0.5033,
+      0.5146,
+      0.5727,
+      0.5722,
+      0.5272,
+      0.5139,
       0.5,
-      0.5072,
+      0.5034,
       0.5,
-      0.5023,
-      0.507,
-      0.5039,
-      0.5013,
-      0.6659,
-      0.6864,
-      0.6757,
-      0.6712,
-      0.5163,
-      0.5152,
-      0.5035,
-      0.5,
-      0.6404,
-      0.6416,
-      0.5,
-      0.6798,
-      0.66,
-      0.8668,
-      0.616,
-      0.6054,
-      0.6804,
+      0.5012,
+      0.5034,
+      0.5021,
       0.5002,
-      0.5779,
-      0.5599,
-      0.7872,
-      0.6374,
-      0.5689,
-      0.8514,
-      0.515,
-      0.5216,
-      0.7205,
-      0.706,
-      0.5566,
-      0.5297,
-      0.6251,
-      0.6647,
-      0.6424,
-      0.5023,
-      0.6238,
-      0.6417,
-      0.5168,
-      0.522,
-      0.5198,
-      0.5188,
-      0.5633
+      0.6708,
+      0.7522,
+      0.7351,
+      0.7078,
+      0.5117,
+      0.5111,
+      0.502,
+      0.5,
+      0.6487,
+      0.6507,
+      0.5,
+      0.8042,
+      0.6605,
+      0.8749,
+      0.6506,
+      0.5834,
+      0.6352,
+      0.5002,
+      0.6248,
+      0.6678,
+      0.8604,
+      0.6684,
+      0.5397,
+      0.8687,
+      0.5473,
+      0.6888,
+      0.5416,
+      0.61,
+      0.5273,
+      0.5601,
+      0.7766,
+      0.5831,
+      0.5159,
+      0.5144,
+      0.6306,
+      0.5531,
+      0.5055,
+      0.563,
+      0.5476,
+      0.5464,
+      0.5854
     ],
     "high_risk_routing": [
-      0.5265,
-      0.5287,
-      0.5122,
-      0.5184,
-      0.5531,
-      0.5217,
-      0.5031,
-      0.5037,
-      0.5079,
-      0.5146,
-      0.515,
-      0.5181,
-      0.5001,
-      0.5002,
+      0.5101,
+      0.5061,
+      0.5588,
+      0.5593,
+      0.5008,
+      0.5561,
+      0.5136,
+      0.5143,
+      0.526,
+      0.5541,
+      0.5625,
+      0.5657,
+      0.5057,
+      0.5044,
       0.5005,
-      0.5163,
-      0.5171,
-      0.5164,
-      0.5172,
-      0.5142,
-      0.524,
-      0.509,
-      0.514,
-      0.5024,
-      0.5043,
-      0.9476,
-      0.9761,
-      0.7921,
-      0.8623,
-      0.9716,
-      0.9321,
-      0.5305,
-      0.5145,
+      0.521,
+      0.5054,
+      0.5209,
+      0.5051,
+      0.507,
+      0.531,
+      0.5086,
+      0.5102,
+      0.5074,
+      0.5006,
+      0.9583,
+      0.9908,
+      0.8403,
+      0.8982,
+      0.9897,
+      0.8909,
+      0.5332,
+      0.5139,
       0.5,
-      0.52,
+      0.508,
       0.5,
-      0.5152,
-      0.5197,
-      0.5164,
-      0.5046,
-      0.5258,
-      0.5125,
-      0.5067,
-      0.5178,
-      0.5193,
-      0.5199,
-      0.5066,
+      0.5034,
+      0.5083,
+      0.5069,
+      0.5048,
+      0.6139,
+      0.528,
+      0.5344,
+      0.5316,
+      0.5291,
+      0.5299,
+      0.5076,
       0.5,
-      0.7592,
-      0.7614,
+      0.7548,
+      0.7586,
       0.5,
-      0.5324,
-      0.5268,
-      0.5329,
-      0.516,
-      0.5286,
-      0.5187,
-      0.5046,
-      0.5416,
-      0.5552,
-      0.6744,
-      0.5071,
-      0.5017,
-      0.6552,
-      0.5337,
-      0.6,
-      0.5055,
-      0.7291,
-      0.5241,
-      0.5226,
-      0.626,
-      0.5598,
-      0.567,
-      0.5087,
-      0.5546,
-      0.624,
-      0.5035,
-      0.5032,
-      0.5312,
-      0.5303,
-      0.5411
+      0.5658,
+      0.6314,
+      0.5449,
+      0.5728,
+      0.6121,
+      0.5746,
+      0.5002,
+      0.5661,
+      0.508,
+      0.7908,
+      0.6225,
+      0.5506,
+      0.7358,
+      0.5689,
+      0.7231,
+      0.502,
+      0.7142,
+      0.503,
+      0.6169,
+      0.7327,
+      0.572,
+      0.5583,
+      0.5916,
+      0.5987,
+      0.6727,
+      0.5302,
+      0.5165,
+      0.5668,
+      0.5668,
+      0.5755
     ]
   },
-  "seconds": 1.8922960408963263
+  "seconds": 3.1733107499967446
 }

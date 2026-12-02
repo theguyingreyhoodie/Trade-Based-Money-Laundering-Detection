@@ -3,44 +3,44 @@
     "invoices": {
       "doc_type": "invoice",
       "org": "trade_registry",
-      "documents": 60408,
+      "documents": 60474,
       "batches": 121,
-      "cost": 12509880
+      "cost": 12509988
     },
     "shipments": {
       "doc_type": "shipment",
       "org": "trade_registry",
-      "documents": 59068,
+      "documents": 59138,
       "batches": 119,
-      "cost": 12289164
+      "cost": 12289200
     },
     "payments": {
       "doc_type": "payment",
       "org": "bank_consortium",
-      "documents": 73506,
+      "documents": 73603,
       "batches": 148,
-      "cost": 15280404
+      "cost": 15280428
     },
     "declarations": {
       "doc_type": "customs_declaration",
       "org": "customs_authority",
-      "documents": 59564,
+      "documents": 59617,
       "batches": 120,
-      "cost": 12424068
+      "cost": 12424200
     }
   },
   "batch_size": 500,
   "backend": "evm",
-  "documents": 252546,
+  "documents": 252832,
   "batches": 508,
-  "hash_seconds": 2.722719792975113,
-  "ledger_seconds": 4.115125624928623,
-  "documents_per_second": 36933.56380048476,
-  "cost": 52503516,
+  "hash_seconds": 4.181377040993539,
+  "ledger_seconds": 5.967828500011819,
+  "documents_per_second": 24911.506519253624,
+  "cost": 52503816,
   "cost_unit": "gas",
-  "cost_per_document": 207.89684255541565,
+  "cost_per_document": 207.66285913175548,
   "ledger_storage_bytes": 48768,
-  "ledger_bytes_per_document": 0.19310541445914803,
+  "ledger_bytes_per_document": 0.19288697633210986,
   "seed": 0,
   "organisations": {
     "regulator": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
@@ -51,23 +51,23 @@
   },
   "ledger": {
     "backend": "evm",
-    "contract": "0x809d550fca64d94Bd9F66E60752A544199cfAC3D",
+    "contract": "0x8A791620dd6260079BF849Dc5567aDC3F2FdC318",
     "chain_id": 31337,
-    "block_number": 9412,
+    "block_number": 1151,
     "n_records": 508,
     "n_organisations": 5,
     "storage_bytes": 48768,
     "storage_note": "contract storage slots x 32 bytes; state-trie overhead not included",
     "contract_code_bytes": 4175,
-    "total_cost": 52906920,
+    "total_cost": 52907220,
     "cost_unit": "gas"
   },
   "index": {
-    "documents": 252546,
+    "documents": 252832,
     "batches": 508,
-    "n_customs_declaration": 59564,
-    "n_invoice": 60408,
-    "n_payment": 73506,
-    "n_shipment": 59068
+    "n_customs_declaration": 59617,
+    "n_invoice": 60474,
+    "n_payment": 73603,
+    "n_shipment": 59138
   }
 }

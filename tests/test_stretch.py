@@ -241,7 +241,8 @@ def test_dp_and_poisoned_runs(cfg, clients, scenario) -> None:
     norms = record["norms"]
     assert norms["0"] == pytest.approx(5.0 * honest["0"], rel=0.01), "the attacker sends its update boosted five-fold"
     assert norms["1"] == pytest.approx(honest["1"], rel=1e-4) and norms["2"] == pytest.approx(honest["2"], rel=1e-4)
-    assert record["bound"] == pytest.approx(float(np.median(list(norms.values()))), rel=1e-6)
+    # the recorded norms are rounded to 6 decimals, the bound is not
+    assert record["bound"] == pytest.approx(float(np.median(list(norms.values()))), rel=1e-5)
     # exactly the updates above the median are scaled down: here one of three
     assert defended["update_norms"]["clipped_updates"] == 1
     assert clean["update_norms"]["clipped_updates"] == 0 and clean["update_norms"]["history"][0]["bound"] is None

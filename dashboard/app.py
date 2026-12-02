@@ -653,7 +653,7 @@ def sidebar(cfg: Config, ledger: Any) -> tuple[str, str]:
         else:
             name = "EVM, local Hardhat node" if ledger.backend == "evm" else "pure-Python fallback"
             st.html(f'<p class="tb-side-note"><span class="tb-dot"></span><b>Ledger connected</b><br>{esc(name)}</p>')
-        st.html('<p class="tb-side-note" style="margin-top:12px">Synthetic data. A B.E. final-year prototype. '
+        st.html('<p class="tb-side-note" style="margin-top:12px">Simulated trades in a real-calibrated world. A B.E. final-year prototype. '
                 "Alerts support human review and decide nothing.</p>")
     return view, scope
 

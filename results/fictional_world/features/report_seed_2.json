@@ -1,0 +1,2012 @@
+{
+  "n_features": 81,
+  "n_trades": 60394,
+  "split": {
+    "train": {
+      "n": 34943,
+      "n_illicit": 1305,
+      "illicit_rate": 0.037346535786852875,
+      "typology_counts": {
+        "over_invoicing": 133,
+        "under_invoicing": 152,
+        "multiple_invoicing": 104,
+        "phantom_shipment": 138,
+        "over_under_shipment": 154,
+        "misdescription": 135,
+        "third_party_payment": 140,
+        "circular_trading": 121,
+        "shell_company": 112,
+        "high_risk_routing": 116
+      }
+    },
+    "val": {
+      "n": 12676,
+      "n_illicit": 591,
+      "illicit_rate": 0.04662354054906911,
+      "typology_counts": {
+        "over_invoicing": 95,
+        "under_invoicing": 71,
+        "multiple_invoicing": 67,
+        "phantom_shipment": 64,
+        "over_under_shipment": 49,
+        "misdescription": 48,
+        "third_party_payment": 74,
+        "circular_trading": 45,
+        "shell_company": 60,
+        "high_risk_routing": 18
+      }
+    },
+    "test": {
+      "n": 12775,
+      "n_illicit": 504,
+      "illicit_rate": 0.03945205479452055,
+      "typology_counts": {
+        "over_invoicing": 108,
+        "under_invoicing": 65,
+        "multiple_invoicing": 45,
+        "phantom_shipment": 38,
+        "over_under_shipment": 37,
+        "misdescription": 57,
+        "third_party_payment": 26,
+        "circular_trading": 50,
+        "shell_company": 44,
+        "high_risk_routing": 34
+      }
+    }
+  },
+  "features": {
+    "price_log_ratio": {
+      "group": "invoice",
+      "mean_legit": 0.006123595405369997,
+      "mean_illicit": 0.001888849539682269,
+      "auc_any_illicit": 0.5012388825416565,
+      "best_typology": "under_invoicing",
+      "best_typology_separation": 0.9122067093849182
+    },
+    "price_z": {
+      "group": "invoice",
+      "mean_legit": 0.014275189489126205,
+      "mean_illicit": -0.03151657432317734,
+      "auc_any_illicit": 0.5030118227005005,
+      "best_typology": "under_invoicing",
+      "best_typology_separation": 0.9099899977445602
+    },
+    "price_abs_z": {
+      "group": "invoice",
+      "mean_legit": 0.708267092704773,
+      "mean_illicit": 1.1644046306610107,
+      "auc_any_illicit": 0.5596017837524414,
+      "best_typology": "over_invoicing",
+      "best_typology_separation": 0.8503197431564331
+    },
+    "price_abs_z_declared_hs": {
+      "group": "invoice",
+      "mean_legit": 0.7163953185081482,
+      "mean_illicit": 1.6418952941894531,
+      "auc_any_illicit": 0.5940644145011902,
+      "best_typology": "misdescription",
+      "best_typology_separation": 0.8847041130065918
+    },
+    "price_dev_exporter_hs": {
+      "group": "invoice",
+      "mean_legit": 0.00021467577607836574,
+      "mean_illicit": -0.006997847929596901,
+      "auc_any_illicit": 0.49786221981048584,
+      "best_typology": "under_invoicing",
+      "best_typology_separation": 0.7661964446306229
+    },
+    "invoice_value_log": {
+      "group": "invoice",
+      "mean_legit": 5.817716598510742,
+      "mean_illicit": 5.755404949188232,
+      "auc_any_illicit": 0.4690989851951599,
+      "best_typology": "under_invoicing",
+      "best_typology_separation": 0.7180268466472626
+    },
+    "round_amount_level": {
+      "group": "invoice",
+      "mean_legit": 0.14569832384586334,
+      "mean_illicit": 0.3134099543094635,
+      "auc_any_illicit": 0.5221261978149414,
+      "best_typology": "shell_company",
+      "best_typology_separation": 0.7196655869483948
+    },
+    "round_amount_flag": {
+      "group": "invoice",
+      "mean_legit": 0.04649503529071808,
+      "mean_illicit": 0.08965517580509186,
+      "auc_any_illicit": 0.5215800404548645,
+      "best_typology": "shell_company",
+      "best_typology_separation": 0.7133596539497375
+    },
+    "inv_pay_gap": {
+      "group": "invoice",
+      "mean_legit": -0.001401399029418826,
+      "mean_illicit": -0.001590685686096549,
+      "auc_any_illicit": 0.49439796805381775,
+      "best_typology": "phantom_shipment",
+      "best_typology_separation": 0.5393363237380981
+    },
+    "inv_pay_abs_gap": {
+      "group": "invoice",
+      "mean_legit": 0.0014013996114954352,
+      "mean_illicit": 0.00159068638458848,
+      "auc_any_illicit": 0.5178955793380737,
+      "best_typology": "third_party_payment",
+      "best_typology_separation": 0.6166467666625977
+    },
+    "customs_value_log_ratio": {
+      "group": "invoice",
+      "mean_legit": 0.029151808470487595,
+      "mean_illicit": 0.012969300150871277,
+      "auc_any_illicit": 0.44371235370635986,
+      "best_typology": "phantom_shipment",
+      "best_typology_separation": 0.9120731055736542
+    },
+    "customs_value_abs_dev": {
+      "group": "invoice",
+      "mean_legit": 0.030204730108380318,
+      "mean_illicit": 0.0686468854546547,
+      "auc_any_illicit": 0.48753780126571655,
+      "best_typology": "phantom_shipment",
+      "best_typology_separation": 0.9168559163808823
+    },
+    "missing_shipment": {
+      "group": "shipment",
+      "mean_legit": 0.010731910355389118,
+      "mean_illicit": 0.07203064858913422,
+      "auc_any_illicit": 0.5306493639945984,
+      "best_typology": "phantom_shipment",
+      "best_typology_separation": 0.8062282204627991
+    },
+    "missing_customs": {
+      "group": "shipment",
+      "mean_legit": 0.009067126549780369,
+      "mean_illicit": 0.09425287693738937,
+      "auc_any_illicit": 0.5425928831100464,
+      "best_typology": "phantom_shipment",
+      "best_typology_separation": 0.919379472732544
+    },
+    "missing_both": {
+      "group": "shipment",
+      "mean_legit": 0.0011296747252345085,
+      "mean_illicit": 0.06666667014360428,
+      "auc_any_illicit": 0.5327684283256531,
+      "best_typology": "phantom_shipment",
+      "best_typology_separation": 0.8110293745994568
+    },
+    "ship_qty_log_ratio": {
+      "group": "shipment",
+      "mean_legit": -0.005025004502385855,
+      "mean_illicit": -0.08283155411481857,
+      "auc_any_illicit": 0.4563656151294708,
+      "best_typology": "multiple_invoicing",
+      "best_typology_separation": 0.9781908746808767
+    },
+    "ship_qty_abs_dev": {
+      "group": "shipment",
+      "mean_legit": 0.00784450862556696,
+      "mean_illicit": 0.15042021870613098,
+      "auc_any_illicit": 0.593012273311615,
+      "best_typology": "over_under_shipment",
+      "best_typology_separation": 0.9928317070007324
+    },
+    "customs_qty_log_ratio": {
+      "group": "shipment",
+      "mean_legit": -0.00505428621545434,
+      "mean_illicit": -0.02319309674203396,
+      "auc_any_illicit": 0.4905182123184204,
+      "best_typology": "over_under_shipment",
+      "best_typology_separation": 0.5633836090564728
+    },
+    "customs_qty_abs_dev": {
+      "group": "shipment",
+      "mean_legit": 0.007463147398084402,
+      "mean_illicit": 0.08738387376070023,
+      "auc_any_illicit": 0.5578406453132629,
+      "best_typology": "over_under_shipment",
+      "best_typology_separation": 0.9965115785598755
+    },
+    "weight_per_unit_log_ratio": {
+      "group": "shipment",
+      "mean_legit": 0.03949279338121414,
+      "mean_illicit": 0.010840144008398056,
+      "auc_any_illicit": 0.47700539231300354,
+      "best_typology": "phantom_shipment",
+      "best_typology_separation": 0.7371093332767487
+    },
+    "weight_per_unit_abs_dev": {
+      "group": "shipment",
+      "mean_legit": 0.08728227019309998,
+      "mean_illicit": 0.4539209306240082,
+      "auc_any_illicit": 0.5240681767463684,
+      "best_typology": "misdescription",
+      "best_typology_separation": 0.9710282683372498
+    },
+    "customs_weight_per_unit_log_ratio": {
+      "group": "shipment",
+      "mean_legit": 0.038976870477199554,
+      "mean_illicit": 0.07343633472919464,
+      "auc_any_illicit": 0.48220258951187134,
+      "best_typology": "phantom_shipment",
+      "best_typology_separation": 0.6728242933750153
+    },
+    "hs_mismatch": {
+      "group": "shipment",
+      "mean_legit": 0.0202746894210577,
+      "mean_illicit": 0.11724138259887695,
+      "auc_any_illicit": 0.5484833121299744,
+      "best_typology": "misdescription",
+      "best_typology_separation": 0.9898626804351807
+    },
+    "hs_heading_mismatch": {
+      "group": "shipment",
+      "mean_legit": 0.004815981723368168,
+      "mean_illicit": 0.08505747467279434,
+      "auc_any_illicit": 0.5401207208633423,
+      "best_typology": "misdescription",
+      "best_typology_separation": 0.8938882946968079
+    },
+    "hs_chapter_mismatch": {
+      "group": "shipment",
+      "mean_legit": 0.0012188595719635487,
+      "mean_illicit": 0.08045977354049683,
+      "auc_any_illicit": 0.5396203994750977,
+      "best_typology": "misdescription",
+      "best_typology_separation": 0.8882794380187988
+    },
+    "n_transshipments": {
+      "group": "shipment",
+      "mean_legit": 0.24840953946113586,
+      "mean_illicit": 0.4160919487476349,
+      "auc_any_illicit": 0.5455740094184875,
+      "best_typology": "high_risk_routing",
+      "best_typology_separation": 0.9511576890945435
+    },
+    "route_detour_ratio": {
+      "group": "shipment",
+      "mean_legit": 1.0659056901931763,
+      "mean_illicit": 1.341418981552124,
+      "auc_any_illicit": 0.5458986163139343,
+      "best_typology": "high_risk_routing",
+      "best_typology_separation": 0.9754197001457214
+    },
+    "route_via_high_risk": {
+      "group": "shipment",
+      "mean_legit": 0.0025863605551421642,
+      "mean_illicit": 0.0636015310883522,
+      "auc_any_illicit": 0.5251564383506775,
+      "best_typology": "high_risk_routing",
+      "best_typology_separation": 0.7876448631286621
+    },
+    "route_via_ftz": {
+      "group": "shipment",
+      "mean_legit": 0.10731910169124603,
+      "mean_illicit": 0.22145593166351318,
+      "auc_any_illicit": 0.5380792617797852,
+      "best_typology": "high_risk_routing",
+      "best_typology_separation": 0.866966724395752
+    },
+    "route_max_stop_risk": {
+      "group": "shipment",
+      "mean_legit": 0.09057315438985825,
+      "mean_illicit": 0.16590037941932678,
+      "auc_any_illicit": 0.5472865104675293,
+      "best_typology": "high_risk_routing",
+      "best_typology_separation": 0.9714398384094238
+    },
+    "route_rarity": {
+      "group": "shipment",
+      "mean_legit": 0.6774958372116089,
+      "mean_illicit": 0.9229331016540527,
+      "auc_any_illicit": 0.5582065582275391,
+      "best_typology": "high_risk_routing",
+      "best_typology_separation": 0.941569983959198
+    },
+    "days_invoice_to_ship": {
+      "group": "shipment",
+      "mean_legit": 7.952464580535889,
+      "mean_illicit": 6.514942646026611,
+      "auc_any_illicit": 0.41880154609680176,
+      "best_typology": "circular_trading",
+      "best_typology_separation": 0.8510366082191467
+    },
+    "invoices_per_bl": {
+      "group": "shipment",
+      "mean_legit": 1.0270527601242065,
+      "mean_illicit": 1.0996168851852417,
+      "auc_any_illicit": 0.5250988006591797,
+      "best_typology": "multiple_invoicing",
+      "best_typology_separation": 0.9711446762084961
+    },
+    "bl_payer_banks": {
+      "group": "shipment",
+      "mean_legit": 1.0,
+      "mean_illicit": 1.0666667222976685,
+      "auc_any_illicit": 0.5298849940299988,
+      "best_typology": "multiple_invoicing",
+      "best_typology_separation": 0.875
+    },
+    "third_party_payer": {
+      "group": "payment",
+      "mean_legit": 0.03558475524187088,
+      "mean_illicit": 0.13639846444129944,
+      "auc_any_illicit": 0.5504068732261658,
+      "best_typology": "third_party_payment",
+      "best_typology_separation": 0.9822075963020325
+    },
+    "n_distinct_payers": {
+      "group": "payment",
+      "mean_legit": 1.0,
+      "mean_illicit": 1.0176244974136353,
+      "auc_any_illicit": 0.5088122487068176,
+      "best_typology": "third_party_payment",
+      "best_typology_separation": 0.5821428298950195
+    },
+    "payer_country_differs": {
+      "group": "payment",
+      "mean_legit": 0.02619061805307865,
+      "mean_illicit": 0.12873563170433044,
+      "auc_any_illicit": 0.5512725114822388,
+      "best_typology": "third_party_payment",
+      "best_typology_separation": 0.9869046807289124
+    },
+    "payer_risk": {
+      "group": "payment",
+      "mean_legit": 0.0073963976465165615,
+      "mean_illicit": 0.06310344487428665,
+      "auc_any_illicit": 0.5516319274902344,
+      "best_typology": "third_party_payment",
+      "best_typology_separation": 0.9938443303108215
+    },
+    "payer_related": {
+      "group": "payment",
+      "mean_legit": 0.014031750150024891,
+      "mean_illicit": 0.009961686097085476,
+      "auc_any_illicit": 0.4979649782180786,
+      "best_typology": "third_party_payment",
+      "best_typology_separation": 0.5108412504196167
+    },
+    "payer_is_finance_house": {
+      "group": "payment",
+      "mean_legit": 0.010404898785054684,
+      "mean_illicit": 0.013793103396892548,
+      "auc_any_illicit": 0.5016941428184509,
+      "best_typology": "over_invoicing",
+      "best_typology_separation": 0.5135945677757263
+    },
+    "payer_age_log": {
+      "group": "payment",
+      "mean_legit": 7.911877155303955,
+      "mean_illicit": 7.539977550506592,
+      "auc_any_illicit": 0.415685772895813,
+      "best_typology": "third_party_payment",
+      "best_typology_separation": 0.915565200150013
+    },
+    "days_invoice_to_payment": {
+      "group": "payment",
+      "mean_legit": 48.270023345947266,
+      "mean_illicit": 44.022987365722656,
+      "auc_any_illicit": 0.44988471269607544,
+      "best_typology": "circular_trading",
+      "best_typology_separation": 0.8716830164194107
+    },
+    "days_payment_minus_ship": {
+      "group": "payment",
+      "mean_legit": 39.810420989990234,
+      "mean_illicit": 36.02528762817383,
+      "auc_any_illicit": 0.4502187669277191,
+      "best_typology": "phantom_shipment",
+      "best_typology_separation": 0.8506454229354858
+    },
+    "paid_before_shipment": {
+      "group": "payment",
+      "mean_legit": 0.11088649928569794,
+      "mean_illicit": 0.1862068921327591,
+      "auc_any_illicit": 0.5376601815223694,
+      "best_typology": "phantom_shipment",
+      "best_typology_separation": 0.8141219615936279
+    },
+    "n_payments": {
+      "group": "payment",
+      "mean_legit": 1.2155300378799438,
+      "mean_illicit": 1.2605364322662354,
+      "auc_any_illicit": 0.5225958824157715,
+      "best_typology": "third_party_payment",
+      "best_typology_separation": 0.6608035564422607
+    },
+    "payment_span_days": {
+      "group": "payment",
+      "mean_legit": 6.489743709564209,
+      "mean_illicit": 7.957854270935059,
+      "auc_any_illicit": 0.52267986536026,
+      "best_typology": "third_party_payment",
+      "best_typology_separation": 0.6611167788505554
+    },
+    "currency_mismatch": {
+      "group": "payment",
+      "mean_legit": 0.014685772359371185,
+      "mean_illicit": 0.05287356302142143,
+      "auc_any_illicit": 0.5190938711166382,
+      "best_typology": "third_party_payment",
+      "best_typology_separation": 0.6640856862068176
+    },
+    "currency_unusual": {
+      "group": "payment",
+      "mean_legit": 0.0,
+      "mean_illicit": 0.0,
+      "auc_any_illicit": 0.5,
+      "best_typology": "over_invoicing",
+      "best_typology_separation": 0.5
+    },
+    "payee_bank_offshore": {
+      "group": "payment",
+      "mean_legit": 0.01926392689347267,
+      "mean_illicit": 0.08888889104127884,
+      "auc_any_illicit": 0.5348124504089355,
+      "best_typology": "high_risk_routing",
+      "best_typology_separation": 0.7920921444892883
+    },
+    "payee_bank_risk": {
+      "group": "payment",
+      "mean_legit": 0.0076342239044606686,
+      "mean_illicit": 0.05808429419994354,
+      "auc_any_illicit": 0.5351794362068176,
+      "best_typology": "high_risk_routing",
+      "best_typology_separation": 0.7950342297554016
+    },
+    "payer_bank_offshore": {
+      "group": "payment",
+      "mean_legit": 0.0,
+      "mean_illicit": 0.018390804529190063,
+      "auc_any_illicit": 0.5091953873634338,
+      "best_typology": "multiple_invoicing",
+      "best_typology_separation": 0.6153846383094788
+    },
+    "exporter_age_log": {
+      "group": "counterparty",
+      "mean_legit": 7.980792045593262,
+      "mean_illicit": 7.813531398773193,
+      "auc_any_illicit": 0.46779102087020874,
+      "best_typology": "circular_trading",
+      "best_typology_separation": 0.6702116131782532
+    },
+    "importer_age_log": {
+      "group": "counterparty",
+      "mean_legit": 7.882257461547852,
+      "mean_illicit": 7.632243633270264,
+      "auc_any_illicit": 0.4548468291759491,
+      "best_typology": "shell_company",
+      "best_typology_separation": 0.697289764881134
+    },
+    "min_party_age_log": {
+      "group": "counterparty",
+      "mean_legit": 7.456887722015381,
+      "mean_illicit": 7.087484836578369,
+      "auc_any_illicit": 0.42306339740753174,
+      "best_typology": "shell_company",
+      "best_typology_separation": 0.868887647986412
+    },
+    "exporter_country_risk": {
+      "group": "counterparty",
+      "mean_legit": 0.27568817138671875,
+      "mean_illicit": 0.2812260389328003,
+      "auc_any_illicit": 0.5023103952407837,
+      "best_typology": "shell_company",
+      "best_typology_separation": 0.579876720905304
+    },
+    "importer_country_risk": {
+      "group": "counterparty",
+      "mean_legit": 0.2653263807296753,
+      "mean_illicit": 0.2989654839038849,
+      "auc_any_illicit": 0.5559386610984802,
+      "best_typology": "shell_company",
+      "best_typology_separation": 0.5998328924179077
+    },
+    "max_party_risk": {
+      "group": "counterparty",
+      "mean_legit": 0.3788319230079651,
+      "mean_illicit": 0.41072791814804077,
+      "auc_any_illicit": 0.5464428067207336,
+      "best_typology": "shell_company",
+      "best_typology_separation": 0.6246196627616882
+    },
+    "parties_related": {
+      "group": "counterparty",
+      "mean_legit": 0.0005351090803742409,
+      "mean_illicit": 0.006896551698446274,
+      "auc_any_illicit": 0.5031806826591492,
+      "best_typology": "circular_trading",
+      "best_typology_separation": 0.5369225144386292
+    },
+    "max_addr_shared_log": {
+      "group": "counterparty",
+      "mean_legit": 0.5553767681121826,
+      "mean_illicit": 0.7691497206687927,
+      "auc_any_illicit": 0.5526296496391296,
+      "best_typology": "circular_trading",
+      "best_typology_separation": 0.6776764988899231
+    },
+    "max_dir_shared_log": {
+      "group": "counterparty",
+      "mean_legit": 0.39667487144470215,
+      "mean_illicit": 0.6031750440597534,
+      "auc_any_illicit": 0.5795916318893433,
+      "best_typology": "circular_trading",
+      "best_typology_separation": 0.6911289095878601
+    },
+    "exporter_n_trades_log": {
+      "group": "counterparty",
+      "mean_legit": 4.242146015167236,
+      "mean_illicit": 3.6376144886016846,
+      "auc_any_illicit": 0.35343748331069946,
+      "best_typology": "circular_trading",
+      "best_typology_separation": 0.7914135903120041
+    },
+    "importer_n_trades_log": {
+      "group": "counterparty",
+      "mean_legit": 3.5941531658172607,
+      "mean_illicit": 3.25459361076355,
+      "auc_any_illicit": 0.4059849977493286,
+      "best_typology": "shell_company",
+      "best_typology_separation": 0.7680236995220184
+    },
+    "younger_party_volume_per_age": {
+      "group": "counterparty",
+      "mean_legit": 6.960379600524902,
+      "mean_illicit": 6.808513164520264,
+      "auc_any_illicit": 0.44063472747802734,
+      "best_typology": "under_invoicing",
+      "best_typology_separation": 0.6289183497428894
+    },
+    "pair_n_trades_log": {
+      "group": "counterparty",
+      "mean_legit": 2.4108588695526123,
+      "mean_illicit": 1.7636311054229736,
+      "auc_any_illicit": 0.3159395754337311,
+      "best_typology": "shell_company",
+      "best_typology_separation": 0.8789031654596329
+    },
+    "pair_share_exporter": {
+      "group": "counterparty",
+      "mean_legit": 0.2878769040107727,
+      "mean_illicit": 0.2741546034812927,
+      "auc_any_illicit": 0.48711973428726196,
+      "best_typology": "under_invoicing",
+      "best_typology_separation": 0.6030652225017548
+    },
+    "exporter_hhi": {
+      "group": "counterparty",
+      "mean_legit": 0.35479551553726196,
+      "mean_illicit": 0.39028000831604004,
+      "auc_any_illicit": 0.5541078448295593,
+      "best_typology": "circular_trading",
+      "best_typology_separation": 0.6939201951026917
+    },
+    "importer_hhi": {
+      "group": "counterparty",
+      "mean_legit": 0.5265518426895142,
+      "mean_illicit": 0.4821871817111969,
+      "auc_any_illicit": 0.4316209554672241,
+      "best_typology": "high_risk_routing",
+      "best_typology_separation": 0.6984720528125763
+    },
+    "max_hs_diversity": {
+      "group": "counterparty",
+      "mean_legit": 4.932516574859619,
+      "mean_illicit": 6.88505744934082,
+      "auc_any_illicit": 0.7473670244216919,
+      "best_typology": "high_risk_routing",
+      "best_typology_separation": 0.8473788499832153
+    },
+    "exporter_import_share": {
+      "group": "counterparty",
+      "mean_legit": 0.16804268956184387,
+      "mean_illicit": 0.23267048597335815,
+      "auc_any_illicit": 0.5571431517601013,
+      "best_typology": "circular_trading",
+      "best_typology_separation": 0.8827640414237976
+    },
+    "importer_export_share": {
+      "group": "counterparty",
+      "mean_legit": 0.1699342578649521,
+      "mean_illicit": 0.18391332030296326,
+      "auc_any_illicit": 0.47864001989364624,
+      "best_typology": "circular_trading",
+      "best_typology_separation": 0.8287798166275024
+    },
+    "exporter_out_degree_log": {
+      "group": "network",
+      "mean_legit": 2.3690059185028076,
+      "mean_illicit": 2.089918375015259,
+      "auc_any_illicit": 0.38149434328079224,
+      "best_typology": "circular_trading",
+      "best_typology_separation": 0.7966454029083252
+    },
+    "exporter_in_degree_log": {
+      "group": "network",
+      "mean_legit": 1.187321662902832,
+      "mean_illicit": 1.127923846244812,
+      "auc_any_illicit": 0.4841409921646118,
+      "best_typology": "circular_trading",
+      "best_typology_separation": 0.6954963803291321
+    },
+    "importer_in_degree_log": {
+      "group": "network",
+      "mean_legit": 1.7906858921051025,
+      "mean_illicit": 1.8243027925491333,
+      "auc_any_illicit": 0.5332750082015991,
+      "best_typology": "high_risk_routing",
+      "best_typology_separation": 0.6590235233306885
+    },
+    "importer_out_degree_log": {
+      "group": "network",
+      "mean_legit": 0.8845335841178894,
+      "mean_illicit": 0.7401851415634155,
+      "auc_any_illicit": 0.45387792587280273,
+      "best_typology": "circular_trading",
+      "best_typology_separation": 0.7438234090805054
+    },
+    "exporter_pagerank_log": {
+      "group": "network",
+      "mean_legit": 0.1825850009918213,
+      "mean_illicit": 0.11492545902729034,
+      "auc_any_illicit": 0.47236594557762146,
+      "best_typology": "circular_trading",
+      "best_typology_separation": 0.8147062063217163
+    },
+    "importer_pagerank_log": {
+      "group": "network",
+      "mean_legit": 0.2548857629299164,
+      "mean_illicit": 0.44035691022872925,
+      "auc_any_illicit": 0.5922073125839233,
+      "best_typology": "circular_trading",
+      "best_typology_separation": 0.861296534538269
+    },
+    "edge_reciprocal": {
+      "group": "network",
+      "mean_legit": 0.15009810030460358,
+      "mean_illicit": 0.14406129717826843,
+      "auc_any_illicit": 0.4969816207885742,
+      "best_typology": "circular_trading",
+      "best_typology_separation": 0.7224715948104858
+    },
+    "edge_in_cycle": {
+      "group": "network",
+      "mean_legit": 0.3922646939754486,
+      "mean_illicit": 0.29578542709350586,
+      "auc_any_illicit": 0.45176035165786743,
+      "best_typology": "circular_trading",
+      "best_typology_separation": 0.799735426902771
+    },
+    "edge_in_cycle_same_hs": {
+      "group": "network",
+      "mean_legit": 0.13398537039756775,
+      "mean_illicit": 0.13793103396892548,
+      "auc_any_illicit": 0.5019727945327759,
+      "best_typology": "circular_trading",
+      "best_typology_separation": 0.9206106066703796
+    },
+    "cycle_len_same_hs": {
+      "group": "network",
+      "mean_legit": 0.2779891788959503,
+      "mean_illicit": 0.4137931168079376,
+      "auc_any_illicit": 0.5070196986198425,
+      "best_typology": "circular_trading",
+      "best_typology_separation": 0.9696617722511292
+    },
+    "exporter_resale_days_log": {
+      "group": "network",
+      "mean_legit": 5.186103820800781,
+      "mean_illicit": 5.1806321144104,
+      "auc_any_illicit": 0.5185694098472595,
+      "best_typology": "circular_trading",
+      "best_typology_separation": 0.8516939431428909
+    }
+  },
+  "typologies": {
+    "over_invoicing": {
+      "top_features": [
+        {
+          "feature": "price_log_ratio",
+          "separation": 0.8972738981246948
+        },
+        {
+          "feature": "price_z",
+          "separation": 0.8971235156059265
+        },
+        {
+          "feature": "price_abs_z",
+          "separation": 0.8503197431564331
+        },
+        {
+          "feature": "price_abs_z_declared_hs",
+          "separation": 0.8494453430175781
+        },
+        {
+          "feature": "price_dev_exporter_hs",
+          "separation": 0.7566500902175903
+        },
+        {
+          "feature": "max_hs_diversity",
+          "separation": 0.7414700984954834
+        }
+      ],
+      "top_targeted": [
+        {
+          "feature": "price_log_ratio",
+          "separation": 0.8972738981246948
+        },
+        {
+          "feature": "price_z",
+          "separation": 0.8971235156059265
+        },
+        {
+          "feature": "price_abs_z",
+          "separation": 0.8503197431564331
+        },
+        {
+          "feature": "price_dev_exporter_hs",
+          "separation": 0.7566500902175903
+        }
+      ],
+      "best_targeted_separation": 0.8972738981246948
+    },
+    "under_invoicing": {
+      "top_features": [
+        {
+          "feature": "price_log_ratio",
+          "separation": 0.9122067093849182
+        },
+        {
+          "feature": "price_z",
+          "separation": 0.9099899977445602
+        },
+        {
+          "feature": "price_abs_z",
+          "separation": 0.8470988273620605
+        },
+        {
+          "feature": "price_abs_z_declared_hs",
+          "separation": 0.8462480306625366
+        },
+        {
+          "feature": "price_dev_exporter_hs",
+          "separation": 0.7661964446306229
+        },
+        {
+          "feature": "max_hs_diversity",
+          "separation": 0.7313498258590698
+        }
+      ],
+      "top_targeted": [
+        {
+          "feature": "price_log_ratio",
+          "separation": 0.9122067093849182
+        },
+        {
+          "feature": "price_z",
+          "separation": 0.9099899977445602
+        },
+        {
+          "feature": "price_abs_z",
+          "separation": 0.8470988273620605
+        },
+        {
+          "feature": "price_dev_exporter_hs",
+          "separation": 0.7661964446306229
+        }
+      ],
+      "best_targeted_separation": 0.9122067093849182
+    },
+    "multiple_invoicing": {
+      "top_features": [
+        {
+          "feature": "ship_qty_log_ratio",
+          "separation": 0.9781908746808767
+        },
+        {
+          "feature": "ship_qty_abs_dev",
+          "separation": 0.9766850471496582
+        },
+        {
+          "feature": "invoices_per_bl",
+          "separation": 0.9711446762084961
+        },
+        {
+          "feature": "bl_payer_banks",
+          "separation": 0.875
+        },
+        {
+          "feature": "importer_pagerank_log",
+          "separation": 0.7509451508522034
+        },
+        {
+          "feature": "max_hs_diversity",
+          "separation": 0.7067939639091492
+        }
+      ],
+      "top_targeted": [
+        {
+          "feature": "ship_qty_log_ratio",
+          "separation": 0.9781908746808767
+        },
+        {
+          "feature": "ship_qty_abs_dev",
+          "separation": 0.9766850471496582
+        },
+        {
+          "feature": "invoices_per_bl",
+          "separation": 0.9711446762084961
+        },
+        {
+          "feature": "bl_payer_banks",
+          "separation": 0.875
+        }
+      ],
+      "best_targeted_separation": 0.9781908746808767
+    },
+    "phantom_shipment": {
+      "top_features": [
+        {
+          "feature": "missing_customs",
+          "separation": 0.919379472732544
+        },
+        {
+          "feature": "customs_value_abs_dev",
+          "separation": 0.9168559163808823
+        },
+        {
+          "feature": "customs_value_log_ratio",
+          "separation": 0.9120731055736542
+        },
+        {
+          "feature": "days_payment_minus_ship",
+          "separation": 0.8506454229354858
+        },
+        {
+          "feature": "paid_before_shipment",
+          "separation": 0.8141219615936279
+        },
+        {
+          "feature": "missing_both",
+          "separation": 0.8110293745994568
+        }
+      ],
+      "top_targeted": [
+        {
+          "feature": "missing_customs",
+          "separation": 0.919379472732544
+        },
+        {
+          "feature": "days_payment_minus_ship",
+          "separation": 0.8506454229354858
+        },
+        {
+          "feature": "paid_before_shipment",
+          "separation": 0.8141219615936279
+        },
+        {
+          "feature": "missing_both",
+          "separation": 0.8110293745994568
+        }
+      ],
+      "best_targeted_separation": 0.919379472732544
+    },
+    "over_under_shipment": {
+      "top_features": [
+        {
+          "feature": "customs_qty_abs_dev",
+          "separation": 0.9965115785598755
+        },
+        {
+          "feature": "ship_qty_abs_dev",
+          "separation": 0.9928317070007324
+        },
+        {
+          "feature": "max_hs_diversity",
+          "separation": 0.7588230967521667
+        },
+        {
+          "feature": "pair_n_trades_log",
+          "separation": 0.6552718877792358
+        },
+        {
+          "feature": "max_dir_shared_log",
+          "separation": 0.6420383453369141
+        },
+        {
+          "feature": "younger_party_volume_per_age",
+          "separation": 0.6136999726295471
+        }
+      ],
+      "top_targeted": [
+        {
+          "feature": "customs_qty_abs_dev",
+          "separation": 0.9965115785598755
+        },
+        {
+          "feature": "ship_qty_abs_dev",
+          "separation": 0.9928317070007324
+        },
+        {
+          "feature": "customs_qty_log_ratio",
+          "separation": 0.5633836090564728
+        },
+        {
+          "feature": "ship_qty_log_ratio",
+          "separation": 0.5600533485412598
+        }
+      ],
+      "best_targeted_separation": 0.9965115785598755
+    },
+    "misdescription": {
+      "top_features": [
+        {
+          "feature": "hs_mismatch",
+          "separation": 0.9898626804351807
+        },
+        {
+          "feature": "weight_per_unit_abs_dev",
+          "separation": 0.9710282683372498
+        },
+        {
+          "feature": "hs_heading_mismatch",
+          "separation": 0.8938882946968079
+        },
+        {
+          "feature": "hs_chapter_mismatch",
+          "separation": 0.8882794380187988
+        },
+        {
+          "feature": "price_abs_z_declared_hs",
+          "separation": 0.8847041130065918
+        },
+        {
+          "feature": "max_hs_diversity",
+          "separation": 0.7643569111824036
+        }
+      ],
+      "top_targeted": [
+        {
+          "feature": "hs_mismatch",
+          "separation": 0.9898626804351807
+        },
+        {
+          "feature": "weight_per_unit_abs_dev",
+          "separation": 0.9710282683372498
+        },
+        {
+          "feature": "hs_heading_mismatch",
+          "separation": 0.8938882946968079
+        },
+        {
+          "feature": "hs_chapter_mismatch",
+          "separation": 0.8882794380187988
+        }
+      ],
+      "best_targeted_separation": 0.9898626804351807
+    },
+    "third_party_payment": {
+      "top_features": [
+        {
+          "feature": "payer_risk",
+          "separation": 0.9938443303108215
+        },
+        {
+          "feature": "payer_country_differs",
+          "separation": 0.9869046807289124
+        },
+        {
+          "feature": "third_party_payer",
+          "separation": 0.9822075963020325
+        },
+        {
+          "feature": "payer_age_log",
+          "separation": 0.915565200150013
+        },
+        {
+          "feature": "max_hs_diversity",
+          "separation": 0.7551292777061462
+        },
+        {
+          "feature": "pair_n_trades_log",
+          "separation": 0.6934688091278076
+        }
+      ],
+      "top_targeted": [
+        {
+          "feature": "payer_risk",
+          "separation": 0.9938443303108215
+        },
+        {
+          "feature": "payer_country_differs",
+          "separation": 0.9869046807289124
+        },
+        {
+          "feature": "third_party_payer",
+          "separation": 0.9822075963020325
+        },
+        {
+          "feature": "payer_age_log",
+          "separation": 0.915565200150013
+        }
+      ],
+      "best_targeted_separation": 0.9938443303108215
+    },
+    "circular_trading": {
+      "top_features": [
+        {
+          "feature": "cycle_len_same_hs",
+          "separation": 0.9696617722511292
+        },
+        {
+          "feature": "edge_in_cycle_same_hs",
+          "separation": 0.9206106066703796
+        },
+        {
+          "feature": "exporter_import_share",
+          "separation": 0.8827640414237976
+        },
+        {
+          "feature": "days_invoice_to_payment",
+          "separation": 0.8716830164194107
+        },
+        {
+          "feature": "importer_pagerank_log",
+          "separation": 0.861296534538269
+        },
+        {
+          "feature": "exporter_resale_days_log",
+          "separation": 0.8516939431428909
+        }
+      ],
+      "top_targeted": [
+        {
+          "feature": "cycle_len_same_hs",
+          "separation": 0.9696617722511292
+        },
+        {
+          "feature": "edge_in_cycle_same_hs",
+          "separation": 0.9206106066703796
+        },
+        {
+          "feature": "exporter_import_share",
+          "separation": 0.8827640414237976
+        },
+        {
+          "feature": "days_invoice_to_payment",
+          "separation": 0.8716830164194107
+        }
+      ],
+      "best_targeted_separation": 0.9696617722511292
+    },
+    "shell_company": {
+      "top_features": [
+        {
+          "feature": "pair_n_trades_log",
+          "separation": 0.8789031654596329
+        },
+        {
+          "feature": "min_party_age_log",
+          "separation": 0.868887647986412
+        },
+        {
+          "feature": "exporter_n_trades_log",
+          "separation": 0.7787646353244781
+        },
+        {
+          "feature": "importer_n_trades_log",
+          "separation": 0.7680236995220184
+        },
+        {
+          "feature": "round_amount_level",
+          "separation": 0.7196655869483948
+        },
+        {
+          "feature": "round_amount_flag",
+          "separation": 0.7133596539497375
+        }
+      ],
+      "top_targeted": [
+        {
+          "feature": "min_party_age_log",
+          "separation": 0.868887647986412
+        },
+        {
+          "feature": "exporter_n_trades_log",
+          "separation": 0.7787646353244781
+        },
+        {
+          "feature": "importer_n_trades_log",
+          "separation": 0.7680236995220184
+        },
+        {
+          "feature": "round_amount_level",
+          "separation": 0.7196655869483948
+        }
+      ],
+      "best_targeted_separation": 0.868887647986412
+    },
+    "high_risk_routing": {
+      "top_features": [
+        {
+          "feature": "route_detour_ratio",
+          "separation": 0.9754197001457214
+        },
+        {
+          "feature": "route_max_stop_risk",
+          "separation": 0.9714398384094238
+        },
+        {
+          "feature": "n_transshipments",
+          "separation": 0.9511576890945435
+        },
+        {
+          "feature": "route_rarity",
+          "separation": 0.941569983959198
+        },
+        {
+          "feature": "route_via_ftz",
+          "separation": 0.866966724395752
+        },
+        {
+          "feature": "max_hs_diversity",
+          "separation": 0.8473788499832153
+        }
+      ],
+      "top_targeted": [
+        {
+          "feature": "route_detour_ratio",
+          "separation": 0.9754197001457214
+        },
+        {
+          "feature": "route_max_stop_risk",
+          "separation": 0.9714398384094238
+        },
+        {
+          "feature": "n_transshipments",
+          "separation": 0.9511576890945435
+        },
+        {
+          "feature": "route_rarity",
+          "separation": 0.941569983959198
+        }
+      ],
+      "best_targeted_separation": 0.9754197001457214
+    }
+  },
+  "separation_matrix": {
+    "over_invoicing": [
+      0.8973,
+      0.8971,
+      0.8503,
+      0.8494,
+      0.7567,
+      0.6162,
+      0.5013,
+      0.5007,
+      0.5023,
+      0.5069,
+      0.6462,
+      0.6817,
+      0.5016,
+      0.5008,
+      0.5006,
+      0.5027,
+      0.5031,
+      0.5028,
+      0.5029,
+      0.5238,
+      0.5461,
+      0.5279,
+      0.5026,
+      0.5024,
+      0.5006,
+      0.5105,
+      0.506,
+      0.5013,
+      0.5008,
+      0.5091,
+      0.5465,
+      0.5328,
+      0.5135,
+      0.5,
+      0.5085,
+      0.5,
+      0.5095,
+      0.5083,
+      0.5033,
+      0.5136,
+      0.5634,
+      0.5438,
+      0.5531,
+      0.5366,
+      0.5127,
+      0.5139,
+      0.5039,
+      0.5,
+      0.5021,
+      0.5021,
+      0.5,
+      0.5206,
+      0.5479,
+      0.51,
+      0.5201,
+      0.5201,
+      0.5063,
+      0.5003,
+      0.5578,
+      0.564,
+      0.6269,
+      0.5503,
+      0.5843,
+      0.6655,
+      0.5371,
+      0.5158,
+      0.6102,
+      0.7415,
+      0.5804,
+      0.5992,
+      0.5994,
+      0.6312,
+      0.5278,
+      0.6189,
+      0.6328,
+      0.5326,
+      0.5299,
+      0.6209,
+      0.552,
+      0.5521,
+      0.5898
+    ],
+    "under_invoicing": [
+      0.9122,
+      0.91,
+      0.8471,
+      0.8462,
+      0.7662,
+      0.718,
+      0.5126,
+      0.5129,
+      0.5046,
+      0.5028,
+      0.5535,
+      0.5498,
+      0.5045,
+      0.5012,
+      0.5006,
+      0.5177,
+      0.5055,
+      0.5177,
+      0.5057,
+      0.5072,
+      0.5379,
+      0.5159,
+      0.503,
+      0.5009,
+      0.5006,
+      0.5505,
+      0.5515,
+      0.5013,
+      0.5175,
+      0.5489,
+      0.601,
+      0.5112,
+      0.5135,
+      0.5,
+      0.5079,
+      0.5,
+      0.5098,
+      0.5079,
+      0.507,
+      0.5019,
+      0.517,
+      0.5332,
+      0.53,
+      0.5202,
+      0.5169,
+      0.5174,
+      0.5008,
+      0.5,
+      0.5096,
+      0.5096,
+      0.5,
+      0.547,
+      0.5141,
+      0.5077,
+      0.5279,
+      0.5417,
+      0.5559,
+      0.5003,
+      0.5338,
+      0.5125,
+      0.6648,
+      0.6167,
+      0.6289,
+      0.6818,
+      0.6031,
+      0.5047,
+      0.516,
+      0.7313,
+      0.5135,
+      0.6041,
+      0.5847,
+      0.5841,
+      0.529,
+      0.6254,
+      0.5942,
+      0.5339,
+      0.5619,
+      0.6238,
+      0.5637,
+      0.5637,
+      0.6078
+    ],
+    "multiple_invoicing": [
+      0.5561,
+      0.5564,
+      0.5711,
+      0.5716,
+      0.539,
+      0.5992,
+      0.5098,
+      0.5104,
+      0.5035,
+      0.5109,
+      0.5645,
+      0.5697,
+      0.5054,
+      0.5045,
+      0.5006,
+      0.9782,
+      0.9767,
+      0.5351,
+      0.5563,
+      0.5204,
+      0.5233,
+      0.5187,
+      0.5101,
+      0.5024,
+      0.5006,
+      0.5411,
+      0.5449,
+      0.5083,
+      0.5329,
+      0.5453,
+      0.5051,
+      0.6901,
+      0.9711,
+      0.875,
+      0.5082,
+      0.5,
+      0.5035,
+      0.5081,
+      0.507,
+      0.5004,
+      0.5107,
+      0.5993,
+      0.6395,
+      0.541,
+      0.5226,
+      0.524,
+      0.5073,
+      0.5,
+      0.5096,
+      0.5096,
+      0.6154,
+      0.5175,
+      0.5144,
+      0.5452,
+      0.5658,
+      0.5746,
+      0.5004,
+      0.5003,
+      0.5568,
+      0.5128,
+      0.6111,
+      0.5499,
+      0.6178,
+      0.5374,
+      0.5711,
+      0.6062,
+      0.6548,
+      0.7068,
+      0.5325,
+      0.5212,
+      0.6424,
+      0.5083,
+      0.6547,
+      0.5671,
+      0.5287,
+      0.7509,
+      0.551,
+      0.6048,
+      0.5526,
+      0.5527,
+      0.5746
+    ],
+    "phantom_shipment": [
+      0.5316,
+      0.5224,
+      0.5433,
+      0.5439,
+      0.5039,
+      0.501,
+      0.5093,
+      0.5088,
+      0.5393,
+      0.5384,
+      0.9121,
+      0.9169,
+      0.8062,
+      0.9194,
+      0.811,
+      0.5151,
+      0.5086,
+      0.5117,
+      0.5258,
+      0.7371,
+      0.6849,
+      0.6728,
+      0.5101,
+      0.5024,
+      0.5006,
+      0.5595,
+      0.5589,
+      0.5013,
+      0.5159,
+      0.5567,
+      0.7883,
+      0.7924,
+      0.5135,
+      0.5,
+      0.5105,
+      0.5,
+      0.5058,
+      0.5106,
+      0.507,
+      0.502,
+      0.5894,
+      0.7593,
+      0.8506,
+      0.8141,
+      0.5303,
+      0.5323,
+      0.5073,
+      0.5,
+      0.5012,
+      0.5012,
+      0.5,
+      0.532,
+      0.5905,
+      0.5721,
+      0.5284,
+      0.555,
+      0.5121,
+      0.5003,
+      0.5904,
+      0.5616,
+      0.5997,
+      0.6221,
+      0.5924,
+      0.6706,
+      0.56,
+      0.548,
+      0.5434,
+      0.7313,
+      0.5235,
+      0.602,
+      0.5575,
+      0.536,
+      0.5348,
+      0.6158,
+      0.5672,
+      0.5364,
+      0.5424,
+      0.6092,
+      0.5525,
+      0.5526,
+      0.5501
+    ],
+    "over_under_shipment": [
+      0.5185,
+      0.5086,
+      0.5328,
+      0.5334,
+      0.533,
+      0.553,
+      0.5052,
+      0.5027,
+      0.5027,
+      0.5044,
+      0.5157,
+      0.5134,
+      0.5021,
+      0.5045,
+      0.5006,
+      0.5601,
+      0.9928,
+      0.5634,
+      0.9965,
+      0.5128,
+      0.5069,
+      0.5075,
+      0.5004,
+      0.5008,
+      0.5006,
+      0.5141,
+      0.5121,
+      0.5013,
+      0.5127,
+      0.5137,
+      0.5321,
+      0.5188,
+      0.5135,
+      0.5,
+      0.5082,
+      0.5,
+      0.5031,
+      0.5081,
+      0.506,
+      0.5013,
+      0.51,
+      0.5111,
+      0.5103,
+      0.5165,
+      0.5075,
+      0.5084,
+      0.5121,
+      0.5,
+      0.5001,
+      0.5001,
+      0.5,
+      0.5253,
+      0.5055,
+      0.5028,
+      0.5087,
+      0.567,
+      0.5496,
+      0.5003,
+      0.5331,
+      0.642,
+      0.602,
+      0.5942,
+      0.6137,
+      0.6553,
+      0.5522,
+      0.5586,
+      0.5134,
+      0.7588,
+      0.5201,
+      0.5499,
+      0.5831,
+      0.5498,
+      0.5212,
+      0.562,
+      0.5981,
+      0.5002,
+      0.5134,
+      0.5955,
+      0.5313,
+      0.5302,
+      0.5331
+    ],
+    "misdescription": [
+      0.518,
+      0.5183,
+      0.546,
+      0.8847,
+      0.5389,
+      0.5519,
+      0.5014,
+      0.501,
+      0.5045,
+      0.502,
+      0.5205,
+      0.5902,
+      0.5054,
+      0.5045,
+      0.5006,
+      0.5009,
+      0.5149,
+      0.5009,
+      0.5147,
+      0.5201,
+      0.971,
+      0.5198,
+      0.9899,
+      0.8939,
+      0.8883,
+      0.5321,
+      0.5264,
+      0.5013,
+      0.5403,
+      0.5356,
+      0.6318,
+      0.5008,
+      0.5135,
+      0.5,
+      0.5104,
+      0.5,
+      0.5094,
+      0.5103,
+      0.507,
+      0.5052,
+      0.5308,
+      0.5073,
+      0.5133,
+      0.5036,
+      0.5241,
+      0.5249,
+      0.5036,
+      0.5,
+      0.5022,
+      0.5022,
+      0.5,
+      0.5881,
+      0.5214,
+      0.5157,
+      0.5677,
+      0.5761,
+      0.6001,
+      0.5003,
+      0.5417,
+      0.5826,
+      0.5825,
+      0.5824,
+      0.6099,
+      0.6168,
+      0.5149,
+      0.5357,
+      0.52,
+      0.7644,
+      0.5293,
+      0.5822,
+      0.5258,
+      0.5376,
+      0.5432,
+      0.5872,
+      0.6002,
+      0.5992,
+      0.5121,
+      0.5665,
+      0.5225,
+      0.5214,
+      0.5562
+    ],
+    "third_party_payment": [
+      0.514,
+      0.5142,
+      0.5097,
+      0.5103,
+      0.5327,
+      0.539,
+      0.5157,
+      0.516,
+      0.5185,
+      0.6166,
+      0.5055,
+      0.5085,
+      0.5018,
+      0.501,
+      0.503,
+      0.5019,
+      0.5123,
+      0.502,
+      0.5121,
+      0.5248,
+      0.5151,
+      0.5254,
+      0.503,
+      0.5024,
+      0.5006,
+      0.5069,
+      0.5044,
+      0.5013,
+      0.5014,
+      0.5069,
+      0.5299,
+      0.5125,
+      0.5135,
+      0.5,
+      0.9822,
+      0.5821,
+      0.9869,
+      0.9938,
+      0.5108,
+      0.5052,
+      0.9156,
+      0.5348,
+      0.5383,
+      0.509,
+      0.6608,
+      0.6611,
+      0.6641,
+      0.5,
+      0.5061,
+      0.5061,
+      0.5,
+      0.5158,
+      0.5297,
+      0.5317,
+      0.5151,
+      0.562,
+      0.5312,
+      0.5003,
+      0.5066,
+      0.5855,
+      0.6346,
+      0.5637,
+      0.5492,
+      0.6935,
+      0.5364,
+      0.5298,
+      0.6317,
+      0.7551,
+      0.541,
+      0.5071,
+      0.614,
+      0.5036,
+      0.5937,
+      0.5157,
+      0.5084,
+      0.6473,
+      0.5035,
+      0.5604,
+      0.5206,
+      0.519,
+      0.5052
+    ],
+    "circular_trading": [
+      0.5436,
+      0.5552,
+      0.7192,
+      0.7195,
+      0.508,
+      0.504,
+      0.5026,
+      0.5026,
+      0.5098,
+      0.5057,
+      0.5129,
+      0.5087,
+      0.5054,
+      0.5045,
+      0.5006,
+      0.5157,
+      0.5122,
+      0.5157,
+      0.512,
+      0.5388,
+      0.5484,
+      0.5366,
+      0.506,
+      0.5017,
+      0.5006,
+      0.5056,
+      0.5028,
+      0.5013,
+      0.5098,
+      0.5042,
+      0.5363,
+      0.851,
+      0.5135,
+      0.5,
+      0.5054,
+      0.5,
+      0.5007,
+      0.5054,
+      0.5012,
+      0.5011,
+      0.6705,
+      0.8717,
+      0.8221,
+      0.5554,
+      0.5061,
+      0.5068,
+      0.5051,
+      0.5,
+      0.5055,
+      0.5055,
+      0.5,
+      0.6702,
+      0.6567,
+      0.7415,
+      0.5002,
+      0.5305,
+      0.5666,
+      0.5369,
+      0.6777,
+      0.6911,
+      0.7914,
+      0.6692,
+      0.5391,
+      0.8465,
+      0.5405,
+      0.6939,
+      0.5874,
+      0.776,
+      0.8828,
+      0.8288,
+      0.7966,
+      0.6955,
+      0.5005,
+      0.7438,
+      0.8147,
+      0.8613,
+      0.7225,
+      0.7997,
+      0.9206,
+      0.9697,
+      0.8517
+    ],
+    "shell_company": [
+      0.5053,
+      0.5163,
+      0.5751,
+      0.5744,
+      0.5167,
+      0.6687,
+      0.7197,
+      0.7134,
+      0.5052,
+      0.5008,
+      0.546,
+      0.5502,
+      0.5009,
+      0.5044,
+      0.5006,
+      0.5032,
+      0.5047,
+      0.5012,
+      0.5093,
+      0.5089,
+      0.5145,
+      0.5197,
+      0.5033,
+      0.5024,
+      0.5006,
+      0.5337,
+      0.529,
+      0.5013,
+      0.5107,
+      0.5315,
+      0.5995,
+      0.5093,
+      0.5135,
+      0.5,
+      0.5045,
+      0.5,
+      0.5048,
+      0.5045,
+      0.507,
+      0.5082,
+      0.684,
+      0.7013,
+      0.7014,
+      0.7035,
+      0.5016,
+      0.5016,
+      0.5016,
+      0.5,
+      0.6243,
+      0.6256,
+      0.5,
+      0.6417,
+      0.6973,
+      0.8689,
+      0.5799,
+      0.5998,
+      0.6246,
+      0.5003,
+      0.6382,
+      0.6524,
+      0.7788,
+      0.768,
+      0.6041,
+      0.8789,
+      0.5615,
+      0.5855,
+      0.5469,
+      0.6531,
+      0.5424,
+      0.5355,
+      0.693,
+      0.5664,
+      0.5135,
+      0.5628,
+      0.5882,
+      0.5515,
+      0.5304,
+      0.5577,
+      0.5536,
+      0.5537,
+      0.5568
+    ],
+    "high_risk_routing": [
+      0.5195,
+      0.5275,
+      0.5872,
+      0.5865,
+      0.5045,
+      0.5966,
+      0.5026,
+      0.5026,
+      0.5095,
+      0.5002,
+      0.5344,
+      0.5386,
+      0.5011,
+      0.5002,
+      0.5006,
+      0.5387,
+      0.5207,
+      0.5387,
+      0.5209,
+      0.5264,
+      0.5213,
+      0.5213,
+      0.5028,
+      0.5019,
+      0.5006,
+      0.9512,
+      0.9754,
+      0.7876,
+      0.867,
+      0.9714,
+      0.9416,
+      0.5381,
+      0.5135,
+      0.5,
+      0.5081,
+      0.5,
+      0.5041,
+      0.5081,
+      0.5027,
+      0.5077,
+      0.5034,
+      0.5787,
+      0.5869,
+      0.5006,
+      0.506,
+      0.5051,
+      0.5099,
+      0.5,
+      0.7921,
+      0.795,
+      0.5,
+      0.6492,
+      0.5163,
+      0.5569,
+      0.5438,
+      0.5389,
+      0.5181,
+      0.5003,
+      0.5057,
+      0.5192,
+      0.6022,
+      0.5133,
+      0.5102,
+      0.6034,
+      0.5157,
+      0.5875,
+      0.6985,
+      0.8474,
+      0.6452,
+      0.512,
+      0.6385,
+      0.5982,
+      0.659,
+      0.5113,
+      0.5844,
+      0.7853,
+      0.5025,
+      0.5021,
+      0.5196,
+      0.5182,
+      0.5471
+    ]
+  },
+  "seconds": 1.796260125003755
+}

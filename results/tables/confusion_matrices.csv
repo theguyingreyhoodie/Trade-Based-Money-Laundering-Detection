@@ -1,23 +1,23 @@
 method,data,tp,fp,fn,tn
-Rules engine,pooled,923,2050,457,34326
-Logistic regression,pooled,876,423,504,35953
-Random forest,pooled,906,238,474,36138
-LightGBM,pooled,1030,147,350,36229
-MLP (centralised),pooled,975,234,405,36142
-Local-only,"IID, 3 clients",788,244,592,36132
-Pooled model on local features (diagnostic),"IID, 3 clients",875,250,505,36126
-FedAvg,"IID, 3 clients",929,338,451,36038
-"FedAvg, client thresholds","IID, 3 clients",903,294,477,36082
-FedAvg + local fine-tuning,"IID, 3 clients",912,327,468,36049
-Local-only,"non-IID Dirichlet α=0.5, 3 clients",958,321,422,36055
-Pooled model on local features (diagnostic),"non-IID Dirichlet α=0.5, 3 clients",917,198,463,36178
-FedAvg,"non-IID Dirichlet α=0.5, 3 clients",926,262,454,36114
-"FedAvg, client thresholds","non-IID Dirichlet α=0.5, 3 clients",921,215,459,36161
-FedAvg + local fine-tuning,"non-IID Dirichlet α=0.5, 3 clients",959,223,421,36153
-FedProx,"non-IID Dirichlet α=0.5, 3 clients",924,296,456,36080
-Local-only,"non-IID Dirichlet α=0.1, 3 clients",1027,160,353,36216
-Pooled model on local features (diagnostic),"non-IID Dirichlet α=0.1, 3 clients",993,252,387,36124
-FedAvg,"non-IID Dirichlet α=0.1, 3 clients",966,275,414,36101
-"FedAvg, client thresholds","non-IID Dirichlet α=0.1, 3 clients",996,273,384,36103
-FedAvg + local fine-tuning,"non-IID Dirichlet α=0.1, 3 clients",1064,204,316,36172
-FedProx,"non-IID Dirichlet α=0.1, 3 clients",963,272,417,36104
+Rules engine,pooled,850,1755,792,34633
+Logistic regression,pooled,979,521,663,35867
+Random forest,pooled,1013,262,629,36126
+LightGBM,pooled,1097,141,545,36247
+MLP (centralised),pooled,1008,213,634,36175
+Local-only,"IID, 3 clients",877,349,765,36039
+Pooled model on local features (diagnostic),"IID, 3 clients",943,287,699,36101
+FedAvg,"IID, 3 clients",963,240,679,36148
+"FedAvg, client thresholds","IID, 3 clients",969,248,673,36140
+FedAvg + local fine-tuning,"IID, 3 clients",976,271,666,36117
+Local-only,"non-IID Dirichlet α=0.5, 3 clients",976,275,666,36113
+Pooled model on local features (diagnostic),"non-IID Dirichlet α=0.5, 3 clients",980,262,662,36126
+FedAvg,"non-IID Dirichlet α=0.5, 3 clients",945,238,697,36150
+"FedAvg, client thresholds","non-IID Dirichlet α=0.5, 3 clients",955,281,687,36107
+FedAvg + local fine-tuning,"non-IID Dirichlet α=0.5, 3 clients",1044,320,598,36068
+FedProx,"non-IID Dirichlet α=0.5, 3 clients",965,272,677,36116
+Local-only,"non-IID Dirichlet α=0.1, 3 clients",1021,236,621,36152
+Pooled model on local features (diagnostic),"non-IID Dirichlet α=0.1, 3 clients",981,226,661,36162
+FedAvg,"non-IID Dirichlet α=0.1, 3 clients",964,249,678,36139
+"FedAvg, client thresholds","non-IID Dirichlet α=0.1, 3 clients",998,295,644,36093
+FedAvg + local fine-tuning,"non-IID Dirichlet α=0.1, 3 clients",1043,247,599,36141
+FedProx,"non-IID Dirichlet α=0.1, 3 clients",970,265,672,36123

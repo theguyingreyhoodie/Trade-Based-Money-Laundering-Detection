@@ -1,42 +1,46 @@
 {
   "generator_version": "1.0",
   "seed": 1,
-  "n_trades": 60462,
+  "n_trades": 60392,
   "n_illicit": 2402,
-  "illicit_rate": 0.03972743210611624,
+  "illicit_rate": 0.039773479931116705,
   "typology_counts": {
     "over_invoicing": 336,
     "under_invoicing": 288,
-    "multiple_invoicing": 217,
+    "multiple_invoicing": 216,
     "phantom_shipment": 240,
     "over_under_shipment": 240,
     "misdescription": 240,
     "third_party_payment": 240,
-    "circular_trading": 217,
+    "circular_trading": 218,
     "shell_company": 216,
     "high_risk_routing": 168
   },
-  "n_entities": 3294,
+  "n_entities": 3301,
   "n_networks": 45,
-  "n_relationships": 6324,
+  "n_relationships": 6657,
   "period": [
     "2023-01-01",
     "2024-12-31"
   ],
+  "world": "real",
   "rows": {
-    "invoices": 60597,
-    "shipments": 59192,
-    "declarations": 59741,
-    "payments": 73857,
-    "kyc_entities": 3294,
-    "banks": 45,
+    "invoices": 60527,
+    "shipments": 59110,
+    "declarations": 59652,
+    "payments": 73709,
+    "kyc_entities": 3301,
+    "banks": 80,
     "shipping_lines": 10,
     "hs_reference": 49,
-    "countries": 35,
-    "ports": 35,
+    "countries": 55,
+    "ports": 55,
     "fx_rates": 6,
-    "labels": 60462,
-    "entity_truth": 3294
+    "price_index": 1176,
+    "fx_monthly": 252,
+    "sea_distances": 3025,
+    "labels": 60392,
+    "entity_truth": 3301
   },
   "validation": {
     "checks": [
@@ -233,7 +237,7 @@
       {
         "name": "illicit rate in 2-5%",
         "ok": true,
-        "detail": "rate=0.0397"
+        "detail": "rate=0.0398"
       },
       {
         "name": "every typology present",
@@ -247,20 +251,20 @@
       }
     ],
     "n_failed": 0,
-    "illicit_rate": 0.03972743210611624,
+    "illicit_rate": 0.039773479931116705,
     "typology_rates": {
-      "over_invoicing": 0.005557209486950481,
-      "under_invoicing": 0.004763322417386127,
-      "multiple_invoicing": 0.0035890311269888525,
-      "phantom_shipment": 0.003969435347821773,
-      "over_under_shipment": 0.003969435347821773,
-      "misdescription": 0.003969435347821773,
-      "third_party_payment": 0.003969435347821773,
-      "circular_trading": 0.0035890311269888525,
-      "shell_company": 0.003572491813039595,
-      "high_risk_routing": 0.0027786047434752406
+      "over_invoicing": 0.005563650814677441,
+      "under_invoicing": 0.004768843555437806,
+      "multiple_invoicing": 0.0035766326665783547,
+      "phantom_shipment": 0.003974036296198172,
+      "over_under_shipment": 0.003974036296198172,
+      "misdescription": 0.003974036296198172,
+      "third_party_payment": 0.003974036296198172,
+      "circular_trading": 0.0036097496357133394,
+      "shell_company": 0.0035766326665783547,
+      "high_risk_routing": 0.0027818254073387204
     }
   },
-  "seconds": 1.9220394999720156,
-  "joined_rows": 60462
+  "seconds": 4.303782125003636,
+  "joined_rows": 60392
 }

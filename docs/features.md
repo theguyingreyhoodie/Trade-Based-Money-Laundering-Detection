@@ -19,7 +19,7 @@ Design notes:
 
 | Feature | Scope | Owner | What it measures | Typologies targeted |
 |---|---|---|---|---|
-| `price_log_ratio` | row | trade | log of unit price over the HS reference price (signed) | over invoicing, under invoicing |
+| `price_log_ratio` | row | trade | log of unit price over the published HS reference price, moved by the public monthly index where there is one (signed) | over invoicing, under invoicing |
 | `price_z` | row | trade | price_log_ratio divided by the HS reference dispersion (signed z-score) | over invoicing, under invoicing |
 | `price_abs_z` | row | trade | absolute price z-score | over invoicing, under invoicing, misdescription |
 | `price_abs_z_declared_hs` | row | cross | absolute price z-score against the reference of the HS code declared to customs | misdescription |
@@ -50,7 +50,7 @@ Design notes:
 | `hs_heading_mismatch` | row | cross | invoice and customs HS codes differ in the 4-digit heading | misdescription |
 | `hs_chapter_mismatch` | row | cross | invoice and customs HS codes differ in the 2-digit chapter | misdescription |
 | `n_transshipments` | row | trade | number of transshipment stops | high risk routing |
-| `route_detour_ratio` | row | trade | route length over the direct distance | high risk routing |
+| `route_detour_ratio` | row | trade | route length over the direct distance (sea-route distances in the real world) | high risk routing |
 | `route_via_high_risk` | row | trade | number of stops in listed high-risk jurisdictions | high risk routing |
 | `route_via_ftz` | row | trade | number of stops in free-trade-zone / offshore jurisdictions | high risk routing |
 | `route_max_stop_risk` | row | trade | highest jurisdiction risk score among the stops | high risk routing |

@@ -4,6 +4,10 @@ Code: `src/tbml/fl/`. Experiments: `scripts/run_fl.py` (primary run) and
 `scripts/run_fl_experiments.py` (sweep). Framework: Flower 1.43, message API
 (`ServerApp` / `ClientApp`), simulation runtime with the Ray backend.
 
+> **Where the numbers come from.** The tuning experiments in this document (learning-rate decay, DP clipping,
+> client counts) were run on the original fictional world, before the switch to the real-calibrated world. The
+> settings they chose were kept unchanged; current results are in `results/RESULTS.md`.
+
 ## 1. Horizontal, not vertical
 
 The architecture slide shows Bank A (payments), Bank B (trade records) and Customs. Read

@@ -52,9 +52,9 @@ def test_evidence_is_verifiable_end_to_end(pipeline_run) -> None:
 def test_results_report_maps_every_objective(pipeline_run) -> None:
     report = (pipeline_run["results"] / "RESULTS.md").read_text()
     for heading in ["## 1. Summary", "Objective 1: risk indicators", "Objective 2: baselines", "Objective 3: federated learning", "## 6. Communication overhead",
-                    "Objective 4: blockchain evidence layer", "Objective 5: explainable risk scores", "## 10. Confusion matrices", "## 11. Limitations"]:
+                    "Objective 4: blockchain evidence layer", "Objective 5: explainable risk scores", "## 12. Confusion matrices", "## 13. Limitations"]:
         assert heading in report, heading
-    assert "All data is synthetic" in report and "flags trades for human review" in report
+    assert ("Synthetic trades in a real-calibrated world" in report or "All data is synthetic" in report) and "flags trades for human review" in report
     for typology in TYPOLOGIES:
         assert typology.replace("_", " ") in report
     assert "| Rules engine |" in report and "| LightGBM |" in report

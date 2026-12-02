@@ -1,6 +1,6 @@
 {
   "seed": 1,
-  "fingerprint": "1496bf55c40f0057",
+  "fingerprint": "84b6dbc7a2dbbf68",
   "scenario": {
     "name": "n3_qty0.5",
     "n_clients": 3,
@@ -11,58 +11,58 @@
   "strategy": "pooled_local_features",
   "n_clients": 3,
   "final": {
-    "threshold": 0.8220063142137534,
-    "threshold_bin": 451,
-    "precision": 0.7712765957446809,
-    "recall": 0.6823529411764706,
-    "f1": 0.7240948813982522,
-    "fpr": 0.007120384169564497,
-    "alert_rate": 0.030072782532192272,
+    "threshold": 0.8506870654691563,
+    "threshold_bin": 458,
+    "precision": 0.8254437869822485,
+    "recall": 0.5535714285714286,
+    "f1": 0.6627078384798101,
+    "fpr": 0.0048543689320388345,
+    "alert_rate": 0.026702480644651604,
     "confusion": {
-      "tp": 290,
-      "fp": 86,
-      "fn": 135,
-      "tn": 11992
+      "tp": 279,
+      "fp": 59,
+      "fn": 225,
+      "tn": 12095
     },
     "recall_by_typology": {
-      "over_invoicing": 0.5098039215686274,
-      "under_invoicing": 0.375,
-      "multiple_invoicing": 0.7727272727272727,
-      "phantom_shipment": 0.8846153846153846,
-      "over_under_shipment": 0.6818181818181818,
-      "misdescription": 0.75,
-      "third_party_payment": 0.9782608695652174,
-      "circular_trading": 0.7272727272727273,
-      "shell_company": 0.5223880597014925,
-      "high_risk_routing": 0.7368421052631579
+      "over_invoicing": 0.2711864406779661,
+      "under_invoicing": 0.18461538461538463,
+      "multiple_invoicing": 0.5324675324675324,
+      "phantom_shipment": 0.8269230769230769,
+      "over_under_shipment": 0.46,
+      "misdescription": 0.7857142857142857,
+      "third_party_payment": 0.8571428571428571,
+      "circular_trading": 0.625,
+      "shell_company": 0.4634146341463415,
+      "high_risk_routing": 0.8064516129032258
     },
     "support_by_typology": {
-      "over_invoicing": 51,
-      "under_invoicing": 32,
-      "multiple_invoicing": 44,
-      "phantom_shipment": 26,
-      "over_under_shipment": 44,
-      "misdescription": 52,
-      "third_party_payment": 46,
-      "circular_trading": 44,
-      "shell_company": 67,
-      "high_risk_routing": 19
+      "over_invoicing": 59,
+      "under_invoicing": 65,
+      "multiple_invoicing": 77,
+      "phantom_shipment": 52,
+      "over_under_shipment": 50,
+      "misdescription": 70,
+      "third_party_payment": 35,
+      "circular_trading": 24,
+      "shell_company": 41,
+      "high_risk_routing": 31
     },
-    "pr_auc": 0.7704710559034018,
-    "roc_auc": 0.964624158655017,
-    "n": 12503,
-    "n_illicit": 425,
-    "prevalence": 0.0339918419579301,
+    "pr_auc": 0.7008281811282436,
+    "roc_auc": 0.9147820398797445,
+    "n": 12658,
+    "n_illicit": 504,
+    "prevalence": 0.03981671670090062,
     "val": {
-      "precision": 0.7979539641943734,
-      "recall": 0.6902654867256637,
-      "f1": 0.7402135231316725,
-      "pr_auc": 0.7820833458577029,
-      "roc_auc": 0.9590941102919562,
-      "n": 12314,
-      "n_illicit": 452
+      "precision": 0.8289473684210527,
+      "recall": 0.6528497409326425,
+      "f1": 0.7304347826086957,
+      "pr_auc": 0.7751805762798631,
+      "roc_auc": 0.9566162512944546,
+      "n": 12134,
+      "n_illicit": 386
     },
-    "oracle_f1": 0.7272727272727272
+    "oracle_f1": 0.6728323699421965
   },
-  "best_epoch": 6
+  "best_epoch": 12
 }
