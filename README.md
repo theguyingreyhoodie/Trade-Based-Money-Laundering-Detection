@@ -94,13 +94,10 @@ fired and its evidence record, and can be checked against the chain with one cli
 
 ![An alert in the investigator dashboard, verified on-chain](docs/images/dashboard_alert.png)
 
-### Demo video
+### Slide deck
 
-A 2-minute walkthrough of the project running end to end:
-[`docs/demo/tbml_workflow.mp4`](docs/demo/tbml_workflow.mp4) (1080p, 6 MB).
-
-The slides that go with it, one per stage of the workflow:
-[`docs/demo/tbml_workflow_deck.pptx`](docs/demo/tbml_workflow_deck.pptx) (13 slides).
+The workflow stage by stage, with the results above and the real-label check, in 13 slides with
+speaker notes: [`docs/demo/tbml_workflow_deck.pptx`](docs/demo/tbml_workflow_deck.pptx).
 
 ## Quick start
 
