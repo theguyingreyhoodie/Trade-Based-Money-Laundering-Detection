@@ -100,7 +100,7 @@ A 2-minute walkthrough of the project running end to end:
 [`docs/demo/tbml_workflow.mp4`](docs/demo/tbml_workflow.mp4) (1080p, 6 MB).
 
 The slides that go with it, one per stage of the workflow:
-[`docs/demo/tbml_workflow_deck.pptx`](docs/demo/tbml_workflow_deck.pptx) (12 slides).
+[`docs/demo/tbml_workflow_deck.pptx`](docs/demo/tbml_workflow_deck.pptx) (13 slides).
 
 ## Quick start
 
